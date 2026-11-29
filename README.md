@@ -2,7 +2,7 @@
 
 CAREWSM is a research project for joint Depression and Parkinson recognition across CARE and WSM. The historical audio-only programme is preserved; the owner-authorized successor direction is AUDIO + VIDEO + TEXT.
 
-The trimodal direction is currently in read-only feature/provenance audit (AV-001). No trimodal training or new extraction is authorized by this audit.
+The latest owner-authorized task is AV-010: advanced fusion implementation and a fixed 355-fold-run exploratory comparison. Training is reserved for the owner’s tmux session; this implementation handoff has not launched training. See [the study instructions](reports/av_advanced_fusion/README.md). Upstream provenance remains unresolved; no new extraction or upstream retraining is authorized.
 
 ## Corpora
 

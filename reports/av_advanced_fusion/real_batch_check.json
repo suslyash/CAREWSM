@@ -1,0 +1,476 @@
+{
+  "training": false,
+  "optimizer_steps": 0,
+  "checks": [
+    {
+      "split": "val_care",
+      "architecture": "text_guided",
+      "modalities": [
+        "audio",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_care",
+      "architecture": "text_guided",
+      "modalities": [
+        "video",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_care",
+      "architecture": "text_guided",
+      "modalities": [
+        "audio",
+        "video",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_care",
+      "architecture": "token_attention",
+      "modalities": [
+        "audio",
+        "video"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_care",
+      "architecture": "token_attention",
+      "modalities": [
+        "audio",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_care",
+      "architecture": "token_attention",
+      "modalities": [
+        "video",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_care",
+      "architecture": "token_attention",
+      "modalities": [
+        "audio",
+        "video",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_care",
+      "architecture": "shared_private",
+      "modalities": [
+        "audio",
+        "video"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_care",
+      "architecture": "shared_private",
+      "modalities": [
+        "audio",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_care",
+      "architecture": "shared_private",
+      "modalities": [
+        "video",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_care",
+      "architecture": "shared_private",
+      "modalities": [
+        "audio",
+        "video",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_care",
+      "architecture": "concat",
+      "modalities": [
+        "audio",
+        "video"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_care",
+      "architecture": "concat",
+      "modalities": [
+        "audio",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_care",
+      "architecture": "concat",
+      "modalities": [
+        "video",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_care",
+      "architecture": "concat",
+      "modalities": [
+        "audio",
+        "video",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_care",
+      "architecture": "unimodal",
+      "modalities": [
+        "audio"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_care",
+      "architecture": "unimodal",
+      "modalities": [
+        "video"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_care",
+      "architecture": "unimodal",
+      "modalities": [
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_wsm",
+      "architecture": "text_guided",
+      "modalities": [
+        "audio",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_wsm",
+      "architecture": "text_guided",
+      "modalities": [
+        "video",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_wsm",
+      "architecture": "text_guided",
+      "modalities": [
+        "audio",
+        "video",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_wsm",
+      "architecture": "token_attention",
+      "modalities": [
+        "audio",
+        "video"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_wsm",
+      "architecture": "token_attention",
+      "modalities": [
+        "audio",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_wsm",
+      "architecture": "token_attention",
+      "modalities": [
+        "video",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_wsm",
+      "architecture": "token_attention",
+      "modalities": [
+        "audio",
+        "video",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_wsm",
+      "architecture": "shared_private",
+      "modalities": [
+        "audio",
+        "video"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_wsm",
+      "architecture": "shared_private",
+      "modalities": [
+        "audio",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_wsm",
+      "architecture": "shared_private",
+      "modalities": [
+        "video",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_wsm",
+      "architecture": "shared_private",
+      "modalities": [
+        "audio",
+        "video",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_wsm",
+      "architecture": "concat",
+      "modalities": [
+        "audio",
+        "video"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_wsm",
+      "architecture": "concat",
+      "modalities": [
+        "audio",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_wsm",
+      "architecture": "concat",
+      "modalities": [
+        "video",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_wsm",
+      "architecture": "concat",
+      "modalities": [
+        "audio",
+        "video",
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_wsm",
+      "architecture": "unimodal",
+      "modalities": [
+        "audio"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_wsm",
+      "architecture": "unimodal",
+      "modalities": [
+        "video"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "split": "val_wsm",
+      "architecture": "unimodal",
+      "modalities": [
+        "text"
+      ],
+      "shape": [
+        32,
+        2
+      ],
+      "status": "PASS"
+    }
+  ]
+}
