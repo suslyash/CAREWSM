@@ -52,8 +52,8 @@ def check():
     print('60 AV-012 configurations and frozen anchors validated')
 def trained(run):
     dirs=sorted(p for p in RUNTIME.glob(run+'_*') if p.is_dir())
-    if len(dirs)!=1: raise FileNotFoundError(f'{run}: {dirs}')
-    selected,epoch,_,error=checkpoint(dirs[0])
+    if not dirs: raise FileNotFoundError(f'{run}: no runtime directory')
+    selected,epoch,_,error=checkpoint(dirs[-1])
     if error or selected is None: raise RuntimeError(error)
     return selected,epoch
 def evaluate(path,ckpt,split):
