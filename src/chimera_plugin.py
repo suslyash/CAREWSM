@@ -16,6 +16,7 @@ def register() -> None:
         "fusion.models.carewsm_advanced_fusion_models",
         "fusion.models.av011_models",
         "fusion.models.av012_models",
+        "fusion.models.logit_fusion",
         "audio.data.carewsm_audio_datamodule",
         "audio.models.carewsm_audio_models",
         "audio.models.carewsm_representation_pilot_models",

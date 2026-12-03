@@ -58,6 +58,7 @@ class CAREWSMTrimodalDataModule(DataModule):
         validity_manifest: str | None = None,
         strict_test_split: bool = False,
         extra_representation_keys: dict[str, list[str]] | None = None,
+        extra_logit_modalities: list[str] | None = None,
     ) -> None:
         if fold not in FOLDS:
             raise ValueError("fold must be one of 0, 1, 2, 3, 4")
@@ -65,6 +66,7 @@ class CAREWSMTrimodalDataModule(DataModule):
         self.common_cohort = bool(common_cohort)
         self.strict_test_split = bool(strict_test_split)
         self.extra_representation_keys = extra_representation_keys or {}
+        self.extra_logit_modalities = tuple(extra_logit_modalities or ())
         self.valid_sources = None
         if validity_manifest is not None:
             self.valid_sources = {
@@ -96,6 +98,7 @@ class CAREWSMTrimodalDataModule(DataModule):
                 self.sources,
                 representation_key=representation_key,
                 extra_representation_keys=self.extra_representation_keys,
+                extra_logit_modalities=self.extra_logit_modalities,
             )
             for name, view in self.views.items()
         }

@@ -30,6 +30,15 @@ def load_pickle_array(path: Path, key: str) -> np.ndarray:
     return values
 
 
+def load_pickle_logits(path: Path) -> np.ndarray:
+    with path.open("rb") as handle:
+        payload = pickle.load(handle)
+    values = np.asarray(payload["logits"], dtype=np.float32)
+    if values.shape != (2,) or not np.isfinite(values).all():
+        raise ValueError(f"logits must be finite [2]: {path}")
+    return values[None, :]
+
+
 class CAREWSMTrimodalDataset(Dataset[dict[str, Any]]):
     """Load exactly one explicitly selected source for each modality."""
 
@@ -41,6 +50,7 @@ class CAREWSMTrimodalDataset(Dataset[dict[str, Any]]):
         text_source=None,
         representation_key="shared_features",
         extra_representation_keys=None,
+        extra_logit_modalities=None,
     ):
         self.records = tuple(records)
         if isinstance(sources, dict):
@@ -58,6 +68,7 @@ class CAREWSMTrimodalDataset(Dataset[dict[str, Any]]):
         }
         self.modalities = tuple(self.sources)
         self.representation_key = representation_key
+        self.extra_logit_modalities = tuple(extra_logit_modalities or ())
         self.extra_representation_keys = {
             modality: tuple(keys)
             for modality, keys in (extra_representation_keys or {}).items()
@@ -80,6 +91,11 @@ class CAREWSMTrimodalDataset(Dataset[dict[str, Any]]):
                 inputs[f"{modality}_{key}"] = torch.from_numpy(extra)
                 lengths[f"{modality}_{key}"] = int(extra.shape[0])
                 paths[f"{modality}_{key}"] = str(path)
+            if modality in self.extra_logit_modalities:
+                logits = load_pickle_logits(path)
+                inputs[f"{modality}_logits"] = torch.from_numpy(logits)
+                lengths[f"{modality}_logits"] = 1
+                paths[f"{modality}_logits"] = str(path)
         observed = torch.tensor(
             [record["targets"][target] is not None for target in TARGETS],
             dtype=torch.bool,
