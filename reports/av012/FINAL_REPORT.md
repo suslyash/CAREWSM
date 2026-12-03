@@ -32,3 +32,7 @@ Patient/healthy recall breakdowns and all six metrics are stored in `final_test.
 3. Video provides a measurable contribution in the selected AV model. The AV gain over AV-011 E4 is **+1.04 percentage points**.
 4. Adding text to the AVT mixture did not improve the final TEST average. This is a fixed TEST observation, not a basis for changing the selected model.
 5. The remaining weakness is patient recall, especially WSM Parkinson (AV 66.41%, AVT 64.12%). The next validation-only study should test a disease-specific reliability gate with a calibrated class-balanced loss, preserving the frozen anchors and the same five-fold selection rule.
+
+## Logit-only follow-up
+
+A separate follow-up used only the precomputed `logits` arrays from the existing audio, video, and text feature artifacts; no audio model or checkpoint was loaded. The AV logits-only model reached **83.07% ± 4.39% Validation** and **80.86% ± 1.43% TEST**. The AVT logits-only model reached **83.47% ± 4.52% Validation** and **80.78% ± 1.67% TEST**. Thus, stored unimodal logits are sufficient to reproduce and slightly improve the AV-012 TEST range, but AVT still remains below the 82% target. Details are in `reports/av012/logit_fusion/LOGIT_FUSION_REPORT.md`.
