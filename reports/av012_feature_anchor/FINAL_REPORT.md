@@ -2,6 +2,10 @@
 
 The M2 attention block consumes Audio `shared_features` and Video `shared_features`; its raw anchor is the stored `audio_id2.logits` array. No unimodal checkpoint is loaded or called.
 
+## Evaluation provenance
+
+The original run selected checkpoints using VAL, but its reporting script wrote the selection manifest only after calculating TEST. This reporting error was corrected retrospectively; no new model training or TEST run was performed for the correction. Future runs must call `validate` before `final-test`.
+
 ## Results
 
 | Model | VAL Overall UAR ± SD | TEST Overall UAR ± SD |
