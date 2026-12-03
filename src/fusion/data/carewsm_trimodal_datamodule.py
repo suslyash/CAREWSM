@@ -56,11 +56,15 @@ class CAREWSMTrimodalDataModule(DataModule):
         shuffle_train: bool = False,
         common_cohort: bool = False,
         validity_manifest: str | None = None,
+        strict_test_split: bool = False,
+        extra_representation_keys: dict[str, list[str]] | None = None,
     ) -> None:
         if fold not in FOLDS:
             raise ValueError("fold must be one of 0, 1, 2, 3, 4")
         self.fold = fold
         self.common_cohort = bool(common_cohort)
+        self.strict_test_split = bool(strict_test_split)
+        self.extra_representation_keys = extra_representation_keys or {}
         self.valid_sources = None
         if validity_manifest is not None:
             self.valid_sources = {
@@ -88,19 +92,19 @@ class CAREWSMTrimodalDataModule(DataModule):
         self.views = self._build_views()
         datasets = {
             name: CAREWSMTrimodalDataset(
-                view, self.sources, representation_key=representation_key
+                view,
+                self.sources,
+                representation_key=representation_key,
+                extra_representation_keys=self.extra_representation_keys,
             )
             for name, view in self.views.items()
         }
+        val_datasets = {"val_care": datasets["val_care"], "val_wsm": datasets["val_wsm"]}
+        test_datasets = {"test_care": datasets["test_care"], "test_wsm": datasets["test_wsm"]}
         super().__init__(
             train_dataset=datasets["train"],
-            val_dataset={
-                "val_care": datasets["val_care"],
-                "val_wsm": datasets["val_wsm"],
-                "test_care": datasets["test_care"],
-                "test_wsm": datasets["test_wsm"],
-            },
-            test_dataset=None,
+            val_dataset=val_datasets if self.strict_test_split else {**val_datasets, **test_datasets},
+            test_dataset=test_datasets if self.strict_test_split else None,
             batch_size=batch_size,
             num_workers=num_workers,
             pin_memory=False,

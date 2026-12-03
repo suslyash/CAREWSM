@@ -40,6 +40,7 @@ class CAREWSMTrimodalDataset(Dataset[dict[str, Any]]):
         video_source=None,
         text_source=None,
         representation_key="shared_features",
+        extra_representation_keys=None,
     ):
         self.records = tuple(records)
         if isinstance(sources, dict):
@@ -57,6 +58,10 @@ class CAREWSMTrimodalDataset(Dataset[dict[str, Any]]):
         }
         self.modalities = tuple(self.sources)
         self.representation_key = representation_key
+        self.extra_representation_keys = {
+            modality: tuple(keys)
+            for modality, keys in (extra_representation_keys or {}).items()
+        }
 
     def __len__(self) -> int:
         return len(self.records)
@@ -70,6 +75,11 @@ class CAREWSMTrimodalDataset(Dataset[dict[str, Any]]):
             inputs[modality] = torch.from_numpy(values)
             lengths[modality] = int(values.shape[0])
             paths[modality] = str(path)
+            for key in self.extra_representation_keys.get(modality, ()):
+                extra = load_pickle_array(path, key)
+                inputs[f"{modality}_{key}"] = torch.from_numpy(extra)
+                lengths[f"{modality}_{key}"] = int(extra.shape[0])
+                paths[f"{modality}_{key}"] = str(path)
         observed = torch.tensor(
             [record["targets"][target] is not None for target in TARGETS],
             dtype=torch.bool,
