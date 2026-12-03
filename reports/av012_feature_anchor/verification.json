@@ -1,0 +1,410 @@
+{
+  "status": "PASS",
+  "folds": [
+    {
+      "fold": 0,
+      "config_sha256": "24f54f523c932fca8ec17d4591ee0dd27d3fcbc4b10667346d56758631249378",
+      "populations": {
+        "train": {
+          "samples": 6798,
+          "sha256": "04e6e27ca73958969d9e44100661e36a69d4f1cc2a27988bede5130c893e87b6"
+        },
+        "val_care": {
+          "samples": 327,
+          "sha256": "7b399d88f667bf80256af4a3742159686f9a6155314e580327cdc7676924784c"
+        },
+        "val_wsm": {
+          "samples": 1403,
+          "sha256": "21052b2955d7a5c88746d7a1875576d357a62fb051e0ef233507626c0526d837"
+        },
+        "test_care": {
+          "samples": 304,
+          "sha256": "f718591f5dd82d4c858eaf68c031c4550a8a3d68e2b32aa7460d207be477c185"
+        },
+        "test_wsm": {
+          "samples": 1341,
+          "sha256": "2a677ffd99ba030fa414458a3c2be64e5c5c8dfc43ea6c0fa137b54cbbbb6eba"
+        }
+      },
+      "input_shapes": {
+        "audio": [
+          32,
+          1,
+          64
+        ],
+        "audio_logits": [
+          32,
+          1,
+          2
+        ],
+        "video": [
+          32,
+          1,
+          128
+        ]
+      },
+      "initial_anchor_exact": true,
+      "weight_audit": {
+        "depression": {
+          "observed_train_ratio": 1.7895054282267793,
+          "preserved_original_weight": 1.759119861030689
+        },
+        "parkinson": {
+          "observed_train_ratio": 2.3545893719806763,
+          "preserved_original_weight": 2.358878504672897
+        }
+      },
+      "train_val_audio_logits_sha256": "5997e816ee13b51333c0c93819ee4188dd55da04a59d4ad8c9e27b8c16a9a689",
+      "gradient_l1_after_first_update": {
+        "queries": 1.9015218640561216e-05,
+        "projections.audio.0.weight": 7.766218186588958e-05,
+        "projections.audio.0.bias": 8.324497321154922e-05,
+        "projections.audio.1.weight": 0.007179745472967625,
+        "projections.audio.1.bias": 0.00013704338925890625,
+        "projections.video.0.weight": 0.0001513706229161471,
+        "projections.video.0.bias": 0.00019125992548651993,
+        "projections.video.1.weight": 0.019300101324915886,
+        "projections.video.1.bias": 0.00018282074597664177,
+        "attention.in_proj_weight": 0.010937165468931198,
+        "attention.in_proj_bias": 0.0007612928748130798,
+        "attention.out_proj.weight": 0.013976795598864555,
+        "attention.out_proj.bias": 0.0012766685103997588,
+        "norm.weight": 0.0002339571074116975,
+        "norm.bias": 0.00026408370467834175,
+        "delta_heads.0.weight": 1.7133569717407227,
+        "delta_heads.0.bias": 0.03559323772788048,
+        "delta_heads.1.weight": 0.6262156367301941,
+        "delta_heads.1.bias": 0.010672947391867638,
+        "gates.0.weight": 0.003633771790191531,
+        "gates.0.bias": 8.744747174205258e-05,
+        "gates.1.weight": 0.0014012462925165892,
+        "gates.1.bias": 3.184439628967084e-05
+      },
+      "trainable_parameters": 29956
+    },
+    {
+      "fold": 1,
+      "config_sha256": "6f654aaa09f2bb6e3a00477659fff97c4fbc1eab218a119749320bcf94fe199d",
+      "populations": {
+        "train": {
+          "samples": 6826,
+          "sha256": "cfc55b2188ea4fdfca32ec35ccf2d7cb9d12318cee147b38acc4c98b25888a56"
+        },
+        "val_care": {
+          "samples": 330,
+          "sha256": "fa064fb4a08f59dffeb3151ec6e668569c4f976030bc6b9ed6cffd2a5795116a"
+        },
+        "val_wsm": {
+          "samples": 1372,
+          "sha256": "5c481710afce0ac9056db51e601c7df22b1f4b78d77e46abfc586b5d7a8a8874"
+        },
+        "test_care": {
+          "samples": 304,
+          "sha256": "9980c0fed009b155ba0aa0878111d1bcc9e28fe1888434587aa26c057a96b921"
+        },
+        "test_wsm": {
+          "samples": 1341,
+          "sha256": "303b3d48638c9a538809a9e02f2d2ff1d1e8d1caca11d7317e8fd51d775f4618"
+        }
+      },
+      "input_shapes": {
+        "audio": [
+          32,
+          1,
+          64
+        ],
+        "audio_logits": [
+          32,
+          1,
+          2
+        ],
+        "video": [
+          32,
+          1,
+          128
+        ]
+      },
+      "initial_anchor_exact": true,
+      "weight_audit": {
+        "depression": {
+          "observed_train_ratio": 1.7604042806183116,
+          "preserved_original_weight": 1.747422680412371
+        },
+        "parkinson": {
+          "observed_train_ratio": 2.351637764932563,
+          "preserved_original_weight": 2.375234521575985
+        }
+      },
+      "train_val_audio_logits_sha256": "f496a443a18e42ff7247be037fe7f1bea014ec360fcf6d53cbd82e31d0cf3320",
+      "gradient_l1_after_first_update": {
+        "queries": 1.0706551620387472e-05,
+        "projections.audio.0.weight": 6.702685641357675e-05,
+        "projections.audio.0.bias": 7.081410876708105e-05,
+        "projections.audio.1.weight": 0.006909828633069992,
+        "projections.audio.1.bias": 0.00010119570652022958,
+        "projections.video.0.weight": 0.00010083202505484223,
+        "projections.video.0.bias": 0.00010255459346808493,
+        "projections.video.1.weight": 0.015727266669273376,
+        "projections.video.1.bias": 0.00011226744391024113,
+        "attention.in_proj_weight": 0.007888232357800007,
+        "attention.in_proj_bias": 0.0003569104883354157,
+        "attention.out_proj.weight": 0.00787839014083147,
+        "attention.out_proj.bias": 0.0004579772939905524,
+        "norm.weight": 0.00012396706733852625,
+        "norm.bias": 6.033607496647164e-05,
+        "delta_heads.0.weight": 0.8954830765724182,
+        "delta_heads.0.bias": 0.0033028183970600367,
+        "delta_heads.1.weight": 0.34418895840644836,
+        "delta_heads.1.bias": 0.010046872310340405,
+        "gates.0.weight": 0.0012773924972862005,
+        "gates.0.bias": 4.493926098803058e-05,
+        "gates.1.weight": 0.0007324116304516792,
+        "gates.1.bias": 1.771175993781071e-05
+      },
+      "trainable_parameters": 29956
+    },
+    {
+      "fold": 2,
+      "config_sha256": "94643f5a6d5776dff2033ef835fb1ac25d9eeef82ecac7d8aee067a6b475a280",
+      "populations": {
+        "train": {
+          "samples": 6852,
+          "sha256": "8ddbf3246caf9220d4368c6c85493fe11651222e89932792862662ca9901c0d8"
+        },
+        "val_care": {
+          "samples": 318,
+          "sha256": "6686c3758b19b50dd903029a900205726072bd47110431eeed126cd1330c7e9b"
+        },
+        "val_wsm": {
+          "samples": 1358,
+          "sha256": "c1eeb5b06e43bf7696fdf965a734c32abbe281a0de30ffdf1b416c800e599b56"
+        },
+        "test_care": {
+          "samples": 304,
+          "sha256": "c230231e22f0405c3a1e8fd27bfff96bb47e489599bb190cc36025274333f36f"
+        },
+        "test_wsm": {
+          "samples": 1341,
+          "sha256": "8a27b71ec30e09ad155fadc6f6359b285f673fa80259d21f8dfae5639b6759fe"
+        }
+      },
+      "input_shapes": {
+        "audio": [
+          32,
+          1,
+          64
+        ],
+        "audio_logits": [
+          32,
+          1,
+          2
+        ],
+        "video": [
+          32,
+          1,
+          128
+        ]
+      },
+      "initial_anchor_exact": true,
+      "weight_audit": {
+        "depression": {
+          "observed_train_ratio": 1.7665876777251184,
+          "preserved_original_weight": 1.748143917761279
+        },
+        "parkinson": {
+          "observed_train_ratio": 2.349328214971209,
+          "preserved_original_weight": 2.3653308480894686
+        }
+      },
+      "train_val_audio_logits_sha256": "57d339c3fc185ba4d5d9bcbaa99278493e16e49f31f6cc008e1f1f45079523a7",
+      "gradient_l1_after_first_update": {
+        "queries": 8.382939995499328e-06,
+        "projections.audio.0.weight": 3.87606633012183e-05,
+        "projections.audio.0.bias": 3.5768567613558844e-05,
+        "projections.audio.1.weight": 0.00376717047765851,
+        "projections.audio.1.bias": 5.5412412621080875e-05,
+        "projections.video.0.weight": 6.436311377910897e-05,
+        "projections.video.0.bias": 4.834240098716691e-05,
+        "projections.video.1.weight": 0.008884694427251816,
+        "projections.video.1.bias": 6.014528116793372e-05,
+        "attention.in_proj_weight": 0.004012134857475758,
+        "attention.in_proj_bias": 0.0002330566494492814,
+        "attention.out_proj.weight": 0.005115713458508253,
+        "attention.out_proj.bias": 0.0004480652860365808,
+        "norm.weight": 9.836287790676579e-05,
+        "norm.bias": 8.124405576381832e-05,
+        "delta_heads.0.weight": 0.5600259900093079,
+        "delta_heads.0.bias": 0.006787541788071394,
+        "delta_heads.1.weight": 0.42360416054725647,
+        "delta_heads.1.bias": 0.010997546836733818,
+        "gates.0.weight": 0.001186405774205923,
+        "gates.0.bias": 2.834064252965618e-05,
+        "gates.1.weight": 0.000844445254188031,
+        "gates.1.bias": 2.1730054868385196e-05
+      },
+      "trainable_parameters": 29956
+    },
+    {
+      "fold": 3,
+      "config_sha256": "fb838c3e70d985b47ebdcc7c49c5dd8ead653e565091c64450841d14bb290fd4",
+      "populations": {
+        "train": {
+          "samples": 6817,
+          "sha256": "43fd64c7a3746dff8aa1b681408136a1f4b30ae895e7a88cf6bde1b8217e644a"
+        },
+        "val_care": {
+          "samples": 314,
+          "sha256": "ec9765d769fab45211007c9ccf2d9619f9ea8b618f78ee0c1a24c7025bc3d71f"
+        },
+        "val_wsm": {
+          "samples": 1397,
+          "sha256": "441874e31d1f44debbb41443ee3b5bc77b6955466d256d5f90de594f0f8a8e10"
+        },
+        "test_care": {
+          "samples": 304,
+          "sha256": "7f5890a789756bb9c2ef9907e688f235d7b0f28a691d6aa8247612ae573604ae"
+        },
+        "test_wsm": {
+          "samples": 1341,
+          "sha256": "10d362d467015cc408f5506b4fa1ce1d2d627f3b64b304e581ae5bd9cb5bc9d0"
+        }
+      },
+      "input_shapes": {
+        "audio": [
+          32,
+          1,
+          64
+        ],
+        "audio_logits": [
+          32,
+          1,
+          2
+        ],
+        "video": [
+          32,
+          1,
+          128
+        ]
+      },
+      "initial_anchor_exact": true,
+      "weight_audit": {
+        "depression": {
+          "observed_train_ratio": 1.7634854771784232,
+          "preserved_original_weight": 1.739749430523918
+        },
+        "parkinson": {
+          "observed_train_ratio": 2.4023552502453387,
+          "preserved_original_weight": 2.4134980988593155
+        }
+      },
+      "train_val_audio_logits_sha256": "eb5aef1ab25bde656064d94e3de4f1d7eb2ea204f8600d99c7df2d5bb85b5e14",
+      "gradient_l1_after_first_update": {
+        "queries": 6.152896730782231e-06,
+        "projections.audio.0.weight": 2.6576832169666886e-05,
+        "projections.audio.0.bias": 2.741159187280573e-05,
+        "projections.audio.1.weight": 0.0030211342964321375,
+        "projections.audio.1.bias": 4.751321830553934e-05,
+        "projections.video.0.weight": 5.573558883043006e-05,
+        "projections.video.0.bias": 5.5461208830820397e-05,
+        "projections.video.1.weight": 0.007859456352889538,
+        "projections.video.1.bias": 6.179678894113749e-05,
+        "attention.in_proj_weight": 0.0031402541790157557,
+        "attention.in_proj_bias": 0.0002360096259508282,
+        "attention.out_proj.weight": 0.004121803212910891,
+        "attention.out_proj.bias": 0.0002706842788029462,
+        "norm.weight": 6.050965384929441e-05,
+        "norm.bias": 3.105085124843754e-05,
+        "delta_heads.0.weight": 0.39895790815353394,
+        "delta_heads.0.bias": 0.000827514217235148,
+        "delta_heads.1.weight": 0.20613989233970642,
+        "delta_heads.1.bias": 0.004696572199463844,
+        "gates.0.weight": 0.0006352815544232726,
+        "gates.0.bias": 1.9989238353446126e-05,
+        "gates.1.weight": 0.0005015981150791049,
+        "gates.1.bias": 1.0541792107687797e-05
+      },
+      "trainable_parameters": 29956
+    },
+    {
+      "fold": 4,
+      "config_sha256": "64c15e48e271140e31114086e5dab9ebdf75871d7c334ec61c6dc985139761ba",
+      "populations": {
+        "train": {
+          "samples": 6819,
+          "sha256": "2912eed48d087525e0125ffbc5c8cd0098c4f3de9f88507d36ab5d50c5421080"
+        },
+        "val_care": {
+          "samples": 337,
+          "sha256": "100642b1cc0f2d1bfa179160e7876bb93bd78679542c7595922cdada05606564"
+        },
+        "val_wsm": {
+          "samples": 1372,
+          "sha256": "9a4e0cdf6bfb2e1b345bb0e1fad0c0952544bf407edc82d47de7fb9ae907637a"
+        },
+        "test_care": {
+          "samples": 304,
+          "sha256": "60c05ec355cc2c2a97a829469e3b410e916abdee20f2aa43d6597deb66718a94"
+        },
+        "test_wsm": {
+          "samples": 1341,
+          "sha256": "53eb0043eeee173bb8e7db305f99c0b7aff754a95e3ffc6f468ff7a9f134725f"
+        }
+      },
+      "input_shapes": {
+        "audio": [
+          32,
+          1,
+          64
+        ],
+        "audio_logits": [
+          32,
+          1,
+          2
+        ],
+        "video": [
+          32,
+          1,
+          128
+        ]
+      },
+      "initial_anchor_exact": true,
+      "weight_audit": {
+        "depression": {
+          "observed_train_ratio": 1.7578822129684712,
+          "preserved_original_weight": 1.740846681922197
+        },
+        "parkinson": {
+          "observed_train_ratio": 2.3448940269749516,
+          "preserved_original_weight": 2.3594771241830066
+        }
+      },
+      "train_val_audio_logits_sha256": "9921a6974a6e35be5da0a05aa33ac1bdb7969e02c3495faf288a81afac97a4d7",
+      "gradient_l1_after_first_update": {
+        "queries": 5.797433914267458e-06,
+        "projections.audio.0.weight": 5.3076193580636755e-05,
+        "projections.audio.0.bias": 5.211531606619246e-05,
+        "projections.audio.1.weight": 0.004933016374707222,
+        "projections.audio.1.bias": 7.889941480243579e-05,
+        "projections.video.0.weight": 8.208306826418266e-05,
+        "projections.video.0.bias": 8.356195758096874e-05,
+        "projections.video.1.weight": 0.010851200670003891,
+        "projections.video.1.bias": 8.803867967799306e-05,
+        "attention.in_proj_weight": 0.004715172573924065,
+        "attention.in_proj_bias": 0.00023342383792623878,
+        "attention.out_proj.weight": 0.006507636979222298,
+        "attention.out_proj.bias": 0.00035468032001517713,
+        "norm.weight": 7.624781574122608e-05,
+        "norm.bias": 7.309720240300521e-05,
+        "delta_heads.0.weight": 0.6783630847930908,
+        "delta_heads.0.bias": 0.010647562332451344,
+        "delta_heads.1.weight": 0.08411641418933868,
+        "delta_heads.1.bias": 0.002063821069896221,
+        "gates.0.weight": 0.0013111571315675974,
+        "gates.0.bias": 3.445049878791906e-05,
+        "gates.1.weight": 0.00015794101636856794,
+        "gates.1.bias": 4.308979896450182e-06
+      },
+      "trainable_parameters": 29956
+    }
+  ]
+}
