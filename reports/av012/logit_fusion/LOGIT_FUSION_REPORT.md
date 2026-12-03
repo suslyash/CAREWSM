@@ -9,6 +9,6 @@ This follow-up uses the `logits` arrays stored in the existing `audio_id2`, `vid
 | AV-012 AV M2 + L1 | 82.68% ± 3.89% | 80.76% ± 1.55% |
 | AV-012 AVT M3 + L1 | 82.54% ± 3.45% | 80.32% ± 1.96% |
 
-The logit-only AVT model is +0.46 percentage points above the AV-012 AVT TEST result and is marginally above the AV logit-only result (+0.02 points), but remains below the 82% target. It also exceeds the AV-012 A2T10 TEST baseline (78.95%). This supports the hypothesis that useful information is already present in the stored unimodal logits and that a full audio checkpoint is not required for this fusion head.
+The logit-only AVT model is +0.46 percentage points above the AV-012 AVT TEST result and is slightly below the AV logit-only result (-0.08 points), but remains below the 82% target. It also exceeds the AV-012 A2T10 TEST baseline (78.95%). This supports the hypothesis that useful information is already present in the stored unimodal logits and that a full audio checkpoint is not required for this fusion head.
 
 The result is a separate follow-up evidence block, not a replacement of the AV-012 M2/M3 architecture results. All fold-level Validation and TEST metrics are in the adjacent JSON/CSV files.
