@@ -42,15 +42,16 @@ def _config(mode: str, kind: str, fold: int, run: str) -> dict:
     is_avt = kind == "AVT"
     modalities = ["audio", "video"] + (["text"] if is_avt else [])
     anchor = anchors(fold)
-    base = anchor["AT"] if mode == "e1" and is_avt else anchor["A"]
-    base_model = "token_attention" if mode == "e1" and is_avt else "concat"
+    use_at_anchor = is_avt and mode in {"e1", "e2", "e3"}
+    base = anchor["AT"] if use_at_anchor else anchor["A"]
+    base_model = "token_attention" if use_at_anchor else "concat"
     params = {
         "mode": mode,
         "modalities": modalities,
         "dimensions": {"audio": 64, "video": 128, "text": 64},
         "base_checkpoint": str(base),
-        "base_modalities": ["audio", "text"] if mode == "e1" and is_avt else ["audio"],
-        "base_dimensions": {"audio": 64, "text": 64} if mode == "e1" and is_avt else {"audio": 64},
+        "base_modalities": ["audio", "text"] if use_at_anchor else ["audio"],
+        "base_dimensions": {"audio": 64, "text": 64} if use_at_anchor else {"audio": 64},
         "base_model": base_model,
         "video_checkpoint": str(anchor["V"]),
         "video_base_modalities": ["video"],

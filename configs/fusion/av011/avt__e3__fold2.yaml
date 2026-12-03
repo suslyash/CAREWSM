@@ -32,12 +32,14 @@ model:
       audio: 64
       video: 128
       text: 64
-    base_checkpoint: /media/maxim/Programs/Projects/CAREWSM/logs/fusion/advanced/unimodal__A2__fold2_2026-11-30_03-03_carewsm_fusion_concat_control_4468b7ec/checkpoints/epoch=2_val_mean_corpora_tasks_macro_recall=0.7890.pt
+    base_checkpoint: /media/maxim/Programs/Projects/CAREWSM/logs/fusion/advanced/token_attention__A2_T10__fold2_2026-11-29_21-18_carewsm_modality_token_attention_0fb1804f/checkpoints/epoch=24_val_mean_corpora_tasks_macro_recall=0.8029.pt
     base_modalities:
     - audio
+    - text
     base_dimensions:
       audio: 64
-    base_model: concat
+      text: 64
+    base_model: token_attention
     video_checkpoint: /media/maxim/Programs/Projects/CAREWSM/logs/fusion/advanced/unimodal__V4__fold2_2026-11-30_03-16_carewsm_fusion_concat_control_dd50cdb5/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.6623.pt
     video_base_modalities:
     - video
