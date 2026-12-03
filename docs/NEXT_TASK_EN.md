@@ -1,5 +1,10 @@
 # NEXT TASK
 
+## Latest explicit owner instruction — 2026-11-29
+
+AV-010 advanced fusion implementation is prepared on `codex/av-010-advanced-fusion`. The owner will launch the fixed 355-fold-run matrix through tmux. No training was launched by Codex and no performance improvement is established. See `reports/av_advanced_fusion/README.md` and `VERIFICATION.md`. This explicit authorization supersedes the historical AV-001-only implementation restriction below, while preserving fixed folds, labels, VAL-only selection and descriptive TEST. Results remain exploratory because upstream provenance and independent CARE cross-disease observation evidence are unresolved. No tuning, extra training budget or re-extraction is authorized.
+
+
 ## Completed integration sequence
 
 **Status: COMPLETE AND MERGED.**

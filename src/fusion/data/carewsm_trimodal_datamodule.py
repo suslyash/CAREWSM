@@ -55,18 +55,30 @@ class CAREWSMTrimodalDataModule(DataModule):
         num_workers: int = 0,
         shuffle_train: bool = False,
         common_cohort: bool = False,
+        validity_manifest: str | None = None,
+        strict_test_split: bool = False,
+        extra_representation_keys: dict[str, list[str]] | None = None,
+        extra_logit_modalities: list[str] | None = None,
     ) -> None:
         if fold not in FOLDS:
             raise ValueError("fold must be one of 0, 1, 2, 3, 4")
         self.fold = fold
         self.common_cohort = bool(common_cohort)
+        self.strict_test_split = bool(strict_test_split)
+        self.extra_representation_keys = extra_representation_keys or {}
+        self.extra_logit_modalities = tuple(extra_logit_modalities or ())
+        self.valid_sources = None
+        if validity_manifest is not None:
+            self.valid_sources = {
+                (row["corpus"], row["sample_id"], row["source"])
+                for row in read_rows(Path(validity_manifest))
+                if int(row["fold"]) == fold and row["status"] == "valid"
+            }
         self.modalities = tuple(modalities)
-        if len(self.modalities) not in (2, 3) or len(set(self.modalities)) != len(
+        if len(self.modalities) not in (1, 2, 3) or len(set(self.modalities)) != len(
             self.modalities
         ):
-            raise ValueError(
-                "modalities must contain exactly two or three distinct names"
-            )
+            raise ValueError("modalities must contain one, two or three distinct names")
         if any(modality not in FAMILIES for modality in self.modalities):
             raise ValueError(f"unsupported modality in {self.modalities}")
         selected = {"audio": audio_source, "video": video_source, "text": text_source}
@@ -81,18 +93,21 @@ class CAREWSMTrimodalDataModule(DataModule):
         self.records = self._join_sources()
         self.views = self._build_views()
         datasets = {
-            name: CAREWSMTrimodalDataset(view, self.sources, representation_key)
+            name: CAREWSMTrimodalDataset(
+                view,
+                self.sources,
+                representation_key=representation_key,
+                extra_representation_keys=self.extra_representation_keys,
+                extra_logit_modalities=self.extra_logit_modalities,
+            )
             for name, view in self.views.items()
         }
+        val_datasets = {"val_care": datasets["val_care"], "val_wsm": datasets["val_wsm"]}
+        test_datasets = {"test_care": datasets["test_care"], "test_wsm": datasets["test_wsm"]}
         super().__init__(
             train_dataset=datasets["train"],
-            val_dataset={
-                "val_care": datasets["val_care"],
-                "val_wsm": datasets["val_wsm"],
-                "test_care": datasets["test_care"],
-                "test_wsm": datasets["test_wsm"],
-            },
-            test_dataset=None,
+            val_dataset=val_datasets if self.strict_test_split else {**val_datasets, **test_datasets},
+            test_dataset=test_datasets if self.strict_test_split else None,
             batch_size=batch_size,
             num_workers=num_workers,
             pin_memory=False,
@@ -220,11 +235,21 @@ class CAREWSMTrimodalDataModule(DataModule):
             for field in ("profile_id", "video_id", "label_id", "subgroup"):
                 if row.get(field) and row[field] != record[field]:
                     raise ValueError(f"fold metadata mismatch for {key}: {field}")
-            required = ALL_FAMILIES if self.common_cohort else tuple(self.sources.values())
+            required = (
+                ALL_FAMILIES if self.common_cohort else tuple(self.sources.values())
+            )
+            if self.valid_sources is not None and not all(
+                (corpus, sample_id, source) in self.valid_sources for source in required
+            ):
+                continue
             all_paths = {
                 source: self._artifact_path(record, source) for source in required
             }
             if not all(path.is_file() for path in all_paths.values()):
+                if self.valid_sources is not None:
+                    raise ValueError(
+                        "Audited valid artifact disappeared; rerun the audit"
+                    )
                 continue
             record["artifact_paths"] = {
                 modality: str(all_paths[self.sources[modality]])

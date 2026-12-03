@@ -1,0 +1,141 @@
+{
+  "selection": "validation_only",
+  "winners": {
+    "AV": {
+      "kind": "AV",
+      "mode": "e4",
+      "overall_val_uar_mean": 0.8172538824084375,
+      "overall_val_uar_sd": 0.03781731265392309,
+      "folds": [
+        {
+          "run_name": "av__e4__fold0",
+          "kind": "AV",
+          "mode": "e4",
+          "fold": "0",
+          "config": "configs/fusion/av011/av__e4__fold0.yaml",
+          "config_sha256": "ce31b4c427d4e9d40dff26832e96602244ca75bf16d3952aa9e1a65fe2f2e768",
+          "overall_val_uar": 0.8077171696624028,
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av011/av__e4__fold0_2026-12-03_21-08_carewsm_av011_audio_anchored_b6cb1246/checkpoints/epoch=2_val_mean_corpora_tasks_macro_recall=0.8077.pt",
+          "checkpoint_sha256": "f70f8ca64361e48d03089d4282408f9e143c98e3c4564026a376241e68f6406b",
+          "selected_epoch": 2
+        },
+        {
+          "run_name": "av__e4__fold1",
+          "kind": "AV",
+          "mode": "e4",
+          "fold": "1",
+          "config": "configs/fusion/av011/av__e4__fold1.yaml",
+          "config_sha256": "87d3c8c8206f151431125a496f3ae91653c92a857a39e18fb0e3387d325abd2b",
+          "overall_val_uar": 0.8451105198042127,
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av011/av__e4__fold1_2026-12-03_21-09_carewsm_av011_audio_anchored_88cdf59d/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.8451.pt",
+          "checkpoint_sha256": "fc573915283225c50ee0448afabd881d68ad7b14ee03e0658ca31a044f966a63",
+          "selected_epoch": 1
+        },
+        {
+          "run_name": "av__e4__fold2",
+          "kind": "AV",
+          "mode": "e4",
+          "fold": "2",
+          "config": "configs/fusion/av011/av__e4__fold2.yaml",
+          "config_sha256": "01c5d30276c70afa05199c5510d07ed267453148fffb731602a1fc899fb7f7aa",
+          "overall_val_uar": 0.7843989785989648,
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av011/av__e4__fold2_2026-12-03_21-10_carewsm_av011_audio_anchored_a3a82577/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.7844.pt",
+          "checkpoint_sha256": "105426ee08ab62d9ae6ac80d7a7d7d45d1155a6422738256b0e0e2b92d8ef064",
+          "selected_epoch": 1
+        },
+        {
+          "run_name": "av__e4__fold3",
+          "kind": "AV",
+          "mode": "e4",
+          "fold": "3",
+          "config": "configs/fusion/av011/av__e4__fold3.yaml",
+          "config_sha256": "bee793bd18ce4dd91f9b311b0015628f71c958248c42f2e54bc08b0488f3bbd2",
+          "overall_val_uar": 0.7816927723465833,
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av011/av__e4__fold3_2026-12-03_21-11_carewsm_av011_audio_anchored_04a9d214/checkpoints/epoch=2_val_mean_corpora_tasks_macro_recall=0.7817.pt",
+          "checkpoint_sha256": "57aa8bdff0c30aa510c63281f93cde72e21209ab6c44c64754283f526c7a9b50",
+          "selected_epoch": 2
+        },
+        {
+          "run_name": "av__e4__fold4",
+          "kind": "AV",
+          "mode": "e4",
+          "fold": "4",
+          "config": "configs/fusion/av011/av__e4__fold4.yaml",
+          "config_sha256": "2e41500a3bcfd3d9bc15ea00a22ba6184fc409e9a0841763610fd104f0e8e1e6",
+          "overall_val_uar": 0.8673499716300244,
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av011/av__e4__fold4_2026-12-03_21-12_carewsm_av011_audio_anchored_6755ea8d/checkpoints/epoch=2_val_mean_corpora_tasks_macro_recall=0.8673.pt",
+          "checkpoint_sha256": "aa14679fa5e403e1b7c1cf639ed012ee2fd6b1bfddcde5c4fa19b07a3b70eeff",
+          "selected_epoch": 2
+        }
+      ]
+    },
+    "AVT": {
+      "kind": "AVT",
+      "mode": "e3",
+      "overall_val_uar_mean": 0.8249733152381592,
+      "overall_val_uar_sd": 0.03774046955201431,
+      "folds": [
+        {
+          "run_name": "avt__e3__fold0",
+          "kind": "AVT",
+          "mode": "e3",
+          "fold": "0",
+          "config": "configs/fusion/av011/avt__e3__fold0.yaml",
+          "config_sha256": "155a871ded652c31a66d861905e1af9553e389ac06ba27f65537710a8b3a844d",
+          "overall_val_uar": 0.8017540794316724,
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av011/avt__e3__fold0_2026-12-03_21-18_carewsm_av011_audio_anchored_fce4fc2a/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.8018.pt",
+          "checkpoint_sha256": "799c4c78c625e960c1b71afe5076cfef5d4487737f60604906197ef78a10d362",
+          "selected_epoch": 1
+        },
+        {
+          "run_name": "avt__e3__fold1",
+          "kind": "AVT",
+          "mode": "e3",
+          "fold": "1",
+          "config": "configs/fusion/av011/avt__e3__fold1.yaml",
+          "config_sha256": "51f1b8874316ff4f1bd1a355addddb852ed4ebf808441b10dc3d5f11b42a90b5",
+          "overall_val_uar": 0.8523694225722764,
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av011/avt__e3__fold1_2026-12-03_21-19_carewsm_av011_audio_anchored_c91d11ad/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.8524.pt",
+          "checkpoint_sha256": "ff3ae8840c0d8d0d7e06f1d11e9d2a63cb8c40bab6dde64c7417f7226322f206",
+          "selected_epoch": 1
+        },
+        {
+          "run_name": "avt__e3__fold2",
+          "kind": "AVT",
+          "mode": "e3",
+          "fold": "2",
+          "config": "configs/fusion/av011/avt__e3__fold2.yaml",
+          "config_sha256": "8828e303167d6ecd5f8d4a4abc96f355838d6a37a14a521c9f831bb398d494ef",
+          "overall_val_uar": 0.8069228549878812,
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av011/avt__e3__fold2_2026-12-03_21-20_carewsm_av011_audio_anchored_50f5224f/checkpoints/epoch=7_val_mean_corpora_tasks_macro_recall=0.8069.pt",
+          "checkpoint_sha256": "7d499eaf31f39d1116d5c53ed9a2d9ddb421058dcff29799e3583b4ab0fa1cbd",
+          "selected_epoch": 7
+        },
+        {
+          "run_name": "avt__e3__fold3",
+          "kind": "AVT",
+          "mode": "e3",
+          "fold": "3",
+          "config": "configs/fusion/av011/avt__e3__fold3.yaml",
+          "config_sha256": "5d996573a3f56a2767c689d911183fdd3965d4987094b511e57deea6529576a2",
+          "overall_val_uar": 0.7872691238786407,
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av011/avt__e3__fold3_2026-12-03_21-21_carewsm_av011_audio_anchored_46f92f26/checkpoints/epoch=2_val_mean_corpora_tasks_macro_recall=0.7873.pt",
+          "checkpoint_sha256": "1da55640df0c74ded73d732f5397798c8ba69b0f667dd618a29ee2c403c88477",
+          "selected_epoch": 2
+        },
+        {
+          "run_name": "avt__e3__fold4",
+          "kind": "AVT",
+          "mode": "e3",
+          "fold": "4",
+          "config": "configs/fusion/av011/avt__e3__fold4.yaml",
+          "config_sha256": "07b8074727f8bbb77231543ed6b9ad66c59fbbcb003000de80bd0708ea988088",
+          "overall_val_uar": 0.8765510953203255,
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av011/avt__e3__fold4_2026-12-03_21-22_carewsm_av011_audio_anchored_4cbaa4b6/checkpoints/epoch=3_val_mean_corpora_tasks_macro_recall=0.8766.pt",
+          "checkpoint_sha256": "f3e097a04fe06caebb0d2cdd89bda0f12ea90f087d260df37c0b739e7cc7ca68",
+          "selected_epoch": 3
+        }
+      ]
+    }
+  }
+}

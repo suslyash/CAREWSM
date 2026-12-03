@@ -1,0 +1,74 @@
+data:
+  name: carewsm_fusion
+  params:
+    care_root: /media/maxim/Databases/CARE
+    wsm_root: /media/maxim/Databases/WSM_NEW
+    manifest: reports/feature_audit/sample_feature_availability.csv
+    validity_manifest: logs/fusion/advanced/audit/availability.csv
+    fold: 3
+    modalities: &id001
+    - audio
+    - video
+    audio_source: audio_id2
+    video_source: video_4
+    text_source: text_id10
+    representation_key: shared_features
+    extra_logit_modalities: *id001
+    common_cohort: true
+    strict_test_split: true
+    batch_size: 32
+    num_workers: 8
+    shuffle_train: true
+model:
+  name: carewsm_logit_fusion
+  params:
+    modalities: *id001
+loss:
+  name: carewsm_weighted_depression_parkinson_bce
+  params:
+    depression_pos_weight: 1.73974943
+    parkinson_pos_weight: 2.413498098
+metrics:
+- name: carewsm_masked_multitask_classification
+optimizer:
+  name: adamw_optimizer
+  params:
+    lr: 0.0001
+    weight_decay: 0
+seed: 5
+train:
+  params:
+    collect_cache: true
+    device: cuda
+    epochs: 50
+    grad_clip_norm: 1.0
+    log_every_steps: 100
+    mixed_precision: true
+experiment_info:
+  params:
+    experiment_name: fusion/logit_fusion
+    run_name: av__logits__fold3
+    include_time: false
+callbacks:
+- name: carewsm_validation_monitor
+  params: {}
+- name: checkpoint_callback
+  params:
+    filename_template: epoch={epoch}_{monitor}={value:.4f}.pt
+    log_path: logs
+    experiment_name: fusion/logit_fusion
+    run_name: av__logits__fold3
+    mode: max
+    monitor: val_mean_corpora_tasks/macro_recall
+    save_last: true
+    save_top_k: 1
+- name: early_stopping_callback
+  params:
+    min_delta: 0
+    mode: max
+    monitor: val_mean_corpora_tasks/macro_recall
+    patience: 7
+- name: carewsm_summary_callback
+  params:
+    filename: summary.txt
+logging: []

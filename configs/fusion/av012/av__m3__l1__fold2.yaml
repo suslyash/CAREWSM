@@ -1,0 +1,89 @@
+data:
+  name: carewsm_fusion
+  params:
+    care_root: /media/maxim/Databases/CARE
+    wsm_root: /media/maxim/Databases/WSM_NEW
+    manifest: reports/feature_audit/sample_feature_availability.csv
+    validity_manifest: logs/fusion/advanced/audit/availability.csv
+    fold: 2
+    modalities: &id001
+    - audio
+    - video
+    audio_source: audio_id2
+    video_source: video_4
+    text_source: text_id10
+    representation_key: shared_features
+    extra_representation_keys:
+      video:
+      - depression_features
+      - pd_features
+    common_cohort: true
+    strict_test_split: true
+    batch_size: 32
+    num_workers: 8
+    shuffle_train: true
+model:
+  name: carewsm_av012_fusion
+  params:
+    architecture: m3
+    modalities: *id001
+    dimensions:
+      audio: 64
+      video: 128
+      text: 64
+    base_checkpoint: /media/maxim/Programs/Projects/CAREWSM/logs/fusion/advanced/unimodal__A2__fold2_2026-11-30_03-03_carewsm_fusion_concat_control_4468b7ec/checkpoints/epoch=2_val_mean_corpora_tasks_macro_recall=0.7890.pt
+    base_modalities:
+    - audio
+    base_dimensions:
+      audio: 64
+    base_model: concat
+    av_base_checkpoint: /media/maxim/Programs/Projects/CAREWSM/logs/fusion/advanced/unimodal__A2__fold2_2026-11-30_03-03_carewsm_fusion_concat_control_4468b7ec/checkpoints/epoch=2_val_mean_corpora_tasks_macro_recall=0.7890.pt
+loss:
+  name: carewsm_weighted_depression_parkinson_bce
+  params:
+    depression_pos_weight: 1.748143917761279
+    parkinson_pos_weight: 2.3653308480894686
+metrics:
+- name: carewsm_masked_multitask_classification
+optimizer:
+  name: adamw_optimizer
+  params:
+    lr: 0.0001
+    weight_decay: 0.0
+seed: 5
+train:
+  params:
+    collect_cache: true
+    device: cuda
+    epochs: 50
+    grad_clip_norm: 1.0
+    log_every_steps: 100
+    mixed_precision: true
+experiment_info:
+  params:
+    experiment_name: fusion/av012
+    run_name: av__m3__l1__fold2
+    include_time: false
+callbacks:
+- name: carewsm_validation_monitor
+  params: {}
+- name: checkpoint_callback
+  params:
+    filename_template: epoch={epoch}_{monitor}={value:.4f}.pt
+    log_path: logs
+    experiment_name: fusion/av012
+    run_name: av__m3__l1__fold2
+    mode: max
+    monitor: val_mean_corpora_tasks/macro_recall
+    save_last: true
+    save_top_k: 1
+- name: early_stopping_callback
+  params:
+    min_delta: 0.0
+    mode: max
+    monitor: val_mean_corpora_tasks/macro_recall
+    patience: 7
+- name: carewsm_summary_callback
+  params:
+    filename: summary.txt
+logging: []

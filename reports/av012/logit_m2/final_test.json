@@ -1,0 +1,98 @@
+{
+  "AV": {
+    "overall_test_uar": 0.8020663197620701,
+    "overall_test_uar_sd": 0.015611344866147268,
+    "metrics": {
+      "test_care/num_samples_mean": 304.0,
+      "test_care/loss_mean": 0.42666815176606177,
+      "test_care/depression/macro_f1_mean": 0.8095108441124573,
+      "test_care/depression/weighted_f1_mean": 0.8410201253565136,
+      "test_care/depression/macro_recall_mean": 0.7964235055724417,
+      "test_care/depression/weighted_recall_mean": 0.8453947368421052,
+      "test_care/depression/patient_recall_mean": 0.6680851063829787,
+      "test_care/depression/healthy_recall_mean": 0.9247619047619048,
+      "test_care/parkinson/macro_f1_mean": 0.846256305695604,
+      "test_care/parkinson/weighted_f1_mean": 0.9412364150593064,
+      "test_care/parkinson/macro_recall_mean": 0.8371240076037124,
+      "test_care/parkinson/weighted_recall_mean": 0.9421052631578948,
+      "test_care/parkinson/patient_recall_mean": 0.703030303030303,
+      "test_care/parkinson/healthy_recall_mean": 0.9712177121771217,
+      "test_wsm/num_samples_mean": 1341.0,
+      "test_wsm/loss_mean": 0.6600639621416728,
+      "test_wsm/depression/macro_f1_mean": 0.7902604085717045,
+      "test_wsm/depression/weighted_f1_mean": 0.7958105487247776,
+      "test_wsm/depression/macro_recall_mean": 0.796918464019351,
+      "test_wsm/depression/weighted_recall_mean": 0.7943349753694581,
+      "test_wsm/depression/patient_recall_mean": 0.8103658536585365,
+      "test_wsm/depression/healthy_recall_mean": 0.7834710743801653,
+      "test_wsm/parkinson/macro_f1_mean": 0.7775509539577552,
+      "test_wsm/parkinson/weighted_f1_mean": 0.8341597628851033,
+      "test_wsm/parkinson/macro_recall_mean": 0.7777993018527753,
+      "test_wsm/parkinson/weighted_recall_mean": 0.8344045368620038,
+      "test_wsm/parkinson/patient_recall_mean": 0.665648854961832,
+      "test_wsm/parkinson/healthy_recall_mean": 0.8899497487437186
+    },
+    "configuration": {
+      "kind": "AV",
+      "overall_val_uar_mean": 0.8268049215923211,
+      "overall_val_uar_sd": 0.03833158117002173,
+      "folds": [
+        {
+          "run_name": "av__m2_logits__fold0",
+          "kind": "AV",
+          "fold": "0",
+          "config": "configs/fusion/logit_m2/av__m2_logits__fold0.yaml",
+          "config_sha256": "4d97aa55dde38de135d8adcb868a4668e8033fc7e802323d6fa3749f409361ee",
+          "overall_val_uar": 0.8165716027460485,
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/logit_m2/av__m2_logits__fold0_2026-12-04_00-46_carewsm_logit_cross_attention_c98d0784/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.8166.pt",
+          "checkpoint_sha256": "10709289d35d7fff077b81ba1e0a4b2f2852b9f7762a955fd32715f63e1301f8",
+          "selected_epoch": 1
+        },
+        {
+          "run_name": "av__m2_logits__fold1",
+          "kind": "AV",
+          "fold": "1",
+          "config": "configs/fusion/logit_m2/av__m2_logits__fold1.yaml",
+          "config_sha256": "c77bf68e3067aff942751584fd9ca838a89a3f1971fd9a9249b901fa4613e6b1",
+          "overall_val_uar": 0.8513937988459459,
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/logit_m2/av__m2_logits__fold1_2026-12-04_00-47_carewsm_logit_cross_attention_0195ba1c/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.8514.pt",
+          "checkpoint_sha256": "425a615443495ed0e9c17f6709aa8723be3da022a75a174a4c83b1a126978484",
+          "selected_epoch": 1
+        },
+        {
+          "run_name": "av__m2_logits__fold2",
+          "kind": "AV",
+          "fold": "2",
+          "config": "configs/fusion/logit_m2/av__m2_logits__fold2.yaml",
+          "config_sha256": "47daefc1d7e2c01f305ac84e68f7210be1439ec2199bcea4028cdc1dc938e95d",
+          "overall_val_uar": 0.8005158955384805,
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/logit_m2/av__m2_logits__fold2_2026-12-04_00-48_carewsm_logit_cross_attention_9f7f9b9c/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.8005.pt",
+          "checkpoint_sha256": "832ace9980d59df6dcda428d371342f762a568cbac101de9be7717936b1119ea",
+          "selected_epoch": 1
+        },
+        {
+          "run_name": "av__m2_logits__fold3",
+          "kind": "AV",
+          "fold": "3",
+          "config": "configs/fusion/logit_m2/av__m2_logits__fold3.yaml",
+          "config_sha256": "74d546b9fdb2f89bcf51ff70a47a5a4777f56db698635cabf58fd311daead1f7",
+          "overall_val_uar": 0.785837712235399,
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/logit_m2/av__m2_logits__fold3_2026-12-04_00-49_carewsm_logit_cross_attention_e9f1123d/checkpoints/epoch=2_val_mean_corpora_tasks_macro_recall=0.7858.pt",
+          "checkpoint_sha256": "f35014dbd7a2c8cd0975e5fa0405a7bb0f65dbf93ec572e7e885c55322f4ef9c",
+          "selected_epoch": 2
+        },
+        {
+          "run_name": "av__m2_logits__fold4",
+          "kind": "AV",
+          "fold": "4",
+          "config": "configs/fusion/logit_m2/av__m2_logits__fold4.yaml",
+          "config_sha256": "ac8234bc59cd3d73d0956121c90810fce69e948b495973afef4ec9d160f84aff",
+          "overall_val_uar": 0.8797055985957315,
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/logit_m2/av__m2_logits__fold4_2026-12-04_00-50_carewsm_logit_cross_attention_92eee739/checkpoints/epoch=4_val_mean_corpora_tasks_macro_recall=0.8797.pt",
+          "checkpoint_sha256": "1af765849da939038071501263214c970d619b9c2c520cbf774f170748567847",
+          "selected_epoch": 4
+        }
+      ]
+    }
+  }
+}
