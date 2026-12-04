@@ -1,0 +1,683 @@
+{
+  "winner": {
+    "model": "h2",
+    "loss": "l1",
+    "overall_val_uar_mean": 0.8331149999999999,
+    "overall_val_uar_sd": 0.04414127391115937
+  },
+  "matched_av_control": {
+    "val_overall_uar_mean": 0.8346082324107817,
+    "test_overall_uar_mean": 0.808897552543084
+  },
+  "intact_validation_uar_mean": 0.83313076711284,
+  "permuted_text_validation_uar_mean": 0.833080239482393,
+  "permuted_text_validation_uar_sd": 0.0004438455219341789,
+  "permutation_difference": -5.052763044699482e-05,
+  "permutation_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "intact_by_fold_corpus": [
+    {
+      "fold": 0,
+      "corpus": "val_care",
+      "uar": 0.7915119830274594
+    },
+    {
+      "fold": 0,
+      "corpus": "val_wsm",
+      "uar": 0.8483540842104682
+    },
+    {
+      "fold": 1,
+      "corpus": "val_care",
+      "uar": 0.9143361419508327
+    },
+    {
+      "fold": 1,
+      "corpus": "val_wsm",
+      "uar": 0.8162450230166896
+    },
+    {
+      "fold": 2,
+      "corpus": "val_care",
+      "uar": 0.8098605127026874
+    },
+    {
+      "fold": 2,
+      "corpus": "val_wsm",
+      "uar": 0.804110943502184
+    },
+    {
+      "fold": 3,
+      "corpus": "val_care",
+      "uar": 0.7461400293600082
+    },
+    {
+      "fold": 3,
+      "corpus": "val_wsm",
+      "uar": 0.8188898746111837
+    },
+    {
+      "fold": 4,
+      "corpus": "val_care",
+      "uar": 0.9213153022619336
+    },
+    {
+      "fold": 4,
+      "corpus": "val_wsm",
+      "uar": 0.860543776484953
+    }
+  ],
+  "permuted_by_fold_corpus_seed": [
+    {
+      "fold": 0,
+      "corpus": "val_care",
+      "seed": 100,
+      "uar": 0.795374371356285
+    },
+    {
+      "fold": 0,
+      "corpus": "val_care",
+      "seed": 101,
+      "uar": 0.7943497811923506
+    },
+    {
+      "fold": 0,
+      "corpus": "val_care",
+      "seed": 102,
+      "uar": 0.7932126632995682
+    },
+    {
+      "fold": 0,
+      "corpus": "val_care",
+      "seed": 103,
+      "uar": 0.7923623231635138
+    },
+    {
+      "fold": 0,
+      "corpus": "val_care",
+      "seed": 104,
+      "uar": 0.7913377329995794
+    },
+    {
+      "fold": 0,
+      "corpus": "val_care",
+      "seed": 105,
+      "uar": 0.7913377329995794
+    },
+    {
+      "fold": 0,
+      "corpus": "val_care",
+      "seed": 106,
+      "uar": 0.7932126632995682
+    },
+    {
+      "fold": 0,
+      "corpus": "val_care",
+      "seed": 107,
+      "uar": 0.7923623231635138
+    },
+    {
+      "fold": 0,
+      "corpus": "val_care",
+      "seed": 108,
+      "uar": 0.7945240312202305
+    },
+    {
+      "fold": 0,
+      "corpus": "val_care",
+      "seed": 109,
+      "uar": 0.7942372534635027
+    },
+    {
+      "fold": 0,
+      "corpus": "val_wsm",
+      "seed": 100,
+      "uar": 0.8476557601881218
+    },
+    {
+      "fold": 0,
+      "corpus": "val_wsm",
+      "seed": 101,
+      "uar": 0.8471547581841139
+    },
+    {
+      "fold": 0,
+      "corpus": "val_wsm",
+      "seed": 102,
+      "uar": 0.8471547581841139
+    },
+    {
+      "fold": 0,
+      "corpus": "val_wsm",
+      "seed": 103,
+      "uar": 0.8478530822064603
+    },
+    {
+      "fold": 0,
+      "corpus": "val_wsm",
+      "seed": 104,
+      "uar": 0.8471547581841139
+    },
+    {
+      "fold": 0,
+      "corpus": "val_wsm",
+      "seed": 105,
+      "uar": 0.8478530822064603
+    },
+    {
+      "fold": 0,
+      "corpus": "val_wsm",
+      "seed": 106,
+      "uar": 0.8476557601881218
+    },
+    {
+      "fold": 0,
+      "corpus": "val_wsm",
+      "seed": 107,
+      "uar": 0.8478530822064603
+    },
+    {
+      "fold": 0,
+      "corpus": "val_wsm",
+      "seed": 108,
+      "uar": 0.8471547581841139
+    },
+    {
+      "fold": 0,
+      "corpus": "val_wsm",
+      "seed": 109,
+      "uar": 0.8483540842104682
+    },
+    {
+      "fold": 1,
+      "corpus": "val_care",
+      "seed": 100,
+      "uar": 0.9153361419508327
+    },
+    {
+      "fold": 1,
+      "corpus": "val_care",
+      "seed": 101,
+      "uar": 0.9143361419508327
+    },
+    {
+      "fold": 1,
+      "corpus": "val_care",
+      "seed": 102,
+      "uar": 0.9143361419508327
+    },
+    {
+      "fold": 1,
+      "corpus": "val_care",
+      "seed": 103,
+      "uar": 0.9143361419508327
+    },
+    {
+      "fold": 1,
+      "corpus": "val_care",
+      "seed": 104,
+      "uar": 0.9143361419508327
+    },
+    {
+      "fold": 1,
+      "corpus": "val_care",
+      "seed": 105,
+      "uar": 0.9143361419508327
+    },
+    {
+      "fold": 1,
+      "corpus": "val_care",
+      "seed": 106,
+      "uar": 0.9143361419508327
+    },
+    {
+      "fold": 1,
+      "corpus": "val_care",
+      "seed": 107,
+      "uar": 0.9143361419508327
+    },
+    {
+      "fold": 1,
+      "corpus": "val_care",
+      "seed": 108,
+      "uar": 0.9143361419508327
+    },
+    {
+      "fold": 1,
+      "corpus": "val_care",
+      "seed": 109,
+      "uar": 0.9143361419508327
+    },
+    {
+      "fold": 1,
+      "corpus": "val_wsm",
+      "seed": 100,
+      "uar": 0.8154637730166895
+    },
+    {
+      "fold": 1,
+      "corpus": "val_wsm",
+      "seed": 101,
+      "uar": 0.8146825230166894
+    },
+    {
+      "fold": 1,
+      "corpus": "val_wsm",
+      "seed": 102,
+      "uar": 0.8139012730166895
+    },
+    {
+      "fold": 1,
+      "corpus": "val_wsm",
+      "seed": 103,
+      "uar": 0.8162450230166896
+    },
+    {
+      "fold": 1,
+      "corpus": "val_wsm",
+      "seed": 104,
+      "uar": 0.8154637730166895
+    },
+    {
+      "fold": 1,
+      "corpus": "val_wsm",
+      "seed": 105,
+      "uar": 0.8169868627793008
+    },
+    {
+      "fold": 1,
+      "corpus": "val_wsm",
+      "seed": 106,
+      "uar": 0.8139012730166895
+    },
+    {
+      "fold": 1,
+      "corpus": "val_wsm",
+      "seed": 107,
+      "uar": 0.8154637730166895
+    },
+    {
+      "fold": 1,
+      "corpus": "val_wsm",
+      "seed": 108,
+      "uar": 0.8147219332540783
+    },
+    {
+      "fold": 1,
+      "corpus": "val_wsm",
+      "seed": 109,
+      "uar": 0.8139012730166895
+    },
+    {
+      "fold": 2,
+      "corpus": "val_care",
+      "seed": 100,
+      "uar": 0.8007499714690526
+    },
+    {
+      "fold": 2,
+      "corpus": "val_care",
+      "seed": 101,
+      "uar": 0.8028420216782577
+    },
+    {
+      "fold": 2,
+      "corpus": "val_care",
+      "seed": 102,
+      "uar": 0.8098605127026874
+    },
+    {
+      "fold": 2,
+      "corpus": "val_care",
+      "seed": 103,
+      "uar": 0.8007499714690526
+    },
+    {
+      "fold": 2,
+      "corpus": "val_care",
+      "seed": 104,
+      "uar": 0.8088144875980848
+    },
+    {
+      "fold": 2,
+      "corpus": "val_care",
+      "seed": 105,
+      "uar": 0.8098605127026874
+    },
+    {
+      "fold": 2,
+      "corpus": "val_care",
+      "seed": 106,
+      "uar": 0.8168790037271172
+    },
+    {
+      "fold": 2,
+      "corpus": "val_care",
+      "seed": 107,
+      "uar": 0.7986314396116299
+    },
+    {
+      "fold": 2,
+      "corpus": "val_care",
+      "seed": 108,
+      "uar": 0.8088144875980848
+    },
+    {
+      "fold": 2,
+      "corpus": "val_care",
+      "seed": 109,
+      "uar": 0.8098605127026874
+    },
+    {
+      "fold": 2,
+      "corpus": "val_wsm",
+      "seed": 100,
+      "uar": 0.8042467526078034
+    },
+    {
+      "fold": 2,
+      "corpus": "val_wsm",
+      "seed": 101,
+      "uar": 0.8069524900603857
+    },
+    {
+      "fold": 2,
+      "corpus": "val_wsm",
+      "seed": 102,
+      "uar": 0.8056525990834998
+    },
+    {
+      "fold": 2,
+      "corpus": "val_wsm",
+      "seed": 103,
+      "uar": 0.8035996960584213
+    },
+    {
+      "fold": 2,
+      "corpus": "val_wsm",
+      "seed": 104,
+      "uar": 0.8059220819228327
+    },
+    {
+      "fold": 2,
+      "corpus": "val_wsm",
+      "seed": 105,
+      "uar": 0.804110943502184
+    },
+    {
+      "fold": 2,
+      "corpus": "val_wsm",
+      "seed": 106,
+      "uar": 0.8035996960584213
+    },
+    {
+      "fold": 2,
+      "corpus": "val_wsm",
+      "seed": 107,
+      "uar": 0.8056525990834998
+    },
+    {
+      "fold": 2,
+      "corpus": "val_wsm",
+      "seed": 108,
+      "uar": 0.8048995870353071
+    },
+    {
+      "fold": 2,
+      "corpus": "val_wsm",
+      "seed": 109,
+      "uar": 0.8043883395915443
+    },
+    {
+      "fold": 3,
+      "corpus": "val_care",
+      "seed": 100,
+      "uar": 0.7482408696961427
+    },
+    {
+      "fold": 3,
+      "corpus": "val_care",
+      "seed": 101,
+      "uar": 0.7482408696961427
+    },
+    {
+      "fold": 3,
+      "corpus": "val_care",
+      "seed": 102,
+      "uar": 0.7471904495280755
+    },
+    {
+      "fold": 3,
+      "corpus": "val_care",
+      "seed": 103,
+      "uar": 0.7482408696961427
+    },
+    {
+      "fold": 3,
+      "corpus": "val_care",
+      "seed": 104,
+      "uar": 0.7461400293600082
+    },
+    {
+      "fold": 3,
+      "corpus": "val_care",
+      "seed": 105,
+      "uar": 0.7471904495280755
+    },
+    {
+      "fold": 3,
+      "corpus": "val_care",
+      "seed": 106,
+      "uar": 0.7482408696961427
+    },
+    {
+      "fold": 3,
+      "corpus": "val_care",
+      "seed": 107,
+      "uar": 0.7471904495280755
+    },
+    {
+      "fold": 3,
+      "corpus": "val_care",
+      "seed": 108,
+      "uar": 0.7461400293600082
+    },
+    {
+      "fold": 3,
+      "corpus": "val_care",
+      "seed": 109,
+      "uar": 0.7471904495280755
+    },
+    {
+      "fold": 3,
+      "corpus": "val_wsm",
+      "seed": 100,
+      "uar": 0.821154367364807
+    },
+    {
+      "fold": 3,
+      "corpus": "val_wsm",
+      "seed": 101,
+      "uar": 0.8204103197457593
+    },
+    {
+      "fold": 3,
+      "corpus": "val_wsm",
+      "seed": 102,
+      "uar": 0.8219307648803349
+    },
+    {
+      "fold": 3,
+      "corpus": "val_wsm",
+      "seed": 103,
+      "uar": 0.8234512100149104
+    },
+    {
+      "fold": 3,
+      "corpus": "val_wsm",
+      "seed": 104,
+      "uar": 0.821154367364807
+    },
+    {
+      "fold": 3,
+      "corpus": "val_wsm",
+      "seed": 105,
+      "uar": 0.8232048522419702
+    },
+    {
+      "fold": 3,
+      "corpus": "val_wsm",
+      "seed": 106,
+      "uar": 0.821154367364807
+    },
+    {
+      "fold": 3,
+      "corpus": "val_wsm",
+      "seed": 107,
+      "uar": 0.821154367364807
+    },
+    {
+      "fold": 3,
+      "corpus": "val_wsm",
+      "seed": 108,
+      "uar": 0.820651349256155
+    },
+    {
+      "fold": 3,
+      "corpus": "val_wsm",
+      "seed": 109,
+      "uar": 0.8199073016371073
+    },
+    {
+      "fold": 4,
+      "corpus": "val_care",
+      "seed": 100,
+      "uar": 0.9182665217741286
+    },
+    {
+      "fold": 4,
+      "corpus": "val_care",
+      "seed": 101,
+      "uar": 0.9203349101050708
+    },
+    {
+      "fold": 4,
+      "corpus": "val_care",
+      "seed": 102,
+      "uar": 0.9203349101050708
+    },
+    {
+      "fold": 4,
+      "corpus": "val_care",
+      "seed": 103,
+      "uar": 0.9192469139309914
+    },
+    {
+      "fold": 4,
+      "corpus": "val_care",
+      "seed": 104,
+      "uar": 0.9213153022619336
+    },
+    {
+      "fold": 4,
+      "corpus": "val_care",
+      "seed": 105,
+      "uar": 0.9203349101050708
+    },
+    {
+      "fold": 4,
+      "corpus": "val_care",
+      "seed": 106,
+      "uar": 0.9213153022619336
+    },
+    {
+      "fold": 4,
+      "corpus": "val_care",
+      "seed": 107,
+      "uar": 0.9203349101050708
+    },
+    {
+      "fold": 4,
+      "corpus": "val_care",
+      "seed": 108,
+      "uar": 0.9213153022619336
+    },
+    {
+      "fold": 4,
+      "corpus": "val_care",
+      "seed": 109,
+      "uar": 0.9203349101050708
+    },
+    {
+      "fold": 4,
+      "corpus": "val_wsm",
+      "seed": 100,
+      "uar": 0.8594125547654959
+    },
+    {
+      "fold": 4,
+      "corpus": "val_wsm",
+      "seed": 101,
+      "uar": 0.8589125547654959
+    },
+    {
+      "fold": 4,
+      "corpus": "val_wsm",
+      "seed": 102,
+      "uar": 0.8589125547654959
+    },
+    {
+      "fold": 4,
+      "corpus": "val_wsm",
+      "seed": 103,
+      "uar": 0.8622878241040006
+    },
+    {
+      "fold": 4,
+      "corpus": "val_wsm",
+      "seed": 104,
+      "uar": 0.8584125547654959
+    },
+    {
+      "fold": 4,
+      "corpus": "val_wsm",
+      "seed": 105,
+      "uar": 0.8589125547654959
+    },
+    {
+      "fold": 4,
+      "corpus": "val_wsm",
+      "seed": 106,
+      "uar": 0.8597997288659054
+    },
+    {
+      "fold": 4,
+      "corpus": "val_wsm",
+      "seed": 107,
+      "uar": 0.8617878241040006
+    },
+    {
+      "fold": 4,
+      "corpus": "val_wsm",
+      "seed": 108,
+      "uar": 0.8589125547654959
+    },
+    {
+      "fold": 4,
+      "corpus": "val_wsm",
+      "seed": 109,
+      "uar": 0.8600253806650866
+    }
+  ],
+  "note": "H2 uses a direct trimodal token; text-disabled internal AV inference was not added because H2 has no separate AV branch."
+}
