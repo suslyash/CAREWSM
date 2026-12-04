@@ -1,0 +1,3290 @@
+{
+  "F1": {
+    "0": {
+      "val_care": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 327,
+            "audio_baseline": {
+              "uar": 0.8166107051155442,
+              "patient_recall": 0.6987951807228916,
+              "healthy_recall": 0.9344262295081968
+            },
+            "corrected_model": {
+              "uar": 0.7340756468496938,
+              "patient_recall": 0.5542168674698795,
+              "healthy_recall": 0.9139344262295082
+            },
+            "audio_errors_corrected": 21,
+            "correct_audio_damaged": 38,
+            "changed_prediction_fraction": 0.18042813455657492,
+            "audio_logit_mean": -2.3235127925872803,
+            "audio_logit_sd": 3.3033108711242676,
+            "audio_logit_abs_percentiles": {
+              "50": 3.904296875,
+              "90": 5.901562690734863,
+              "95": 6.165625095367432,
+              "99": 6.560468673706055
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 4.726261615753174,
+              "90": 4.828938961029053,
+              "95": 4.836086273193359,
+              "99": 4.8545732498168945
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.0915135145187378,
+              "90": 5.960841655731201,
+              "95": 13.207352638244629,
+              "99": 84.97611999511719
+            },
+            "gate_mean": 0.9731869101524353,
+            "gate_sd": 0.026109494268894196
+          },
+          "parkinson": {
+            "sample_count": 327,
+            "audio_baseline": {
+              "uar": 0.7973098330241187,
+              "patient_recall": 0.7272727272727273,
+              "healthy_recall": 0.8673469387755102
+            },
+            "corrected_model": {
+              "uar": 0.6413110698824984,
+              "patient_recall": 0.30303030303030304,
+              "healthy_recall": 0.9795918367346939
+            },
+            "audio_errors_corrected": 34,
+            "correct_audio_damaged": 15,
+            "changed_prediction_fraction": 0.14984709480122324,
+            "audio_logit_mean": -2.5744760036468506,
+            "audio_logit_sd": 2.9350321292877197,
+            "audio_logit_abs_percentiles": {
+              "50": 3.67578125,
+              "90": 5.821093559265137,
+              "95": 6.167187690734863,
+              "99": 6.677265644073486
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 4.790571212768555,
+              "90": 4.865281581878662,
+              "95": 4.877509117126465,
+              "99": 4.898456573486328
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.2165865898132324,
+              "90": 5.330245494842529,
+              "95": 14.665556907653809,
+              "99": 60.50679397583008
+            },
+            "gate_mean": 0.9474180340766907,
+            "gate_sd": 0.14549744129180908
+          }
+        }
+      },
+      "val_wsm": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 857,
+            "audio_baseline": {
+              "uar": 0.7805359321995947,
+              "patient_recall": 0.8296089385474861,
+              "healthy_recall": 0.7314629258517034
+            },
+            "corrected_model": {
+              "uar": 0.7866403197456365,
+              "patient_recall": 0.7877094972067039,
+              "healthy_recall": 0.7855711422845691
+            },
+            "audio_errors_corrected": 100,
+            "correct_audio_damaged": 88,
+            "changed_prediction_fraction": 0.2193698949824971,
+            "audio_logit_mean": -0.11510006338357925,
+            "audio_logit_sd": 3.7779300212860107,
+            "audio_logit_abs_percentiles": {
+              "50": 3.15234375,
+              "90": 5.928906440734863,
+              "95": 6.536718845367432,
+              "99": 7.072031021118164
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 3.951578378677368,
+              "90": 4.814303398132324,
+              "95": 4.832935333251953,
+              "99": 4.855839252471924
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.1652517318725586,
+              "90": 5.201469898223877,
+              "95": 8.928943634033203,
+              "99": 31.31581687927246
+            },
+            "gate_mean": 0.9666908383369446,
+            "gate_sd": 0.02371881902217865
+          },
+          "parkinson": {
+            "sample_count": 546,
+            "audio_baseline": {
+              "uar": 0.907705088265836,
+              "patient_recall": 0.9244444444444444,
+              "healthy_recall": 0.8909657320872274
+            },
+            "corrected_model": {
+              "uar": 0.7817445482866043,
+              "patient_recall": 0.6133333333333333,
+              "healthy_recall": 0.9501557632398754
+            },
+            "audio_errors_corrected": 19,
+            "correct_audio_damaged": 70,
+            "changed_prediction_fraction": 0.163003663003663,
+            "audio_logit_mean": -0.41885480284690857,
+            "audio_logit_sd": 4.58702278137207,
+            "audio_logit_abs_percentiles": {
+              "50": 4.5078125,
+              "90": 6.359375,
+              "95": 6.9931640625,
+              "99": 7.595898628234863
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 4.659180641174316,
+              "90": 4.825870513916016,
+              "95": 4.85059118270874,
+              "99": 4.876832962036133
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.9260776042938232,
+              "90": 2.877516746520996,
+              "95": 4.692184925079346,
+              "99": 26.40599822998047
+            },
+            "gate_mean": 0.8764289021492004,
+            "gate_sd": 0.21944433450698853
+          }
+        }
+      }
+    },
+    "1": {
+      "val_care": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 330,
+            "audio_baseline": {
+              "uar": 0.9007499999999999,
+              "patient_recall": 0.9375,
+              "healthy_recall": 0.864
+            },
+            "corrected_model": {
+              "uar": 0.6285,
+              "patient_recall": 0.425,
+              "healthy_recall": 0.832
+            },
+            "audio_errors_corrected": 21,
+            "correct_audio_damaged": 70,
+            "changed_prediction_fraction": 0.27575757575757576,
+            "audio_logit_mean": -1.1492295265197754,
+            "audio_logit_sd": 2.751284122467041,
+            "audio_logit_abs_percentiles": {
+              "50": 2.7119140625,
+              "90": 4.434374809265137,
+              "95": 4.803906440734863,
+              "99": 5.241054534912109
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 4.505036354064941,
+              "90": 4.729876518249512,
+              "95": 4.981161117553711,
+              "99": 5.124006748199463
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.5569496154785156,
+              "90": 4.900111198425293,
+              "95": 8.002873420715332,
+              "99": 44.7308464050293
+            },
+            "gate_mean": 0.9750988483428955,
+            "gate_sd": 0.011060498654842377
+          },
+          "parkinson": {
+            "sample_count": 330,
+            "audio_baseline": {
+              "uar": 0.9179222839016654,
+              "patient_recall": 0.8461538461538461,
+              "healthy_recall": 0.9896907216494846
+            },
+            "corrected_model": {
+              "uar": 0.6119481892677769,
+              "patient_recall": 0.23076923076923078,
+              "healthy_recall": 0.993127147766323
+            },
+            "audio_errors_corrected": 2,
+            "correct_audio_damaged": 25,
+            "changed_prediction_fraction": 0.08181818181818182,
+            "audio_logit_mean": -2.8101463317871094,
+            "audio_logit_sd": 2.134437322616577,
+            "audio_logit_abs_percentiles": {
+              "50": 3.4619140625,
+              "90": 4.793359279632568,
+              "95": 4.966992378234863,
+              "99": 5.24875020980835
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 4.90769100189209,
+              "90": 5.0345916748046875,
+              "95": 5.049649238586426,
+              "99": 5.066511154174805
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.2462615966796875,
+              "90": 3.34576678276062,
+              "95": 5.3966546058654785,
+              "99": 26.75
+            },
+            "gate_mean": 0.9423140287399292,
+            "gate_sd": 0.10586769878864288
+          }
+        }
+      },
+      "val_wsm": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 836,
+            "audio_baseline": {
+              "uar": 0.7365561984503131,
+              "patient_recall": 0.6795252225519288,
+              "healthy_recall": 0.7935871743486974
+            },
+            "corrected_model": {
+              "uar": 0.7138579830283713,
+              "patient_recall": 0.6261127596439169,
+              "healthy_recall": 0.8016032064128257
+            },
+            "audio_errors_corrected": 100,
+            "correct_audio_damaged": 114,
+            "changed_prediction_fraction": 0.25598086124401914,
+            "audio_logit_mean": -0.7247927784919739,
+            "audio_logit_sd": 2.6797337532043457,
+            "audio_logit_abs_percentiles": {
+              "50": 2.57421875,
+              "90": 4.10546875,
+              "95": 4.30859375,
+              "99": 4.637890815734863
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 4.491761207580566,
+              "90": 5.021614074707031,
+              "95": 5.095597267150879,
+              "99": 5.157406330108643
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.6502879858016968,
+              "90": 7.174203872680664,
+              "95": 13.020966529846191,
+              "99": 54.75307083129883
+            },
+            "gate_mean": 0.9746837019920349,
+            "gate_sd": 0.01306464709341526
+          },
+          "parkinson": {
+            "sample_count": 536,
+            "audio_baseline": {
+              "uar": 0.8772569444444445,
+              "patient_recall": 0.8888888888888888,
+              "healthy_recall": 0.865625
+            },
+            "corrected_model": {
+              "uar": 0.821412037037037,
+              "patient_recall": 0.6990740740740741,
+              "healthy_recall": 0.94375
+            },
+            "audio_errors_corrected": 34,
+            "correct_audio_damaged": 50,
+            "changed_prediction_fraction": 0.15671641791044777,
+            "audio_logit_mean": -0.49184873700141907,
+            "audio_logit_sd": 3.5433835983276367,
+            "audio_logit_abs_percentiles": {
+              "50": 3.533203125,
+              "90": 4.876953125,
+              "95": 5.3310546875,
+              "99": 5.916211128234863
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 3.4901535511016846,
+              "90": 4.996123313903809,
+              "95": 5.023215293884277,
+              "99": 5.051733493804932
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.039948582649231,
+              "90": 3.4385154247283936,
+              "95": 6.3763322830200195,
+              "99": 16.452266693115234
+            },
+            "gate_mean": 0.8539937138557434,
+            "gate_sd": 0.14883127808570862
+          }
+        }
+      }
+    },
+    "2": {
+      "val_care": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 318,
+            "audio_baseline": {
+              "uar": 0.7766537789312007,
+              "patient_recall": 0.620253164556962,
+              "healthy_recall": 0.9330543933054394
+            },
+            "corrected_model": {
+              "uar": 0.76614056458874,
+              "patient_recall": 0.6075949367088608,
+              "healthy_recall": 0.9246861924686193
+            },
+            "audio_errors_corrected": 26,
+            "correct_audio_damaged": 29,
+            "changed_prediction_fraction": 0.17295597484276728,
+            "audio_logit_mean": -2.4818074703216553,
+            "audio_logit_sd": 2.8781039714813232,
+            "audio_logit_abs_percentiles": {
+              "50": 3.744140625,
+              "90": 5.463281154632568,
+              "95": 5.734961032867432,
+              "99": 6.067578315734863
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 4.621706008911133,
+              "90": 4.9381103515625,
+              "95": 4.962862014770508,
+              "99": 5.026010990142822
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.138753890991211,
+              "90": 4.550353527069092,
+              "95": 7.804253101348877,
+              "99": 87.69920349121094
+            },
+            "gate_mean": 0.966594398021698,
+            "gate_sd": 0.031127596274018288
+          },
+          "parkinson": {
+            "sample_count": 318,
+            "audio_baseline": {
+              "uar": 0.8413510171968079,
+              "patient_recall": 0.7419354838709677,
+              "healthy_recall": 0.9407665505226481
+            },
+            "corrected_model": {
+              "uar": 0.7367090030347307,
+              "patient_recall": 0.4838709677419355,
+              "healthy_recall": 0.9895470383275261
+            },
+            "audio_errors_corrected": 17,
+            "correct_audio_damaged": 11,
+            "changed_prediction_fraction": 0.0880503144654088,
+            "audio_logit_mean": -3.0051255226135254,
+            "audio_logit_sd": 2.3556065559387207,
+            "audio_logit_abs_percentiles": {
+              "50": 3.923828125,
+              "90": 5.19140625,
+              "95": 5.337109565734863,
+              "99": 5.61843729019165
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 4.601620674133301,
+              "90": 4.699778079986572,
+              "95": 4.71397066116333,
+              "99": 4.736907482147217
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.069913625717163,
+              "90": 2.989755868911743,
+              "95": 4.365078449249268,
+              "99": 23.135616302490234
+            },
+            "gate_mean": 0.923468828201294,
+            "gate_sd": 0.16314160823822021
+          }
+        }
+      },
+      "val_wsm": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 821,
+            "audio_baseline": {
+              "uar": 0.7090540074408062,
+              "patient_recall": 0.6716867469879518,
+              "healthy_recall": 0.7464212678936605
+            },
+            "corrected_model": {
+              "uar": 0.6559150713282578,
+              "patient_recall": 0.5572289156626506,
+              "healthy_recall": 0.754601226993865
+            },
+            "audio_errors_corrected": 110,
+            "correct_audio_damaged": 144,
+            "changed_prediction_fraction": 0.3093788063337393,
+            "audio_logit_mean": -0.6781963109970093,
+            "audio_logit_sd": 2.8833041191101074,
+            "audio_logit_abs_percentiles": {
+              "50": 2.306640625,
+              "90": 4.70703125,
+              "95": 5.171875,
+              "99": 5.73828125
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 4.126089572906494,
+              "90": 4.961446285247803,
+              "95": 4.996591567993164,
+              "99": 5.0488762855529785
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.6169309616088867,
+              "90": 8.390497207641602,
+              "95": 14.866436958312988,
+              "99": 86.81918334960938
+            },
+            "gate_mean": 0.9656171798706055,
+            "gate_sd": 0.02965426631271839
+          },
+          "parkinson": {
+            "sample_count": 537,
+            "audio_baseline": {
+              "uar": 0.8731717809004875,
+              "patient_recall": 0.9545454545454546,
+              "healthy_recall": 0.7917981072555205
+            },
+            "corrected_model": {
+              "uar": 0.8711858330943505,
+              "patient_recall": 0.8590909090909091,
+              "healthy_recall": 0.8832807570977917
+            },
+            "audio_errors_corrected": 34,
+            "correct_audio_damaged": 26,
+            "changed_prediction_fraction": 0.11173184357541899,
+            "audio_logit_mean": 0.6185876727104187,
+            "audio_logit_sd": 4.143072128295898,
+            "audio_logit_abs_percentiles": {
+              "50": 4.0,
+              "90": 6.247656345367432,
+              "95": 6.614843845367432,
+              "99": 7.074062347412109
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 3.176558494567871,
+              "90": 4.669029712677002,
+              "95": 4.700523853302002,
+              "99": 4.7370476722717285
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.7406806945800781,
+              "90": 3.2629880905151367,
+              "95": 6.251959800720215,
+              "99": 31.806236267089844
+            },
+            "gate_mean": 0.7608988881111145,
+            "gate_sd": 0.24186550080776215
+          }
+        }
+      }
+    },
+    "3": {
+      "val_care": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 314,
+            "audio_baseline": {
+              "uar": 0.8798651039363113,
+              "patient_recall": 0.881578947368421,
+              "healthy_recall": 0.8781512605042017
+            },
+            "corrected_model": {
+              "uar": 0.8132463511720478,
+              "patient_recall": 0.7105263157894737,
+              "healthy_recall": 0.9159663865546218
+            },
+            "audio_errors_corrected": 23,
+            "correct_audio_damaged": 27,
+            "changed_prediction_fraction": 0.1592356687898089,
+            "audio_logit_mean": -1.7629379034042358,
+            "audio_logit_sd": 4.209568977355957,
+            "audio_logit_abs_percentiles": {
+              "50": 4.416015625,
+              "90": 6.676562309265137,
+              "95": 7.175195217132568,
+              "99": 7.438359260559082
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 5.092408657073975,
+              "90": 5.261353015899658,
+              "95": 5.272958278656006,
+              "99": 5.296677589416504
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.9989726543426514,
+              "90": 4.732185363769531,
+              "95": 7.3335957527160645,
+              "99": 35.89591979980469
+            },
+            "gate_mean": 0.9637590050697327,
+            "gate_sd": 0.03734453395009041
+          },
+          "parkinson": {
+            "sample_count": 314,
+            "audio_baseline": {
+              "uar": 0.5934175531914894,
+              "patient_recall": 0.21875,
+              "healthy_recall": 0.9680851063829787
+            },
+            "corrected_model": {
+              "uar": 0.5969636524822695,
+              "patient_recall": 0.21875,
+              "healthy_recall": 0.975177304964539
+            },
+            "audio_errors_corrected": 3,
+            "correct_audio_damaged": 1,
+            "changed_prediction_fraction": 0.012738853503184714,
+            "audio_logit_mean": -5.652150630950928,
+            "audio_logit_sd": 2.460416078567505,
+            "audio_logit_abs_percentiles": {
+              "50": 6.349609375,
+              "90": 7.691796779632568,
+              "95": 8.0078125,
+              "99": 8.228281021118164
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 3.6387832164764404,
+              "90": 3.7383058071136475,
+              "95": 3.7509875297546387,
+              "99": 3.788888454437256
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.5376445651054382,
+              "90": 0.8505043387413025,
+              "95": 1.410956859588623,
+              "99": 4.267205715179443
+            },
+            "gate_mean": 0.9275427460670471,
+            "gate_sd": 0.0612417496740818
+          }
+        }
+      },
+      "val_wsm": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 833,
+            "audio_baseline": {
+              "uar": 0.7394785378940308,
+              "patient_recall": 0.8511904761904762,
+              "healthy_recall": 0.6277665995975855
+            },
+            "corrected_model": {
+              "uar": 0.6698314889336016,
+              "patient_recall": 0.6696428571428571,
+              "healthy_recall": 0.670020120724346
+            },
+            "audio_errors_corrected": 80,
+            "correct_audio_damaged": 120,
+            "changed_prediction_fraction": 0.24009603841536614,
+            "audio_logit_mean": 0.5715117454528809,
+            "audio_logit_sd": 4.115174770355225,
+            "audio_logit_abs_percentiles": {
+              "50": 3.736328125,
+              "90": 6.224999904632568,
+              "95": 6.568749904632568,
+              "99": 7.197187423706055
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 3.1353816986083984,
+              "90": 5.232992649078369,
+              "95": 5.2525434494018555,
+              "99": 5.286870002746582
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.014081597328186,
+              "90": 4.5081305503845215,
+              "95": 10.378653526306152,
+              "99": 46.78396224975586
+            },
+            "gate_mean": 0.9522368311882019,
+            "gate_sd": 0.038095101714134216
+          },
+          "parkinson": {
+            "sample_count": 564,
+            "audio_baseline": {
+              "uar": 0.9260689902982393,
+              "patient_recall": 0.9173553719008265,
+              "healthy_recall": 0.9347826086956522
+            },
+            "corrected_model": {
+              "uar": 0.9043683589138134,
+              "patient_recall": 0.8801652892561983,
+              "healthy_recall": 0.9285714285714286
+            },
+            "audio_errors_corrected": 4,
+            "correct_audio_damaged": 15,
+            "changed_prediction_fraction": 0.03368794326241135,
+            "audio_logit_mean": -0.7092621922492981,
+            "audio_logit_sd": 5.297215938568115,
+            "audio_logit_abs_percentiles": {
+              "50": 5.25390625,
+              "90": 7.343359470367432,
+              "95": 7.85546875,
+              "99": 8.519062042236328
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 1.9244120121002197,
+              "90": 3.6821587085723877,
+              "95": 3.7198476791381836,
+              "99": 3.776130437850952
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.40146470069885254,
+              "90": 1.2864909172058105,
+              "95": 2.781092643737793,
+              "99": 13.195201873779297
+            },
+            "gate_mean": 0.8676743507385254,
+            "gate_sd": 0.09517152607440948
+          }
+        }
+      }
+    },
+    "4": {
+      "val_care": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 337,
+            "audio_baseline": {
+              "uar": 0.8793400286944046,
+              "patient_recall": 0.8292682926829268,
+              "healthy_recall": 0.9294117647058824
+            },
+            "corrected_model": {
+              "uar": 0.808130081300813,
+              "patient_recall": 0.6829268292682927,
+              "healthy_recall": 0.9333333333333333
+            },
+            "audio_errors_corrected": 21,
+            "correct_audio_damaged": 32,
+            "changed_prediction_fraction": 0.1572700296735905,
+            "audio_logit_mean": -2.085787534713745,
+            "audio_logit_sd": 3.4229578971862793,
+            "audio_logit_abs_percentiles": {
+              "50": 3.80078125,
+              "90": 5.853125095367432,
+              "95": 6.232812404632568,
+              "99": 6.897500038146973
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 3.717038154602051,
+              "90": 3.870683193206787,
+              "95": 4.114710330963135,
+              "99": 4.3741135597229
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.9276612401008606,
+              "90": 3.5571281909942627,
+              "95": 10.351278305053711,
+              "99": 41.11381149291992
+            },
+            "gate_mean": 0.9276984930038452,
+            "gate_sd": 0.03696255758404732
+          },
+          "parkinson": {
+            "sample_count": 337,
+            "audio_baseline": {
+              "uar": 0.9228790526111434,
+              "patient_recall": 0.9117647058823529,
+              "healthy_recall": 0.933993399339934
+            },
+            "corrected_model": {
+              "uar": 0.8870122306348281,
+              "patient_recall": 0.8235294117647058,
+              "healthy_recall": 0.9504950495049505
+            },
+            "audio_errors_corrected": 7,
+            "correct_audio_damaged": 5,
+            "changed_prediction_fraction": 0.03560830860534125,
+            "audio_logit_mean": -3.541647434234619,
+            "audio_logit_sd": 3.395509958267212,
+            "audio_logit_abs_percentiles": {
+              "50": 4.93359375,
+              "90": 6.512499809265137,
+              "95": 6.705468654632568,
+              "99": 7.086718559265137
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 3.465654134750366,
+              "90": 3.610060453414917,
+              "95": 3.6243715286254883,
+              "99": 3.6566321849823
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.6406604647636414,
+              "90": 1.519075632095337,
+              "95": 2.433748722076416,
+              "99": 14.788896560668945
+            },
+            "gate_mean": 0.9483702182769775,
+            "gate_sd": 0.058128464967012405
+          }
+        }
+      },
+      "val_wsm": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 836,
+            "audio_baseline": {
+              "uar": 0.8000476190476191,
+              "patient_recall": 0.7380952380952381,
+              "healthy_recall": 0.862
+            },
+            "corrected_model": {
+              "uar": 0.7646547619047619,
+              "patient_recall": 0.7113095238095238,
+              "healthy_recall": 0.818
+            },
+            "audio_errors_corrected": 72,
+            "correct_audio_damaged": 103,
+            "changed_prediction_fraction": 0.20933014354066987,
+            "audio_logit_mean": -1.1610616445541382,
+            "audio_logit_sd": 3.4156150817871094,
+            "audio_logit_abs_percentiles": {
+              "50": 3.15625,
+              "90": 5.5546875,
+              "95": 6.0263671875,
+              "99": 6.8876953125
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 3.683236598968506,
+              "90": 4.231174945831299,
+              "95": 4.3645501136779785,
+              "99": 4.4806809425354
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.0507841110229492,
+              "90": 4.78052282333374,
+              "95": 9.345296859741211,
+              "99": 43.10062789916992
+            },
+            "gate_mean": 0.9345468282699585,
+            "gate_sd": 0.04175885021686554
+          },
+          "parkinson": {
+            "sample_count": 536,
+            "audio_baseline": {
+              "uar": 0.8935933347698053,
+              "patient_recall": 0.8506787330316742,
+              "healthy_recall": 0.9365079365079365
+            },
+            "corrected_model": {
+              "uar": 0.9015298427063132,
+              "patient_recall": 0.8506787330316742,
+              "healthy_recall": 0.9523809523809523
+            },
+            "audio_errors_corrected": 16,
+            "correct_audio_damaged": 11,
+            "changed_prediction_fraction": 0.05037313432835821,
+            "audio_logit_mean": -0.94395512342453,
+            "audio_logit_sd": 5.060622692108154,
+            "audio_logit_abs_percentiles": {
+              "50": 5.18359375,
+              "90": 7.044921875,
+              "95": 7.4189453125,
+              "99": 8.0009765625
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 1.526052713394165,
+              "90": 3.5378050804138184,
+              "95": 3.5929489135742188,
+              "99": 3.6433627605438232
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.37318891286849976,
+              "90": 1.4223151206970215,
+              "95": 2.0925803184509277,
+              "99": 8.878508567810059
+            },
+            "gate_mean": 0.8793200254440308,
+            "gate_sd": 0.07313723862171173
+          }
+        }
+      }
+    }
+  },
+  "F3": {
+    "0": {
+      "val_care": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 327,
+            "audio_baseline": {
+              "uar": 0.8166107051155442,
+              "patient_recall": 0.6987951807228916,
+              "healthy_recall": 0.9344262295081968
+            },
+            "corrected_model": {
+              "uar": 0.786737112383962,
+              "patient_recall": 0.6144578313253012,
+              "healthy_recall": 0.9590163934426229
+            },
+            "audio_errors_corrected": 8,
+            "correct_audio_damaged": 9,
+            "changed_prediction_fraction": 0.05198776758409786,
+            "audio_logit_mean": -2.3235127925872803,
+            "audio_logit_sd": 3.3033108711242676,
+            "audio_logit_abs_percentiles": {
+              "50": 3.904296875,
+              "90": 5.901562690734863,
+              "95": 6.165625095367432,
+              "99": 6.560468673706055
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 1.3428643941879272,
+              "90": 2.393186569213867,
+              "95": 2.562023162841797,
+              "99": 2.8132526874542236
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.3972647190093994,
+              "90": 1.7189573049545288,
+              "95": 3.704836368560791,
+              "99": 28.762676239013672
+            },
+            "gate_mean": 0.8187057971954346,
+            "gate_sd": 0.10460269451141357
+          },
+          "parkinson": {
+            "sample_count": 327,
+            "audio_baseline": {
+              "uar": 0.7973098330241187,
+              "patient_recall": 0.7272727272727273,
+              "healthy_recall": 0.8673469387755102
+            },
+            "corrected_model": {
+              "uar": 0.7572665429808287,
+              "patient_recall": 0.5757575757575758,
+              "healthy_recall": 0.9387755102040817
+            },
+            "audio_errors_corrected": 21,
+            "correct_audio_damaged": 5,
+            "changed_prediction_fraction": 0.07951070336391437,
+            "audio_logit_mean": -2.5744760036468506,
+            "audio_logit_sd": 2.9350321292877197,
+            "audio_logit_abs_percentiles": {
+              "50": 3.67578125,
+              "90": 5.821093559265137,
+              "95": 6.167187690734863,
+              "99": 6.677265644073486
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 4.566912651062012,
+              "90": 5.142287731170654,
+              "95": 5.193869113922119,
+              "99": 5.288320541381836
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.1459317207336426,
+              "90": 4.824153423309326,
+              "95": 11.855904579162598,
+              "99": 59.14239501953125
+            },
+            "gate_mean": 0.9412223696708679,
+            "gate_sd": 0.13202865421772003
+          }
+        }
+      },
+      "val_wsm": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 857,
+            "audio_baseline": {
+              "uar": 0.7805359321995947,
+              "patient_recall": 0.8296089385474861,
+              "healthy_recall": 0.7314629258517034
+            },
+            "corrected_model": {
+              "uar": 0.779018931718185,
+              "patient_recall": 0.7905027932960894,
+              "healthy_recall": 0.7675350701402806
+            },
+            "audio_errors_corrected": 24,
+            "correct_audio_damaged": 20,
+            "changed_prediction_fraction": 0.051341890315052506,
+            "audio_logit_mean": -0.11510006338357925,
+            "audio_logit_sd": 3.7779300212860107,
+            "audio_logit_abs_percentiles": {
+              "50": 3.15234375,
+              "90": 5.928906440734863,
+              "95": 6.536718845367432,
+              "99": 7.072031021118164
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 1.2688472270965576,
+              "90": 2.210371732711792,
+              "95": 2.4642627239227295,
+              "99": 2.7198565006256104
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.37530532479286194,
+              "90": 1.9872958660125732,
+              "95": 3.1363399028778076,
+              "99": 9.613821983337402
+            },
+            "gate_mean": 0.7698537111282349,
+            "gate_sd": 0.1085551381111145
+          },
+          "parkinson": {
+            "sample_count": 546,
+            "audio_baseline": {
+              "uar": 0.907705088265836,
+              "patient_recall": 0.9244444444444444,
+              "healthy_recall": 0.8909657320872274
+            },
+            "corrected_model": {
+              "uar": 0.8970508826583593,
+              "patient_recall": 0.8844444444444445,
+              "healthy_recall": 0.9096573208722741
+            },
+            "audio_errors_corrected": 6,
+            "correct_audio_damaged": 9,
+            "changed_prediction_fraction": 0.027472527472527472,
+            "audio_logit_mean": -0.41885480284690857,
+            "audio_logit_sd": 4.58702278137207,
+            "audio_logit_abs_percentiles": {
+              "50": 4.5078125,
+              "90": 6.359375,
+              "95": 6.9931640625,
+              "99": 7.595898628234863
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 2.758553981781006,
+              "90": 4.117609024047852,
+              "95": 4.341118812561035,
+              "99": 4.76577615737915
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.6115667819976807,
+              "90": 1.5867842435836792,
+              "95": 2.4944076538085938,
+              "99": 12.253396987915039
+            },
+            "gate_mean": 0.7591702342033386,
+            "gate_sd": 0.24255850911140442
+          }
+        }
+      }
+    },
+    "1": {
+      "val_care": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 330,
+            "audio_baseline": {
+              "uar": 0.9007499999999999,
+              "patient_recall": 0.9375,
+              "healthy_recall": 0.864
+            },
+            "corrected_model": {
+              "uar": 0.9045000000000001,
+              "patient_recall": 0.925,
+              "healthy_recall": 0.884
+            },
+            "audio_errors_corrected": 5,
+            "correct_audio_damaged": 1,
+            "changed_prediction_fraction": 0.01818181818181818,
+            "audio_logit_mean": -1.1492295265197754,
+            "audio_logit_sd": 2.751284122467041,
+            "audio_logit_abs_percentiles": {
+              "50": 2.7119140625,
+              "90": 4.434374809265137,
+              "95": 4.803906440734863,
+              "99": 5.241054534912109
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 0.3847610354423523,
+              "90": 0.45685964822769165,
+              "95": 0.469806432723999,
+              "99": 0.48468589782714844
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.11451128125190735,
+              "90": 0.3892417550086975,
+              "95": 0.7008308172225952,
+              "99": 3.1347076892852783
+            },
+            "gate_mean": 0.6279329061508179,
+            "gate_sd": 0.09481339901685715
+          },
+          "parkinson": {
+            "sample_count": 330,
+            "audio_baseline": {
+              "uar": 0.9179222839016654,
+              "patient_recall": 0.8461538461538461,
+              "healthy_recall": 0.9896907216494846
+            },
+            "corrected_model": {
+              "uar": 0.9068199841395718,
+              "patient_recall": 0.8205128205128205,
+              "healthy_recall": 0.993127147766323
+            },
+            "audio_errors_corrected": 1,
+            "correct_audio_damaged": 1,
+            "changed_prediction_fraction": 0.006060606060606061,
+            "audio_logit_mean": -2.8101463317871094,
+            "audio_logit_sd": 2.134437322616577,
+            "audio_logit_abs_percentiles": {
+              "50": 3.4619140625,
+              "90": 4.793359279632568,
+              "95": 4.966992378234863,
+              "99": 5.24875020980835
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 0.7255676984786987,
+              "90": 0.8398092985153198,
+              "95": 0.8580042123794556,
+              "99": 0.8846333026885986
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.19591714441776276,
+              "90": 0.46264857053756714,
+              "95": 0.6546971201896667,
+              "99": 3.5649473667144775
+            },
+            "gate_mean": 0.7454743385314941,
+            "gate_sd": 0.08361708372831345
+          }
+        }
+      },
+      "val_wsm": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 836,
+            "audio_baseline": {
+              "uar": 0.7365561984503131,
+              "patient_recall": 0.6795252225519288,
+              "healthy_recall": 0.7935871743486974
+            },
+            "corrected_model": {
+              "uar": 0.7296967822886129,
+              "patient_recall": 0.655786350148368,
+              "healthy_recall": 0.8036072144288577
+            },
+            "audio_errors_corrected": 5,
+            "correct_audio_damaged": 8,
+            "changed_prediction_fraction": 0.01555023923444976,
+            "audio_logit_mean": -0.7247927784919739,
+            "audio_logit_sd": 2.6797337532043457,
+            "audio_logit_abs_percentiles": {
+              "50": 2.57421875,
+              "90": 4.10546875,
+              "95": 4.30859375,
+              "99": 4.637890815734863
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 0.3205106854438782,
+              "90": 0.40360885858535767,
+              "95": 0.4205467998981476,
+              "99": 0.44994819164276123
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.1048348993062973,
+              "90": 0.49345171451568604,
+              "95": 0.8895356059074402,
+              "99": 3.8316774368286133
+            },
+            "gate_mean": 0.6109187602996826,
+            "gate_sd": 0.08523759245872498
+          },
+          "parkinson": {
+            "sample_count": 536,
+            "audio_baseline": {
+              "uar": 0.8772569444444445,
+              "patient_recall": 0.8888888888888888,
+              "healthy_recall": 0.865625
+            },
+            "corrected_model": {
+              "uar": 0.8758101851851852,
+              "patient_recall": 0.8703703703703703,
+              "healthy_recall": 0.88125
+            },
+            "audio_errors_corrected": 5,
+            "correct_audio_damaged": 4,
+            "changed_prediction_fraction": 0.016791044776119403,
+            "audio_logit_mean": -0.49184873700141907,
+            "audio_logit_sd": 3.5433835983276367,
+            "audio_logit_abs_percentiles": {
+              "50": 3.533203125,
+              "90": 4.876953125,
+              "95": 5.3310546875,
+              "99": 5.916211128234863
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 0.45795562863349915,
+              "90": 0.7078462839126587,
+              "95": 0.7388389110565186,
+              "99": 0.7743986248970032
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.14438031613826752,
+              "90": 0.3471073508262634,
+              "95": 0.6381391286849976,
+              "99": 2.378178834915161
+            },
+            "gate_mean": 0.6377049088478088,
+            "gate_sd": 0.1279144287109375
+          }
+        }
+      }
+    },
+    "2": {
+      "val_care": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 318,
+            "audio_baseline": {
+              "uar": 0.7766537789312007,
+              "patient_recall": 0.620253164556962,
+              "healthy_recall": 0.9330543933054394
+            },
+            "corrected_model": {
+              "uar": 0.7638896244902282,
+              "patient_recall": 0.569620253164557,
+              "healthy_recall": 0.9581589958158996
+            },
+            "audio_errors_corrected": 10,
+            "correct_audio_damaged": 8,
+            "changed_prediction_fraction": 0.05660377358490566,
+            "audio_logit_mean": -2.4818074703216553,
+            "audio_logit_sd": 2.8781039714813232,
+            "audio_logit_abs_percentiles": {
+              "50": 3.744140625,
+              "90": 5.463281154632568,
+              "95": 5.734961032867432,
+              "99": 6.067578315734863
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 13.941803932189941,
+              "90": 18.06880760192871,
+              "95": 19.003971099853516,
+              "99": 20.014732360839844
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 3.6736464500427246,
+              "90": 10.695582389831543,
+              "95": 22.496166229248047,
+              "99": 382.86297607421875
+            },
+            "gate_mean": 0.9982510805130005,
+            "gate_sd": 0.009085165336728096
+          },
+          "parkinson": {
+            "sample_count": 318,
+            "audio_baseline": {
+              "uar": 0.8413510171968079,
+              "patient_recall": 0.7419354838709677,
+              "healthy_recall": 0.9407665505226481
+            },
+            "corrected_model": {
+              "uar": 0.8661908508486007,
+              "patient_recall": 0.7741935483870968,
+              "healthy_recall": 0.9581881533101045
+            },
+            "audio_errors_corrected": 8,
+            "correct_audio_damaged": 2,
+            "changed_prediction_fraction": 0.031446540880503145,
+            "audio_logit_mean": -3.0051255226135254,
+            "audio_logit_sd": 2.3556065559387207,
+            "audio_logit_abs_percentiles": {
+              "50": 3.923828125,
+              "90": 5.19140625,
+              "95": 5.337109565734863,
+              "99": 5.61843729019165
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 13.999358177185059,
+              "90": 15.0029878616333,
+              "95": 15.252049446105957,
+              "99": 15.434842109680176
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 3.4111437797546387,
+              "90": 7.778960704803467,
+              "95": 14.168099403381348,
+              "99": 54.81245803833008
+            },
+            "gate_mean": 0.9993122816085815,
+            "gate_sd": 0.0021739015355706215
+          }
+        }
+      },
+      "val_wsm": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 821,
+            "audio_baseline": {
+              "uar": 0.7090540074408062,
+              "patient_recall": 0.6716867469879518,
+              "healthy_recall": 0.7464212678936605
+            },
+            "corrected_model": {
+              "uar": 0.7126604577820485,
+              "patient_recall": 0.6686746987951807,
+              "healthy_recall": 0.7566462167689162
+            },
+            "audio_errors_corrected": 36,
+            "correct_audio_damaged": 32,
+            "changed_prediction_fraction": 0.0828258221680877,
+            "audio_logit_mean": -0.6781963109970093,
+            "audio_logit_sd": 2.8833041191101074,
+            "audio_logit_abs_percentiles": {
+              "50": 2.306640625,
+              "90": 4.70703125,
+              "95": 5.171875,
+              "99": 5.73828125
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 12.019195556640625,
+              "90": 19.917057037353516,
+              "95": 21.022184371948242,
+              "99": 22.420166015625
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 4.899497985839844,
+              "90": 19.68389320373535,
+              "95": 38.087284088134766,
+              "99": 176.69773864746094
+            },
+            "gate_mean": 0.9988746047019958,
+            "gate_sd": 0.003510718233883381
+          },
+          "parkinson": {
+            "sample_count": 537,
+            "audio_baseline": {
+              "uar": 0.8731717809004875,
+              "patient_recall": 0.9545454545454546,
+              "healthy_recall": 0.7917981072555205
+            },
+            "corrected_model": {
+              "uar": 0.8998494407800401,
+              "patient_recall": 0.9227272727272727,
+              "healthy_recall": 0.8769716088328076
+            },
+            "audio_errors_corrected": 31,
+            "correct_audio_damaged": 11,
+            "changed_prediction_fraction": 0.0782122905027933,
+            "audio_logit_mean": 0.6185876727104187,
+            "audio_logit_sd": 4.143072128295898,
+            "audio_logit_abs_percentiles": {
+              "50": 4.0,
+              "90": 6.247656345367432,
+              "95": 6.614843845367432,
+              "99": 7.074062347412109
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 11.212437629699707,
+              "90": 14.73997688293457,
+              "95": 14.979419708251953,
+              "99": 15.345453262329102
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 3.144573926925659,
+              "90": 10.623161315917969,
+              "95": 24.42330551147461,
+              "99": 88.93394470214844
+            },
+            "gate_mean": 0.9964856505393982,
+            "gate_sd": 0.006751126144081354
+          }
+        }
+      }
+    },
+    "3": {
+      "val_care": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 314,
+            "audio_baseline": {
+              "uar": 0.8798651039363113,
+              "patient_recall": 0.881578947368421,
+              "healthy_recall": 0.8781512605042017
+            },
+            "corrected_model": {
+              "uar": 0.8640535161432994,
+              "patient_recall": 0.8289473684210527,
+              "healthy_recall": 0.8991596638655462
+            },
+            "audio_errors_corrected": 5,
+            "correct_audio_damaged": 4,
+            "changed_prediction_fraction": 0.028662420382165606,
+            "audio_logit_mean": -1.7629379034042358,
+            "audio_logit_sd": 4.209568977355957,
+            "audio_logit_abs_percentiles": {
+              "50": 4.416015625,
+              "90": 6.676562309265137,
+              "95": 7.175195217132568,
+              "99": 7.438359260559082
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 1.4883679151535034,
+              "90": 2.3379082679748535,
+              "95": 2.4493367671966553,
+              "99": 2.600783586502075
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.30410730838775635,
+              "90": 1.2359639406204224,
+              "95": 2.1194815635681152,
+              "99": 12.215319633483887
+            },
+            "gate_mean": 0.7711707353591919,
+            "gate_sd": 0.1898389607667923
+          },
+          "parkinson": {
+            "sample_count": 314,
+            "audio_baseline": {
+              "uar": 0.5934175531914894,
+              "patient_recall": 0.21875,
+              "healthy_recall": 0.9680851063829787
+            },
+            "corrected_model": {
+              "uar": 0.6090425531914894,
+              "patient_recall": 0.25,
+              "healthy_recall": 0.9680851063829787
+            },
+            "audio_errors_corrected": 1,
+            "correct_audio_damaged": 0,
+            "changed_prediction_fraction": 0.0031847133757961785,
+            "audio_logit_mean": -5.652150630950928,
+            "audio_logit_sd": 2.460416078567505,
+            "audio_logit_abs_percentiles": {
+              "50": 6.349609375,
+              "90": 7.691796779632568,
+              "95": 8.0078125,
+              "99": 8.228281021118164
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 0.6575092077255249,
+              "90": 0.7910388708114624,
+              "95": 0.8841160535812378,
+              "99": 3.345153570175171
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.10214854031801224,
+              "90": 0.19254541397094727,
+              "95": 0.4413681924343109,
+              "99": 4.832916259765625
+            },
+            "gate_mean": 0.6079044342041016,
+            "gate_sd": 0.08543618768453598
+          }
+        }
+      },
+      "val_wsm": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 833,
+            "audio_baseline": {
+              "uar": 0.7394785378940308,
+              "patient_recall": 0.8511904761904762,
+              "healthy_recall": 0.6277665995975855
+            },
+            "corrected_model": {
+              "uar": 0.7289151576123407,
+              "patient_recall": 0.7797619047619048,
+              "healthy_recall": 0.6780684104627767
+            },
+            "audio_errors_corrected": 27,
+            "correct_audio_damaged": 26,
+            "changed_prediction_fraction": 0.06362545018007203,
+            "audio_logit_mean": 0.5715117454528809,
+            "audio_logit_sd": 4.115174770355225,
+            "audio_logit_abs_percentiles": {
+              "50": 3.736328125,
+              "90": 6.224999904632568,
+              "95": 6.568749904632568,
+              "99": 7.197187423706055
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 0.7816007137298584,
+              "90": 2.049415111541748,
+              "95": 2.1804099082946777,
+              "99": 2.441525459289551
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.24952878057956696,
+              "90": 1.7029393911361694,
+              "95": 3.539116382598877,
+              "99": 16.18779945373535
+            },
+            "gate_mean": 0.6985830664634705,
+            "gate_sd": 0.1989137828350067
+          },
+          "parkinson": {
+            "sample_count": 564,
+            "audio_baseline": {
+              "uar": 0.9260689902982393,
+              "patient_recall": 0.9173553719008265,
+              "healthy_recall": 0.9347826086956522
+            },
+            "corrected_model": {
+              "uar": 0.9224244135311329,
+              "patient_recall": 0.9380165289256198,
+              "healthy_recall": 0.906832298136646
+            },
+            "audio_errors_corrected": 5,
+            "correct_audio_damaged": 9,
+            "changed_prediction_fraction": 0.024822695035460994,
+            "audio_logit_mean": -0.7092621922492981,
+            "audio_logit_sd": 5.297215938568115,
+            "audio_logit_abs_percentiles": {
+              "50": 5.25390625,
+              "90": 7.343359470367432,
+              "95": 7.85546875,
+              "99": 8.519062042236328
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 0.7114261388778687,
+              "90": 3.4585516452789307,
+              "95": 3.494837999343872,
+              "99": 3.5279574394226074
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.19051332771778107,
+              "90": 1.106292963027954,
+              "95": 2.3298187255859375,
+              "99": 11.961058616638184
+            },
+            "gate_mean": 0.7639573812484741,
+            "gate_sd": 0.19740456342697144
+          }
+        }
+      }
+    },
+    "4": {
+      "val_care": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 337,
+            "audio_baseline": {
+              "uar": 0.8793400286944046,
+              "patient_recall": 0.8292682926829268,
+              "healthy_recall": 0.9294117647058824
+            },
+            "corrected_model": {
+              "uar": 0.8836920133907221,
+              "patient_recall": 0.8536585365853658,
+              "healthy_recall": 0.9137254901960784
+            },
+            "audio_errors_corrected": 2,
+            "correct_audio_damaged": 4,
+            "changed_prediction_fraction": 0.017804154302670624,
+            "audio_logit_mean": -2.085787534713745,
+            "audio_logit_sd": 3.4229578971862793,
+            "audio_logit_abs_percentiles": {
+              "50": 3.80078125,
+              "90": 5.853125095367432,
+              "95": 6.232812404632568,
+              "99": 6.897500038146973
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 0.07418633252382278,
+              "90": 0.9911369681358337,
+              "95": 1.031192660331726,
+              "99": 1.066949486732483
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.018398402258753777,
+              "90": 0.5088239312171936,
+              "95": 1.1109135150909424,
+              "99": 5.682118892669678
+            },
+            "gate_mean": 0.5617687702178955,
+            "gate_sd": 0.151210218667984
+          },
+          "parkinson": {
+            "sample_count": 337,
+            "audio_baseline": {
+              "uar": 0.9228790526111434,
+              "patient_recall": 0.9117647058823529,
+              "healthy_recall": 0.933993399339934
+            },
+            "corrected_model": {
+              "uar": 0.9245292176276452,
+              "patient_recall": 0.9117647058823529,
+              "healthy_recall": 0.9372937293729373
+            },
+            "audio_errors_corrected": 1,
+            "correct_audio_damaged": 0,
+            "changed_prediction_fraction": 0.002967359050445104,
+            "audio_logit_mean": -3.541647434234619,
+            "audio_logit_sd": 3.395509958267212,
+            "audio_logit_abs_percentiles": {
+              "50": 4.93359375,
+              "90": 6.512499809265137,
+              "95": 6.705468654632568,
+              "99": 7.086718559265137
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 0.41895464062690735,
+              "90": 0.47047847509384155,
+              "95": 0.4949216842651367,
+              "99": 0.516425609588623
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.08566614985466003,
+              "90": 0.1799343079328537,
+              "95": 0.3196694552898407,
+              "99": 1.2274432182312012
+            },
+            "gate_mean": 0.6938104629516602,
+            "gate_sd": 0.025883346796035767
+          }
+        }
+      },
+      "val_wsm": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 836,
+            "audio_baseline": {
+              "uar": 0.8000476190476191,
+              "patient_recall": 0.7380952380952381,
+              "healthy_recall": 0.862
+            },
+            "corrected_model": {
+              "uar": 0.7969999999999999,
+              "patient_recall": 0.75,
+              "healthy_recall": 0.844
+            },
+            "audio_errors_corrected": 5,
+            "correct_audio_damaged": 10,
+            "changed_prediction_fraction": 0.017942583732057416,
+            "audio_logit_mean": -1.1610616445541382,
+            "audio_logit_sd": 3.4156150817871094,
+            "audio_logit_abs_percentiles": {
+              "50": 3.15625,
+              "90": 5.5546875,
+              "95": 6.0263671875,
+              "99": 6.8876953125
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 0.08267757296562195,
+              "90": 0.9855778217315674,
+              "95": 1.0223021507263184,
+              "99": 1.0484369993209839
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.03321733698248863,
+              "90": 0.6119995713233948,
+              "95": 1.0259747505187988,
+              "99": 4.456326007843018
+            },
+            "gate_mean": 0.5928831100463867,
+            "gate_sd": 0.16721971333026886
+          },
+          "parkinson": {
+            "sample_count": 536,
+            "audio_baseline": {
+              "uar": 0.8935933347698053,
+              "patient_recall": 0.8506787330316742,
+              "healthy_recall": 0.9365079365079365
+            },
+            "corrected_model": {
+              "uar": 0.8981182216476334,
+              "patient_recall": 0.8597285067873304,
+              "healthy_recall": 0.9365079365079365
+            },
+            "audio_errors_corrected": 2,
+            "correct_audio_damaged": 0,
+            "changed_prediction_fraction": 0.0037313432835820895,
+            "audio_logit_mean": -0.94395512342453,
+            "audio_logit_sd": 5.060622692108154,
+            "audio_logit_abs_percentiles": {
+              "50": 5.18359375,
+              "90": 7.044921875,
+              "95": 7.4189453125,
+              "99": 8.0009765625
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 0.3935219347476959,
+              "90": 0.5169796347618103,
+              "95": 0.5279855728149414,
+              "99": 0.5388360023498535
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.07908926904201508,
+              "90": 0.20528893172740936,
+              "95": 0.3004748225212097,
+              "99": 0.739646852016449
+            },
+            "gate_mean": 0.6753814220428467,
+            "gate_sd": 0.023487474769353867
+          }
+        }
+      }
+    }
+  },
+  "F5": {
+    "0": {
+      "val_care": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 327,
+            "audio_baseline": {
+              "uar": 0.8166107051155442,
+              "patient_recall": 0.6987951807228916,
+              "healthy_recall": 0.9344262295081968
+            },
+            "corrected_model": {
+              "uar": 0.6416650207386925,
+              "patient_recall": 0.37349397590361444,
+              "healthy_recall": 0.9098360655737705
+            },
+            "audio_errors_corrected": 21,
+            "correct_audio_damaged": 54,
+            "changed_prediction_fraction": 0.22935779816513763,
+            "audio_logit_mean": -2.3235127925872803,
+            "audio_logit_sd": 3.3033108711242676,
+            "audio_logit_abs_percentiles": {
+              "50": 3.904296875,
+              "90": 5.901562690734863,
+              "95": 6.165625095367432,
+              "99": 6.560468673706055
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 6.162370681762695,
+              "90": 6.358188629150391,
+              "95": 6.3792338371276855,
+              "99": 6.409549236297607
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.4231407642364502,
+              "90": 8.256141662597656,
+              "95": 16.334293365478516,
+              "99": 69.47696685791016
+            },
+            "gate_mean": 0.9840795397758484,
+            "gate_sd": 0.01970832422375679
+          },
+          "parkinson": {
+            "sample_count": 327,
+            "audio_baseline": {
+              "uar": 0.7973098330241187,
+              "patient_recall": 0.7272727272727273,
+              "healthy_recall": 0.8673469387755102
+            },
+            "corrected_model": {
+              "uar": 0.6396103896103896,
+              "patient_recall": 0.30303030303030304,
+              "healthy_recall": 0.9761904761904762
+            },
+            "audio_errors_corrected": 34,
+            "correct_audio_damaged": 16,
+            "changed_prediction_fraction": 0.1529051987767584,
+            "audio_logit_mean": -2.5744760036468506,
+            "audio_logit_sd": 2.9350321292877197,
+            "audio_logit_abs_percentiles": {
+              "50": 3.67578125,
+              "90": 5.821093559265137,
+              "95": 6.167187690734863,
+              "99": 6.677265644073486
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 4.570335865020752,
+              "90": 4.63910436630249,
+              "95": 4.653994083404541,
+              "99": 4.66957426071167
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.172683596611023,
+              "90": 5.185462474822998,
+              "95": 14.071966171264648,
+              "99": 57.272605895996094
+            },
+            "gate_mean": 0.9465171694755554,
+            "gate_sd": 0.13546627759933472
+          }
+        }
+      },
+      "val_wsm": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 857,
+            "audio_baseline": {
+              "uar": 0.7805359321995947,
+              "patient_recall": 0.8296089385474861,
+              "healthy_recall": 0.7314629258517034
+            },
+            "corrected_model": {
+              "uar": 0.7693039710706329,
+              "patient_recall": 0.7430167597765364,
+              "healthy_recall": 0.7955911823647295
+            },
+            "audio_errors_corrected": 104,
+            "correct_audio_damaged": 103,
+            "changed_prediction_fraction": 0.24154025670945156,
+            "audio_logit_mean": -0.11510006338357925,
+            "audio_logit_sd": 3.7779300212860107,
+            "audio_logit_abs_percentiles": {
+              "50": 3.15234375,
+              "90": 5.928906440734863,
+              "95": 6.536718845367432,
+              "99": 7.072031021118164
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 4.57248067855835,
+              "90": 6.344671726226807,
+              "95": 6.379379749298096,
+              "99": 6.414954662322998
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.380861759185791,
+              "90": 6.012085914611816,
+              "95": 11.049805641174316,
+              "99": 38.23100662231445
+            },
+            "gate_mean": 0.9750802516937256,
+            "gate_sd": 0.022144563496112823
+          },
+          "parkinson": {
+            "sample_count": 546,
+            "audio_baseline": {
+              "uar": 0.907705088265836,
+              "patient_recall": 0.9244444444444444,
+              "healthy_recall": 0.8909657320872274
+            },
+            "corrected_model": {
+              "uar": 0.7852959501557633,
+              "patient_recall": 0.6266666666666667,
+              "healthy_recall": 0.9439252336448598
+            },
+            "audio_errors_corrected": 20,
+            "correct_audio_damaged": 70,
+            "changed_prediction_fraction": 0.16483516483516483,
+            "audio_logit_mean": -0.41885480284690857,
+            "audio_logit_sd": 4.58702278137207,
+            "audio_logit_abs_percentiles": {
+              "50": 4.5078125,
+              "90": 6.359375,
+              "95": 6.9931640625,
+              "99": 7.595898628234863
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 4.4653215408325195,
+              "90": 4.620834827423096,
+              "95": 4.636311054229736,
+              "99": 4.664625644683838
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.8919422626495361,
+              "90": 2.7063868045806885,
+              "95": 4.3741960525512695,
+              "99": 25.720413208007812
+            },
+            "gate_mean": 0.879224419593811,
+            "gate_sd": 0.19925111532211304
+          }
+        }
+      }
+    },
+    "1": {
+      "val_care": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 330,
+            "audio_baseline": {
+              "uar": 0.9007499999999999,
+              "patient_recall": 0.9375,
+              "healthy_recall": 0.864
+            },
+            "corrected_model": {
+              "uar": 0.62925,
+              "patient_recall": 0.3625,
+              "healthy_recall": 0.896
+            },
+            "audio_errors_corrected": 23,
+            "correct_audio_damaged": 61,
+            "changed_prediction_fraction": 0.2545454545454545,
+            "audio_logit_mean": -1.1492295265197754,
+            "audio_logit_sd": 2.751284122467041,
+            "audio_logit_abs_percentiles": {
+              "50": 2.7119140625,
+              "90": 4.434374809265137,
+              "95": 4.803906440734863,
+              "99": 5.241054534912109
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 5.21604061126709,
+              "90": 5.492332935333252,
+              "95": 5.527237415313721,
+              "99": 5.580615997314453
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.6925914287567139,
+              "90": 5.6041412353515625,
+              "95": 9.082825660705566,
+              "99": 50.90452575683594
+            },
+            "gate_mean": 0.9792720675468445,
+            "gate_sd": 0.02399132400751114
+          },
+          "parkinson": {
+            "sample_count": 330,
+            "audio_baseline": {
+              "uar": 0.9179222839016654,
+              "patient_recall": 0.8461538461538461,
+              "healthy_recall": 0.9896907216494846
+            },
+            "corrected_model": {
+              "uar": 0.5974094633888448,
+              "patient_recall": 0.20512820512820512,
+              "healthy_recall": 0.9896907216494846
+            },
+            "audio_errors_corrected": 2,
+            "correct_audio_damaged": 27,
+            "changed_prediction_fraction": 0.08787878787878788,
+            "audio_logit_mean": -2.8101463317871094,
+            "audio_logit_sd": 2.134437322616577,
+            "audio_logit_abs_percentiles": {
+              "50": 3.4619140625,
+              "90": 4.793359279632568,
+              "95": 4.966992378234863,
+              "99": 5.24875020980835
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 5.667132377624512,
+              "90": 5.898805141448975,
+              "95": 5.927114963531494,
+              "99": 5.971938610076904
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.4583444595336914,
+              "90": 3.9022865295410156,
+              "95": 6.235654354095459,
+              "99": 31.850778579711914
+            },
+            "gate_mean": 0.9748970866203308,
+            "gate_sd": 0.05170388147234917
+          }
+        }
+      },
+      "val_wsm": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 836,
+            "audio_baseline": {
+              "uar": 0.7365561984503131,
+              "patient_recall": 0.6795252225519288,
+              "healthy_recall": 0.7935871743486974
+            },
+            "corrected_model": {
+              "uar": 0.7061898277266699,
+              "patient_recall": 0.5727002967359051,
+              "healthy_recall": 0.8396793587174348
+            },
+            "audio_errors_corrected": 102,
+            "correct_audio_damaged": 115,
+            "changed_prediction_fraction": 0.2595693779904306,
+            "audio_logit_mean": -0.7247927784919739,
+            "audio_logit_sd": 2.6797337532043457,
+            "audio_logit_abs_percentiles": {
+              "50": 2.57421875,
+              "90": 4.10546875,
+              "95": 4.30859375,
+              "99": 4.637890815734863
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 4.984102249145508,
+              "90": 5.475534439086914,
+              "95": 5.510937213897705,
+              "99": 5.554459571838379
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.781721830368042,
+              "90": 7.33503532409668,
+              "95": 13.838994026184082,
+              "99": 67.92293548583984
+            },
+            "gate_mean": 0.9733876585960388,
+            "gate_sd": 0.02602311596274376
+          },
+          "parkinson": {
+            "sample_count": 536,
+            "audio_baseline": {
+              "uar": 0.8772569444444445,
+              "patient_recall": 0.8888888888888888,
+              "healthy_recall": 0.865625
+            },
+            "corrected_model": {
+              "uar": 0.788888888888889,
+              "patient_recall": 0.6527777777777778,
+              "healthy_recall": 0.925
+            },
+            "audio_errors_corrected": 36,
+            "correct_audio_damaged": 68,
+            "changed_prediction_fraction": 0.19402985074626866,
+            "audio_logit_mean": -0.49184873700141907,
+            "audio_logit_sd": 3.5433835983276367,
+            "audio_logit_abs_percentiles": {
+              "50": 3.533203125,
+              "90": 4.876953125,
+              "95": 5.3310546875,
+              "99": 5.916211128234863
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 4.400562763214111,
+              "90": 5.815918445587158,
+              "95": 5.86539888381958,
+              "99": 5.919477462768555
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.2738478183746338,
+              "90": 4.254351615905762,
+              "95": 8.767899513244629,
+              "99": 27.463232040405273
+            },
+            "gate_mean": 0.9221925735473633,
+            "gate_sd": 0.08597557991743088
+          }
+        }
+      }
+    },
+    "2": {
+      "val_care": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 318,
+            "audio_baseline": {
+              "uar": 0.7766537789312007,
+              "patient_recall": 0.620253164556962,
+              "healthy_recall": 0.9330543933054394
+            },
+            "corrected_model": {
+              "uar": 0.7451141359038187,
+              "patient_recall": 0.5822784810126582,
+              "healthy_recall": 0.9079497907949791
+            },
+            "audio_errors_corrected": 24,
+            "correct_audio_damaged": 33,
+            "changed_prediction_fraction": 0.1792452830188679,
+            "audio_logit_mean": -2.4818074703216553,
+            "audio_logit_sd": 2.8781039714813232,
+            "audio_logit_abs_percentiles": {
+              "50": 3.744140625,
+              "90": 5.463281154632568,
+              "95": 5.734961032867432,
+              "99": 6.067578315734863
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 5.005850315093994,
+              "90": 5.294375419616699,
+              "95": 5.373042583465576,
+              "99": 5.600658416748047
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.2390031814575195,
+              "90": 4.942182540893555,
+              "95": 8.159255981445312,
+              "99": 87.07825469970703
+            },
+            "gate_mean": 0.9573239684104919,
+            "gate_sd": 0.024840479716658592
+          },
+          "parkinson": {
+            "sample_count": 318,
+            "audio_baseline": {
+              "uar": 0.8413510171968079,
+              "patient_recall": 0.7419354838709677,
+              "healthy_recall": 0.9407665505226481
+            },
+            "corrected_model": {
+              "uar": 0.7349668427559852,
+              "patient_recall": 0.4838709677419355,
+              "healthy_recall": 0.9860627177700348
+            },
+            "audio_errors_corrected": 17,
+            "correct_audio_damaged": 12,
+            "changed_prediction_fraction": 0.09119496855345911,
+            "audio_logit_mean": -3.0051255226135254,
+            "audio_logit_sd": 2.3556065559387207,
+            "audio_logit_abs_percentiles": {
+              "50": 3.923828125,
+              "90": 5.19140625,
+              "95": 5.337109565734863,
+              "99": 5.61843729019165
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 5.441944122314453,
+              "90": 5.560591697692871,
+              "95": 5.578301906585693,
+              "99": 5.609572410583496
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.2781336307525635,
+              "90": 3.5919814109802246,
+              "95": 5.564746379852295,
+              "99": 27.3686466217041
+            },
+            "gate_mean": 0.9586079716682434,
+            "gate_sd": 0.08945829421281815
+          }
+        }
+      },
+      "val_wsm": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 821,
+            "audio_baseline": {
+              "uar": 0.7090540074408062,
+              "patient_recall": 0.6716867469879518,
+              "healthy_recall": 0.7464212678936605
+            },
+            "corrected_model": {
+              "uar": 0.6405376105649592,
+              "patient_recall": 0.5060240963855421,
+              "healthy_recall": 0.7750511247443763
+            },
+            "audio_errors_corrected": 109,
+            "correct_audio_damaged": 150,
+            "changed_prediction_fraction": 0.315468940316687,
+            "audio_logit_mean": -0.6781963109970093,
+            "audio_logit_sd": 2.8833041191101074,
+            "audio_logit_abs_percentiles": {
+              "50": 2.306640625,
+              "90": 4.70703125,
+              "95": 5.171875,
+              "99": 5.73828125
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 5.053569316864014,
+              "90": 5.373419284820557,
+              "95": 5.439005374908447,
+              "99": 5.594210624694824
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.6878966093063354,
+              "90": 8.950204849243164,
+              "95": 16.645238876342773,
+              "99": 120.4472885131836
+            },
+            "gate_mean": 0.9632117748260498,
+            "gate_sd": 0.020535549148917198
+          },
+          "parkinson": {
+            "sample_count": 537,
+            "audio_baseline": {
+              "uar": 0.8731717809004875,
+              "patient_recall": 0.9545454545454546,
+              "healthy_recall": 0.7917981072555205
+            },
+            "corrected_model": {
+              "uar": 0.8475767135073129,
+              "patient_recall": 0.8181818181818182,
+              "healthy_recall": 0.8769716088328076
+            },
+            "audio_errors_corrected": 38,
+            "correct_audio_damaged": 41,
+            "changed_prediction_fraction": 0.14711359404096835,
+            "audio_logit_mean": 0.6185876727104187,
+            "audio_logit_sd": 4.143072128295898,
+            "audio_logit_abs_percentiles": {
+              "50": 4.0,
+              "90": 6.247656345367432,
+              "95": 6.614843845367432,
+              "99": 7.074062347412109
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 3.884342670440674,
+              "90": 5.529995918273926,
+              "95": 5.580022811889648,
+              "99": 5.627627372741699
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.0109288692474365,
+              "90": 4.20012903213501,
+              "95": 8.262910842895508,
+              "99": 37.603328704833984
+            },
+            "gate_mean": 0.8666126728057861,
+            "gate_sd": 0.13564227521419525
+          }
+        }
+      }
+    },
+    "3": {
+      "val_care": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 314,
+            "audio_baseline": {
+              "uar": 0.8798651039363113,
+              "patient_recall": 0.881578947368421,
+              "healthy_recall": 0.8781512605042017
+            },
+            "corrected_model": {
+              "uar": 0.7537593984962406,
+              "patient_recall": 0.5789473684210527,
+              "healthy_recall": 0.9285714285714286
+            },
+            "audio_errors_corrected": 24,
+            "correct_audio_damaged": 35,
+            "changed_prediction_fraction": 0.18789808917197454,
+            "audio_logit_mean": -1.7629379034042358,
+            "audio_logit_sd": 4.209568977355957,
+            "audio_logit_abs_percentiles": {
+              "50": 4.416015625,
+              "90": 6.676562309265137,
+              "95": 7.175195217132568,
+              "99": 7.438359260559082
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 6.001949787139893,
+              "90": 6.342012405395508,
+              "95": 6.354674816131592,
+              "99": 6.3996100425720215
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.1474425792694092,
+              "90": 5.124361991882324,
+              "95": 8.172798156738281,
+              "99": 42.808082580566406
+            },
+            "gate_mean": 0.9338176846504211,
+            "gate_sd": 0.09023478627204895
+          },
+          "parkinson": {
+            "sample_count": 314,
+            "audio_baseline": {
+              "uar": 0.5934175531914894,
+              "patient_recall": 0.21875,
+              "healthy_recall": 0.9680851063829787
+            },
+            "corrected_model": {
+              "uar": 0.5848847517730497,
+              "patient_recall": 0.1875,
+              "healthy_recall": 0.9822695035460993
+            },
+            "audio_errors_corrected": 5,
+            "correct_audio_damaged": 2,
+            "changed_prediction_fraction": 0.022292993630573247,
+            "audio_logit_mean": -5.652150630950928,
+            "audio_logit_sd": 2.460416078567505,
+            "audio_logit_abs_percentiles": {
+              "50": 6.349609375,
+              "90": 7.691796779632568,
+              "95": 8.0078125,
+              "99": 8.228281021118164
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 3.4354248046875,
+              "90": 3.593736171722412,
+              "95": 3.615476608276367,
+              "99": 3.63432240486145
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.5160887837409973,
+              "90": 0.8991472721099854,
+              "95": 1.457466959953308,
+              "99": 6.452796936035156
+            },
+            "gate_mean": 0.9143299460411072,
+            "gate_sd": 0.04343376308679581
+          }
+        }
+      },
+      "val_wsm": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 833,
+            "audio_baseline": {
+              "uar": 0.7394785378940308,
+              "patient_recall": 0.8511904761904762,
+              "healthy_recall": 0.6277665995975855
+            },
+            "corrected_model": {
+              "uar": 0.6436116700201207,
+              "patient_recall": 0.6071428571428571,
+              "healthy_recall": 0.6800804828973843
+            },
+            "audio_errors_corrected": 79,
+            "correct_audio_damaged": 135,
+            "changed_prediction_fraction": 0.25690276110444177,
+            "audio_logit_mean": 0.5715117454528809,
+            "audio_logit_sd": 4.115174770355225,
+            "audio_logit_abs_percentiles": {
+              "50": 3.736328125,
+              "90": 6.224999904632568,
+              "95": 6.568749904632568,
+              "99": 7.197187423706055
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 2.749053478240967,
+              "90": 6.3036274909973145,
+              "95": 6.339375019073486,
+              "99": 6.391561985015869
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.1004716157913208,
+              "90": 4.94563102722168,
+              "95": 11.328932762145996,
+              "99": 55.97544860839844
+            },
+            "gate_mean": 0.905063271522522,
+            "gate_sd": 0.09711520373821259
+          },
+          "parkinson": {
+            "sample_count": 564,
+            "audio_baseline": {
+              "uar": 0.9260689902982393,
+              "patient_recall": 0.9173553719008265,
+              "healthy_recall": 0.9347826086956522
+            },
+            "corrected_model": {
+              "uar": 0.8867999589343463,
+              "patient_recall": 0.8512396694214877,
+              "healthy_recall": 0.922360248447205
+            },
+            "audio_errors_corrected": 5,
+            "correct_audio_damaged": 25,
+            "changed_prediction_fraction": 0.05319148936170213,
+            "audio_logit_mean": -0.7092621922492981,
+            "audio_logit_sd": 5.297215938568115,
+            "audio_logit_abs_percentiles": {
+              "50": 5.25390625,
+              "90": 7.343359470367432,
+              "95": 7.85546875,
+              "99": 8.519062042236328
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 2.3828928470611572,
+              "90": 3.5403828620910645,
+              "95": 3.5687458515167236,
+              "99": 3.588449716567993
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.4943588078022003,
+              "90": 1.4361876249313354,
+              "95": 3.2273011207580566,
+              "99": 15.069823265075684
+            },
+            "gate_mean": 0.9010339975357056,
+            "gate_sd": 0.040798842906951904
+          }
+        }
+      }
+    },
+    "4": {
+      "val_care": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 337,
+            "audio_baseline": {
+              "uar": 0.8793400286944046,
+              "patient_recall": 0.8292682926829268,
+              "healthy_recall": 0.9294117647058824
+            },
+            "corrected_model": {
+              "uar": 0.8026781444285032,
+              "patient_recall": 0.7073170731707317,
+              "healthy_recall": 0.8980392156862745
+            },
+            "audio_errors_corrected": 22,
+            "correct_audio_damaged": 40,
+            "changed_prediction_fraction": 0.18397626112759644,
+            "audio_logit_mean": -2.085787534713745,
+            "audio_logit_sd": 3.4229578971862793,
+            "audio_logit_abs_percentiles": {
+              "50": 3.80078125,
+              "90": 5.853125095367432,
+              "95": 6.232812404632568,
+              "99": 6.897500038146973
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 3.670410633087158,
+              "90": 4.4229631423950195,
+              "95": 4.743732452392578,
+              "99": 5.1060638427734375
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.9313457608222961,
+              "90": 3.7529635429382324,
+              "95": 9.697484970092773,
+              "99": 53.35070037841797
+            },
+            "gate_mean": 0.9294397234916687,
+            "gate_sd": 0.031598228961229324
+          },
+          "parkinson": {
+            "sample_count": 337,
+            "audio_baseline": {
+              "uar": 0.9228790526111434,
+              "patient_recall": 0.9117647058823529,
+              "healthy_recall": 0.933993399339934
+            },
+            "corrected_model": {
+              "uar": 0.903368278004271,
+              "patient_recall": 0.8529411764705882,
+              "healthy_recall": 0.9537953795379538
+            },
+            "audio_errors_corrected": 9,
+            "correct_audio_damaged": 5,
+            "changed_prediction_fraction": 0.04154302670623145,
+            "audio_logit_mean": -3.541647434234619,
+            "audio_logit_sd": 3.395509958267212,
+            "audio_logit_abs_percentiles": {
+              "50": 4.93359375,
+              "90": 6.512499809265137,
+              "95": 6.705468654632568,
+              "99": 7.086718559265137
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 3.3958346843719482,
+              "90": 3.5378971099853516,
+              "95": 3.5607316493988037,
+              "99": 3.5863168239593506
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.6384905576705933,
+              "90": 1.5526468753814697,
+              "95": 2.4321601390838623,
+              "99": 14.734075546264648
+            },
+            "gate_mean": 0.9563551545143127,
+            "gate_sd": 0.02097114361822605
+          }
+        }
+      },
+      "val_wsm": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 836,
+            "audio_baseline": {
+              "uar": 0.8000476190476191,
+              "patient_recall": 0.7380952380952381,
+              "healthy_recall": 0.862
+            },
+            "corrected_model": {
+              "uar": 0.7480476190476191,
+              "patient_recall": 0.7380952380952381,
+              "healthy_recall": 0.758
+            },
+            "audio_errors_corrected": 71,
+            "correct_audio_damaged": 123,
+            "changed_prediction_fraction": 0.23205741626794257,
+            "audio_logit_mean": -1.1610616445541382,
+            "audio_logit_sd": 3.4156150817871094,
+            "audio_logit_abs_percentiles": {
+              "50": 3.15625,
+              "90": 5.5546875,
+              "95": 6.0263671875,
+              "99": 6.8876953125
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 3.8008575439453125,
+              "90": 4.9240803718566895,
+              "95": 5.024456024169922,
+              "99": 5.1712493896484375
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.115917682647705,
+              "90": 5.005242347717285,
+              "95": 9.983312606811523,
+              "99": 48.924861907958984
+            },
+            "gate_mean": 0.945751965045929,
+            "gate_sd": 0.035997577011585236
+          },
+          "parkinson": {
+            "sample_count": 536,
+            "audio_baseline": {
+              "uar": 0.8935933347698053,
+              "patient_recall": 0.8506787330316742,
+              "healthy_recall": 0.9365079365079365
+            },
+            "corrected_model": {
+              "uar": 0.8974430797960209,
+              "patient_recall": 0.8552036199095022,
+              "healthy_recall": 0.9396825396825397
+            },
+            "audio_errors_corrected": 19,
+            "correct_audio_damaged": 17,
+            "changed_prediction_fraction": 0.06716417910447761,
+            "audio_logit_mean": -0.94395512342453,
+            "audio_logit_sd": 5.060622692108154,
+            "audio_logit_abs_percentiles": {
+              "50": 5.18359375,
+              "90": 7.044921875,
+              "95": 7.4189453125,
+              "99": 8.0009765625
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 2.5638699531555176,
+              "90": 3.4385170936584473,
+              "95": 3.4839234352111816,
+              "99": 3.5416486263275146
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.4996573328971863,
+              "90": 1.5436854362487793,
+              "95": 2.4081225395202637,
+              "99": 8.813143730163574
+            },
+            "gate_mean": 0.9396515488624573,
+            "gate_sd": 0.020181387662887573
+          }
+        }
+      }
+    }
+  },
+  "F7": {
+    "0": {
+      "val_care": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 327,
+            "audio_baseline": {
+              "uar": 0.8166107051155442,
+              "patient_recall": 0.6987951807228916,
+              "healthy_recall": 0.9344262295081968
+            },
+            "corrected_model": {
+              "uar": 0.732026466521825,
+              "patient_recall": 0.5542168674698795,
+              "healthy_recall": 0.9098360655737705
+            },
+            "audio_errors_corrected": 21,
+            "correct_audio_damaged": 39,
+            "changed_prediction_fraction": 0.1834862385321101,
+            "audio_logit_mean": -2.3235127925872803,
+            "audio_logit_sd": 3.3033108711242676,
+            "audio_logit_abs_percentiles": {
+              "50": 3.904296875,
+              "90": 5.901562690734863,
+              "95": 6.165625095367432,
+              "99": 6.560468673706055
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 4.701488018035889,
+              "90": 5.593884468078613,
+              "95": 5.694549083709717,
+              "99": 5.780882835388184
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.17574942111969,
+              "90": 6.236023426055908,
+              "95": 12.47951889038086,
+              "99": 95.1742935180664
+            },
+            "gate_mean": 0.959679365158081,
+            "gate_sd": 0.04566144943237305
+          },
+          "parkinson": {
+            "sample_count": 327,
+            "audio_baseline": {
+              "uar": 0.7973098330241187,
+              "patient_recall": 0.7272727272727273,
+              "healthy_recall": 0.8673469387755102
+            },
+            "corrected_model": {
+              "uar": 0.5941558441558441,
+              "patient_recall": 0.21212121212121213,
+              "healthy_recall": 0.9761904761904762
+            },
+            "audio_errors_corrected": 33,
+            "correct_audio_damaged": 18,
+            "changed_prediction_fraction": 0.1559633027522936,
+            "audio_logit_mean": -2.5744760036468506,
+            "audio_logit_sd": 2.9350321292877197,
+            "audio_logit_abs_percentiles": {
+              "50": 3.67578125,
+              "90": 5.821093559265137,
+              "95": 6.167187690734863,
+              "99": 6.677265644073486
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 5.389457702636719,
+              "90": 5.546921253204346,
+              "95": 5.560868740081787,
+              "99": 5.5973310470581055
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.3612583875656128,
+              "90": 5.918381690979004,
+              "95": 16.29783058166504,
+              "99": 66.33484649658203
+            },
+            "gate_mean": 0.9495024681091309,
+            "gate_sd": 0.14177772402763367
+          }
+        }
+      },
+      "val_wsm": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 857,
+            "audio_baseline": {
+              "uar": 0.7805359321995947,
+              "patient_recall": 0.8296089385474861,
+              "healthy_recall": 0.7314629258517034
+            },
+            "corrected_model": {
+              "uar": 0.7872476797169758,
+              "patient_recall": 0.7849162011173184,
+              "healthy_recall": 0.7895791583166333
+            },
+            "audio_errors_corrected": 103,
+            "correct_audio_damaged": 90,
+            "changed_prediction_fraction": 0.22520420070011668,
+            "audio_logit_mean": -0.11510006338357925,
+            "audio_logit_sd": 3.7779300212860107,
+            "audio_logit_abs_percentiles": {
+              "50": 3.15234375,
+              "90": 5.928906440734863,
+              "95": 6.536718845367432,
+              "99": 7.072031021118164
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 3.8835909366607666,
+              "90": 5.6410040855407715,
+              "95": 5.716187000274658,
+              "99": 5.779731750488281
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.237805962562561,
+              "90": 5.0713677406311035,
+              "95": 9.773920059204102,
+              "99": 33.55085754394531
+            },
+            "gate_mean": 0.949404776096344,
+            "gate_sd": 0.04175946116447449
+          },
+          "parkinson": {
+            "sample_count": 546,
+            "audio_baseline": {
+              "uar": 0.907705088265836,
+              "patient_recall": 0.9244444444444444,
+              "healthy_recall": 0.8909657320872274
+            },
+            "corrected_model": {
+              "uar": 0.7728556593977154,
+              "patient_recall": 0.5955555555555555,
+              "healthy_recall": 0.9501557632398754
+            },
+            "audio_errors_corrected": 21,
+            "correct_audio_damaged": 76,
+            "changed_prediction_fraction": 0.17765567765567766,
+            "audio_logit_mean": -0.41885480284690857,
+            "audio_logit_sd": 4.58702278137207,
+            "audio_logit_abs_percentiles": {
+              "50": 4.5078125,
+              "90": 6.359375,
+              "95": 6.9931640625,
+              "99": 7.595898628234863
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 5.102747440338135,
+              "90": 5.50447940826416,
+              "95": 5.526040554046631,
+              "99": 5.558375358581543
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.0386033058166504,
+              "90": 3.0707366466522217,
+              "95": 4.982065200805664,
+              "99": 29.51949691772461
+            },
+            "gate_mean": 0.8775084614753723,
+            "gate_sd": 0.20869535207748413
+          }
+        }
+      }
+    },
+    "1": {
+      "val_care": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 330,
+            "audio_baseline": {
+              "uar": 0.9007499999999999,
+              "patient_recall": 0.9375,
+              "healthy_recall": 0.864
+            },
+            "corrected_model": {
+              "uar": 0.62175,
+              "patient_recall": 0.3875,
+              "healthy_recall": 0.856
+            },
+            "audio_errors_corrected": 20,
+            "correct_audio_damaged": 66,
+            "changed_prediction_fraction": 0.2606060606060606,
+            "audio_logit_mean": -1.1492295265197754,
+            "audio_logit_sd": 2.751284122467041,
+            "audio_logit_abs_percentiles": {
+              "50": 2.7119140625,
+              "90": 4.434374809265137,
+              "95": 4.803906440734863,
+              "99": 5.241054534912109
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 5.059155464172363,
+              "90": 5.3957695960998535,
+              "95": 5.471695423126221,
+              "99": 5.540858745574951
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.7072510719299316,
+              "90": 5.898861885070801,
+              "95": 9.351405143737793,
+              "99": 51.625736236572266
+            },
+            "gate_mean": 0.972059428691864,
+            "gate_sd": 0.03210053965449333
+          },
+          "parkinson": {
+            "sample_count": 330,
+            "audio_baseline": {
+              "uar": 0.9179222839016654,
+              "patient_recall": 0.8461538461538461,
+              "healthy_recall": 0.9896907216494846
+            },
+            "corrected_model": {
+              "uar": 0.619614062913032,
+              "patient_recall": 0.2564102564102564,
+              "healthy_recall": 0.9828178694158075
+            },
+            "audio_errors_corrected": 2,
+            "correct_audio_damaged": 27,
+            "changed_prediction_fraction": 0.08787878787878788,
+            "audio_logit_mean": -2.8101463317871094,
+            "audio_logit_sd": 2.134437322616577,
+            "audio_logit_abs_percentiles": {
+              "50": 3.4619140625,
+              "90": 4.793359279632568,
+              "95": 4.966992378234863,
+              "99": 5.24875020980835
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 6.007509231567383,
+              "90": 6.317631244659424,
+              "95": 6.342049598693848,
+              "99": 6.394678115844727
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.4875153303146362,
+              "90": 3.9950952529907227,
+              "95": 5.814195156097412,
+              "99": 31.508520126342773
+            },
+            "gate_mean": 0.9586201310157776,
+            "gate_sd": 0.07370518893003464
+          }
+        }
+      },
+      "val_wsm": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 836,
+            "audio_baseline": {
+              "uar": 0.7365561984503131,
+              "patient_recall": 0.6795252225519288,
+              "healthy_recall": 0.7935871743486974
+            },
+            "corrected_model": {
+              "uar": 0.72042898854088,
+              "patient_recall": 0.6172106824925816,
+              "healthy_recall": 0.8236472945891784
+            },
+            "audio_errors_corrected": 100,
+            "correct_audio_damaged": 106,
+            "changed_prediction_fraction": 0.24641148325358853,
+            "audio_logit_mean": -0.7247927784919739,
+            "audio_logit_sd": 2.6797337532043457,
+            "audio_logit_abs_percentiles": {
+              "50": 2.57421875,
+              "90": 4.10546875,
+              "95": 4.30859375,
+              "99": 4.637890815734863
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 5.028423309326172,
+              "90": 5.3951191902160645,
+              "95": 5.453042984008789,
+              "99": 5.55165958404541
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.7933536767959595,
+              "90": 7.260963439941406,
+              "95": 12.543252944946289,
+              "99": 58.04313278198242
+            },
+            "gate_mean": 0.966876745223999,
+            "gate_sd": 0.03113875910639763
+          },
+          "parkinson": {
+            "sample_count": 536,
+            "audio_baseline": {
+              "uar": 0.8772569444444445,
+              "patient_recall": 0.8888888888888888,
+              "healthy_recall": 0.865625
+            },
+            "corrected_model": {
+              "uar": 0.8149884259259259,
+              "patient_recall": 0.7268518518518519,
+              "healthy_recall": 0.903125
+            },
+            "audio_errors_corrected": 31,
+            "correct_audio_damaged": 54,
+            "changed_prediction_fraction": 0.15858208955223882,
+            "audio_logit_mean": -0.49184873700141907,
+            "audio_logit_sd": 3.5433835983276367,
+            "audio_logit_abs_percentiles": {
+              "50": 3.533203125,
+              "90": 4.876953125,
+              "95": 5.3310546875,
+              "99": 5.916211128234863
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 2.769568920135498,
+              "90": 6.192338466644287,
+              "95": 6.2647294998168945,
+              "99": 6.330606937408447
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.2178467512130737,
+              "90": 3.669477939605713,
+              "95": 8.124117851257324,
+              "99": 18.999652862548828
+            },
+            "gate_mean": 0.9221921563148499,
+            "gate_sd": 0.07307547330856323
+          }
+        }
+      }
+    },
+    "2": {
+      "val_care": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 318,
+            "audio_baseline": {
+              "uar": 0.7766537789312007,
+              "patient_recall": 0.620253164556962,
+              "healthy_recall": 0.9330543933054394
+            },
+            "corrected_model": {
+              "uar": 0.7322970181664107,
+              "patient_recall": 0.5189873417721519,
+              "healthy_recall": 0.9456066945606695
+            },
+            "audio_errors_corrected": 18,
+            "correct_audio_damaged": 23,
+            "changed_prediction_fraction": 0.1289308176100629,
+            "audio_logit_mean": -2.4818074703216553,
+            "audio_logit_sd": 2.8781039714813232,
+            "audio_logit_abs_percentiles": {
+              "50": 3.744140625,
+              "90": 5.463281154632568,
+              "95": 5.734961032867432,
+              "99": 6.067578315734863
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 4.902094841003418,
+              "90": 5.822419166564941,
+              "95": 5.902079105377197,
+              "99": 5.9840497970581055
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.2245972156524658,
+              "90": 4.401179790496826,
+              "95": 8.492053985595703,
+              "99": 90.53312683105469
+            },
+            "gate_mean": 0.9676237106323242,
+            "gate_sd": 0.028096843510866165
+          },
+          "parkinson": {
+            "sample_count": 318,
+            "audio_baseline": {
+              "uar": 0.8413510171968079,
+              "patient_recall": 0.7419354838709677,
+              "healthy_recall": 0.9407665505226481
+            },
+            "corrected_model": {
+              "uar": 0.717095650219175,
+              "patient_recall": 0.45161290322580644,
+              "healthy_recall": 0.9825783972125436
+            },
+            "audio_errors_corrected": 17,
+            "correct_audio_damaged": 14,
+            "changed_prediction_fraction": 0.09748427672955975,
+            "audio_logit_mean": -3.0051255226135254,
+            "audio_logit_sd": 2.3556065559387207,
+            "audio_logit_abs_percentiles": {
+              "50": 3.923828125,
+              "90": 5.19140625,
+              "95": 5.337109565734863,
+              "99": 5.61843729019165
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 5.293362617492676,
+              "90": 5.422610282897949,
+              "95": 5.4334564208984375,
+              "99": 5.4471235275268555
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.261438250541687,
+              "90": 3.614473581314087,
+              "95": 5.353997707366943,
+              "99": 26.38111686706543
+            },
+            "gate_mean": 0.9511973261833191,
+            "gate_sd": 0.10417250543832779
+          }
+        }
+      },
+      "val_wsm": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 821,
+            "audio_baseline": {
+              "uar": 0.7090540074408062,
+              "patient_recall": 0.6716867469879518,
+              "healthy_recall": 0.7464212678936605
+            },
+            "corrected_model": {
+              "uar": 0.6472515830191934,
+              "patient_recall": 0.5542168674698795,
+              "healthy_recall": 0.7402862985685071
+            },
+            "audio_errors_corrected": 90,
+            "correct_audio_damaged": 132,
+            "changed_prediction_fraction": 0.27040194884287455,
+            "audio_logit_mean": -0.6781963109970093,
+            "audio_logit_sd": 2.8833041191101074,
+            "audio_logit_abs_percentiles": {
+              "50": 2.306640625,
+              "90": 4.70703125,
+              "95": 5.171875,
+              "99": 5.73828125
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 3.9861671924591064,
+              "90": 5.9169416427612305,
+              "95": 5.987237930297852,
+              "99": 6.102555751800537
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.611346960067749,
+              "90": 8.576560020446777,
+              "95": 15.381745338439941,
+              "99": 74.18765258789062
+            },
+            "gate_mean": 0.966944694519043,
+            "gate_sd": 0.028919557109475136
+          },
+          "parkinson": {
+            "sample_count": 537,
+            "audio_baseline": {
+              "uar": 0.8731717809004875,
+              "patient_recall": 0.9545454545454546,
+              "healthy_recall": 0.7917981072555205
+            },
+            "corrected_model": {
+              "uar": 0.8419630054488099,
+              "patient_recall": 0.8227272727272728,
+              "healthy_recall": 0.861198738170347
+            },
+            "audio_errors_corrected": 38,
+            "correct_audio_damaged": 45,
+            "changed_prediction_fraction": 0.15456238361266295,
+            "audio_logit_mean": 0.6185876727104187,
+            "audio_logit_sd": 4.143072128295898,
+            "audio_logit_abs_percentiles": {
+              "50": 4.0,
+              "90": 6.247656345367432,
+              "95": 6.614843845367432,
+              "99": 7.074062347412109
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 3.6194419860839844,
+              "90": 5.352390766143799,
+              "95": 5.392065525054932,
+              "99": 5.451632022857666
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.0123251676559448,
+              "90": 3.9901154041290283,
+              "95": 7.854890823364258,
+              "99": 44.877723693847656
+            },
+            "gate_mean": 0.8577187061309814,
+            "gate_sd": 0.14141780138015747
+          }
+        }
+      }
+    },
+    "3": {
+      "val_care": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 314,
+            "audio_baseline": {
+              "uar": 0.8798651039363113,
+              "patient_recall": 0.881578947368421,
+              "healthy_recall": 0.8781512605042017
+            },
+            "corrected_model": {
+              "uar": 0.7893078283945156,
+              "patient_recall": 0.6710526315789473,
+              "healthy_recall": 0.907563025210084
+            },
+            "audio_errors_corrected": 24,
+            "correct_audio_damaged": 33,
+            "changed_prediction_fraction": 0.18152866242038215,
+            "audio_logit_mean": -1.7629379034042358,
+            "audio_logit_sd": 4.209568977355957,
+            "audio_logit_abs_percentiles": {
+              "50": 4.416015625,
+              "90": 6.676562309265137,
+              "95": 7.175195217132568,
+              "99": 7.438359260559082
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 5.13697624206543,
+              "90": 5.9519243240356445,
+              "95": 5.985881328582764,
+              "99": 6.0711588859558105
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.116328477859497,
+              "90": 4.857882022857666,
+              "95": 7.295002460479736,
+              "99": 40.89909744262695
+            },
+            "gate_mean": 0.9542032480239868,
+            "gate_sd": 0.05664753541350365
+          },
+          "parkinson": {
+            "sample_count": 314,
+            "audio_baseline": {
+              "uar": 0.5934175531914894,
+              "patient_recall": 0.21875,
+              "healthy_recall": 0.9680851063829787
+            },
+            "corrected_model": {
+              "uar": 0.6108156028368794,
+              "patient_recall": 0.25,
+              "healthy_recall": 0.9716312056737588
+            },
+            "audio_errors_corrected": 2,
+            "correct_audio_damaged": 0,
+            "changed_prediction_fraction": 0.006369426751592357,
+            "audio_logit_mean": -5.652150630950928,
+            "audio_logit_sd": 2.460416078567505,
+            "audio_logit_abs_percentiles": {
+              "50": 6.349609375,
+              "90": 7.691796779632568,
+              "95": 8.0078125,
+              "99": 8.228281021118164
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 1.307916283607483,
+              "90": 1.5576636791229248,
+              "95": 1.6244093179702759,
+              "99": 2.3029556274414062
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.20648488402366638,
+              "90": 0.35532376170158386,
+              "95": 0.5886772871017456,
+              "99": 4.285849094390869
+            },
+            "gate_mean": 0.6911559700965881,
+            "gate_sd": 0.07298093289136887
+          }
+        }
+      },
+      "val_wsm": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 833,
+            "audio_baseline": {
+              "uar": 0.7394785378940308,
+              "patient_recall": 0.8511904761904762,
+              "healthy_recall": 0.6277665995975855
+            },
+            "corrected_model": {
+              "uar": 0.6452464788732395,
+              "patient_recall": 0.6607142857142857,
+              "healthy_recall": 0.6297786720321932
+            },
+            "audio_errors_corrected": 75,
+            "correct_audio_damaged": 138,
+            "changed_prediction_fraction": 0.25570228091236497,
+            "audio_logit_mean": 0.5715117454528809,
+            "audio_logit_sd": 4.115174770355225,
+            "audio_logit_abs_percentiles": {
+              "50": 3.736328125,
+              "90": 6.224999904632568,
+              "95": 6.568749904632568,
+              "99": 7.197187423706055
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 4.342324256896973,
+              "90": 5.979165554046631,
+              "95": 6.01253604888916,
+              "99": 6.052366256713867
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.1702646017074585,
+              "90": 5.175095081329346,
+              "95": 11.183553695678711,
+              "99": 49.02619552612305
+            },
+            "gate_mean": 0.9513462781906128,
+            "gate_sd": 0.04309432581067085
+          },
+          "parkinson": {
+            "sample_count": 564,
+            "audio_baseline": {
+              "uar": 0.9260689902982393,
+              "patient_recall": 0.9173553719008265,
+              "healthy_recall": 0.9347826086956522
+            },
+            "corrected_model": {
+              "uar": 0.9141727837380011,
+              "patient_recall": 0.9090909090909091,
+              "healthy_recall": 0.9192546583850931
+            },
+            "audio_errors_corrected": 4,
+            "correct_audio_damaged": 11,
+            "changed_prediction_fraction": 0.026595744680851064,
+            "audio_logit_mean": -0.7092621922492981,
+            "audio_logit_sd": 5.297215938568115,
+            "audio_logit_abs_percentiles": {
+              "50": 5.25390625,
+              "90": 7.343359470367432,
+              "95": 7.85546875,
+              "99": 8.519062042236328
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 1.416736125946045,
+              "90": 2.9738471508026123,
+              "95": 3.0688834190368652,
+              "99": 3.125382423400879
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.28403225541114807,
+              "90": 0.7980769276618958,
+              "95": 1.4927918910980225,
+              "99": 6.76190710067749
+            },
+            "gate_mean": 0.7669641971588135,
+            "gate_sd": 0.1459287852048874
+          }
+        }
+      }
+    },
+    "4": {
+      "val_care": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 337,
+            "audio_baseline": {
+              "uar": 0.8793400286944046,
+              "patient_recall": 0.8292682926829268,
+              "healthy_recall": 0.9294117647058824
+            },
+            "corrected_model": {
+              "uar": 0.7987565758010521,
+              "patient_recall": 0.7073170731707317,
+              "healthy_recall": 0.8901960784313725
+            },
+            "audio_errors_corrected": 22,
+            "correct_audio_damaged": 42,
+            "changed_prediction_fraction": 0.18991097922848665,
+            "audio_logit_mean": -2.085787534713745,
+            "audio_logit_sd": 3.4229578971862793,
+            "audio_logit_abs_percentiles": {
+              "50": 3.80078125,
+              "90": 5.853125095367432,
+              "95": 6.232812404632568,
+              "99": 6.897500038146973
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 4.601263999938965,
+              "90": 5.263460636138916,
+              "95": 5.353865623474121,
+              "99": 5.5202789306640625
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.1755139827728271,
+              "90": 4.100904941558838,
+              "95": 10.351558685302734,
+              "99": 55.08346176147461
+            },
+            "gate_mean": 0.9561741948127747,
+            "gate_sd": 0.031211912631988525
+          },
+          "parkinson": {
+            "sample_count": 337,
+            "audio_baseline": {
+              "uar": 0.9228790526111434,
+              "patient_recall": 0.9117647058823529,
+              "healthy_recall": 0.933993399339934
+            },
+            "corrected_model": {
+              "uar": 0.9017181129877694,
+              "patient_recall": 0.8529411764705882,
+              "healthy_recall": 0.9504950495049505
+            },
+            "audio_errors_corrected": 8,
+            "correct_audio_damaged": 5,
+            "changed_prediction_fraction": 0.03857566765578635,
+            "audio_logit_mean": -3.541647434234619,
+            "audio_logit_sd": 3.395509958267212,
+            "audio_logit_abs_percentiles": {
+              "50": 4.93359375,
+              "90": 6.512499809265137,
+              "95": 6.705468654632568,
+              "99": 7.086718559265137
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 3.9605512619018555,
+              "90": 4.422480583190918,
+              "95": 4.479761600494385,
+              "99": 4.545868873596191
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.7505791187286377,
+              "90": 1.7821948528289795,
+              "95": 2.870425224304199,
+              "99": 16.4948787689209
+            },
+            "gate_mean": 0.9431781768798828,
+            "gate_sd": 0.05054724961519241
+          }
+        }
+      },
+      "val_wsm": {
+        "initialization_max_abs_error": 0.0,
+        "tasks": {
+          "depression": {
+            "sample_count": 836,
+            "audio_baseline": {
+              "uar": 0.8000476190476191,
+              "patient_recall": 0.7380952380952381,
+              "healthy_recall": 0.862
+            },
+            "corrected_model": {
+              "uar": 0.7346071428571428,
+              "patient_recall": 0.7232142857142857,
+              "healthy_recall": 0.746
+            },
+            "audio_errors_corrected": 68,
+            "correct_audio_damaged": 131,
+            "changed_prediction_fraction": 0.23803827751196172,
+            "audio_logit_mean": -1.1610616445541382,
+            "audio_logit_sd": 3.4156150817871094,
+            "audio_logit_abs_percentiles": {
+              "50": 3.15625,
+              "90": 5.5546875,
+              "95": 6.0263671875,
+              "99": 6.8876953125
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 4.732663154602051,
+              "90": 5.360018730163574,
+              "95": 5.455025672912598,
+              "99": 5.595815181732178
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 1.3734188079833984,
+              "90": 5.638304710388184,
+              "95": 12.098407745361328,
+              "99": 51.21082305908203
+            },
+            "gate_mean": 0.9624179601669312,
+            "gate_sd": 0.031237447634339333
+          },
+          "parkinson": {
+            "sample_count": 536,
+            "audio_baseline": {
+              "uar": 0.8935933347698053,
+              "patient_recall": 0.8506787330316742,
+              "healthy_recall": 0.9365079365079365
+            },
+            "corrected_model": {
+              "uar": 0.893830352653882,
+              "patient_recall": 0.8416289592760181,
+              "healthy_recall": 0.946031746031746
+            },
+            "audio_errors_corrected": 17,
+            "correct_audio_damaged": 16,
+            "changed_prediction_fraction": 0.061567164179104475,
+            "audio_logit_mean": -0.94395512342453,
+            "audio_logit_sd": 5.060622692108154,
+            "audio_logit_abs_percentiles": {
+              "50": 5.18359375,
+              "90": 7.044921875,
+              "95": 7.4189453125,
+              "99": 8.0009765625
+            },
+            "effective_residual_abs_percentiles": {
+              "50": 2.2692737579345703,
+              "90": 4.225824356079102,
+              "95": 4.353212356567383,
+              "99": 4.44532585144043
+            },
+            "residual_to_audio_abs_percentiles": {
+              "50": 0.4723150432109833,
+              "90": 1.5934494733810425,
+              "95": 2.501143455505371,
+              "99": 8.691566467285156
+            },
+            "gate_mean": 0.9158093929290771,
+            "gate_sd": 0.046847905963659286
+          }
+        }
+      }
+    }
+  }
+}

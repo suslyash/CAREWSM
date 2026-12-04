@@ -134,30 +134,28 @@ def collect_validation() -> None:
 
 
 def final_test() -> None:
-    manifest = json.loads((REPORT / "selected_winners.json").read_text())
-    winner = manifest["winner"]
-    validation = json.loads((REPORT / "validation_results.json").read_text())
+    manifest = json.loads((REPORT / "final_test_manifest.json").read_text())
+    if manifest.get("winner") != "F7":
+        raise RuntimeError("frozen AV-014 final-test manifest has no F7 winner")
     results = {}
-    for configuration in [winner["configuration"], "F1", "F3", "F5"]:
+    for group in manifest["groups"]:
+        configuration = group["configuration"]
         output = []
-        for row in validation:
-            if row["configuration"] != configuration:
-                continue
-            config = ROOT / row["config"]
-            selected = Path(row["checkpoint"])
+        for frozen in group["folds"]:
+            config = ROOT / frozen["config"]
+            selected = Path(frozen["checkpoint"])
             if (
-                sha256(config) != row["config_sha256"]
-                or sha256(selected) != row["checkpoint_sha256"]
+                sha256(config) != frozen["config_sha256"]
+                or sha256(selected) != frozen["checkpoint_sha256"]
             ):
-                raise RuntimeError("frozen AV-014 selection hash mismatch")
+                raise RuntimeError("frozen AV-014 final-test manifest hash mismatch")
             output.append(
-                {"fold": row["fold"], "metrics": evaluate(config, selected, "test")}
+                {"fold": frozen["fold"], "metrics": evaluate(config, selected, "test")}
             )
-            print(configuration, row["fold"], "TEST", flush=True)
+            print(configuration, frozen["fold"], "TEST", flush=True)
         results[configuration] = output
     (REPORT / "final_test.json").write_text(
-        json.dumps({"winner": winner["configuration"], "controls": results}, indent=2)
-        + "\n"
+        json.dumps({"winner": manifest["winner"], "controls": results}, indent=2) + "\n"
     )
 
 

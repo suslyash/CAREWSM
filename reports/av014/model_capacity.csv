@@ -1,8 +1,8 @@
-configuration,modalities,use_shared_features,audio_anchor,parameters
-F1,AV,True,True,171658
-F2,AT,True,True,158986
-F3,AT,True,True,158986
-F4,AVT,True,True,250448
-F5,AVT,True,True,250448
-F6,AVT,True,False,250448
-F7,AVT,False,True,208784
+configuration,total_parameters,active_parameters,inactive_parameters,reference
+F1,171658,171658,0,AV-014
+F2,158986,158986,0,AV-014
+F3,158986,158986,0,AV-014
+F4,250448,250448,0,AV-014
+F5,250448,250448,0,AV-014
+F6,250448,250448,0,AV-014
+F7,208784,208784,0,AV-012 FeatureAnchoredM2

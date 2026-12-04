@@ -1,0 +1,172 @@
+{
+  "purpose": "future final-test identity freeze; not executed in AV-014 completion",
+  "selection_manifest_sha256": "6004453a967fb0f945a0d7876a434ce26ae73f87c55ce1c753ae626bca5fa1b2",
+  "validation_evidence_sha256": "e7d7ae15d169e84da83748d28f06f042e029bc65ac4aa72d3a8f2763a0fdc93d",
+  "winner": "F7",
+  "groups": [
+    {
+      "configuration": "F7",
+      "role": "winner",
+      "folds": [
+        {
+          "fold": "0",
+          "config": "configs/fusion/av014/f7__fold0.yaml",
+          "config_sha256": "88fbdefbe908f1fc7ae26c9fc212195014903e232fad82ba204aa5f4d7d8f368",
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av014/f7__fold0_2026-12-04_16-17_carewsm_disease_specific_audio_anchored_fusion_06fe9f9e/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.7216.pt",
+          "checkpoint_sha256": "3efb044a88a29a2690b71008a9ac189b9a1f5e04cbff03e7406b8399b6988965"
+        },
+        {
+          "fold": "1",
+          "config": "configs/fusion/av014/f7__fold1.yaml",
+          "config_sha256": "a25177856d373facfb7ac9c71ae3e5f768bc3fd47176d877655174ff3b1c2b3c",
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av014/f7__fold1_2026-12-04_16-18_carewsm_disease_specific_audio_anchored_fusion_0c96c2b8/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.6942.pt",
+          "checkpoint_sha256": "cc2052f62625f33c97e8b8174016bd06b2e2674336d232e704873b52f9597a7e"
+        },
+        {
+          "fold": "2",
+          "config": "configs/fusion/av014/f7__fold2.yaml",
+          "config_sha256": "5599c185fd5f0e9894473a939576287cef685809475b81f71ef9b3a7a76d1fee",
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av014/f7__fold2_2026-12-04_16-19_carewsm_disease_specific_audio_anchored_fusion_0e4a5390/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.7347.pt",
+          "checkpoint_sha256": "9c2cfe178e00db5fb8e142a3a549585aecdc737ea8f9eb9383a9b50615f14eec"
+        },
+        {
+          "fold": "3",
+          "config": "configs/fusion/av014/f7__fold3.yaml",
+          "config_sha256": "6ea9cbd9768fcfa457e36baa7d83bad0229dd40cb59fd1e01584dee3021ffe89",
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av014/f7__fold3_2026-12-04_16-20_carewsm_disease_specific_audio_anchored_fusion_c214f249/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.7399.pt",
+          "checkpoint_sha256": "a8be0b9dde7c07761dfd5cf650c6a8c90480fc727aa18fcc0f442be9d99b2ffe"
+        },
+        {
+          "fold": "4",
+          "config": "configs/fusion/av014/f7__fold4.yaml",
+          "config_sha256": "c905c531115788cf51a9f8ca2b7117193d6615bb945a4531ff8bb065b441a17b",
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av014/f7__fold4_2026-12-04_16-21_carewsm_disease_specific_audio_anchored_fusion_7d95ae39/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.8322.pt",
+          "checkpoint_sha256": "3626024f8be9e6e5ffbcc81e65b17500ab00bafc5af13aabf665aee89736ab00"
+        }
+      ]
+    },
+    {
+      "configuration": "F1",
+      "role": "prespecified_control",
+      "folds": [
+        {
+          "fold": "0",
+          "config": "configs/fusion/av014/f1__fold0.yaml",
+          "config_sha256": "5538441f872cbbaca56d8b595931c5f39da39805bbcf9c292e724fbc32371a5d",
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av014/f1__fold0_2026-12-04_15-43_carewsm_disease_specific_audio_anchored_fusion_1e41d0f3/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.7359.pt",
+          "checkpoint_sha256": "1201642d9317872c1aa31c9587924eeed604b7aa392a874ae8e106f8229b956e"
+        },
+        {
+          "fold": "1",
+          "config": "configs/fusion/av014/f1__fold1.yaml",
+          "config_sha256": "1deaaeb264d52cddf8ca384abd65b8bfb06813ca676d9357db29f0bb6a87cd0d",
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av014/f1__fold1_2026-12-04_15-44_carewsm_disease_specific_audio_anchored_fusion_dcb2caf5/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.6939.pt",
+          "checkpoint_sha256": "0bcc4eccf100ee5094d458d78a50050e4d939ad59bb41dc663c1b84a0ace8e71"
+        },
+        {
+          "fold": "2",
+          "config": "configs/fusion/av014/f1__fold2.yaml",
+          "config_sha256": "cf1da2a940b734bb116a872ccd595e34b3aa085ec96696e9387ef437e9d71933",
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av014/f1__fold2_2026-12-04_15-45_carewsm_disease_specific_audio_anchored_fusion_32383466/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.7575.pt",
+          "checkpoint_sha256": "a4e8fb4960386002f6959121acc831d5ee982284c21c59b27723d0791e2a9bd5"
+        },
+        {
+          "fold": "3",
+          "config": "configs/fusion/av014/f1__fold3.yaml",
+          "config_sha256": "912cbcdf2e34c84efa0e1582d468012358a70423df8bf24631472adbe708697e",
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av014/f1__fold3_2026-12-04_15-46_carewsm_disease_specific_audio_anchored_fusion_161ff848/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.7461.pt",
+          "checkpoint_sha256": "79536b961fd608c5203a7fc954384dfd31aab21afdea6abeae72ae33ca78fe55"
+        },
+        {
+          "fold": "4",
+          "config": "configs/fusion/av014/f1__fold4.yaml",
+          "config_sha256": "865ab93b9b7aa3a8115cf9ea525398ec424091939ffe192f2a0124b083c73fb3",
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av014/f1__fold4_2026-12-04_15-47_carewsm_disease_specific_audio_anchored_fusion_1c73089d/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.8403.pt",
+          "checkpoint_sha256": "6ce175a52e363dd7be4c8391b20990d5aa23f02596447266ea693edb8a40c10b"
+        }
+      ]
+    },
+    {
+      "configuration": "F3",
+      "role": "prespecified_control",
+      "folds": [
+        {
+          "fold": "0",
+          "config": "configs/fusion/av014/f3__fold0.yaml",
+          "config_sha256": "9e2d77a17dd23fd9726957c9a4677b2f03a3b90c63ae1eeb89e37610d7600d8c",
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av014/f3__fold0_2026-12-04_15-53_carewsm_disease_specific_audio_anchored_fusion_78a04e18/checkpoints/epoch=3_val_mean_corpora_tasks_macro_recall=0.8050.pt",
+          "checkpoint_sha256": "614b2b4d42cb237427be731a41904e12f7311b6cc743bd08050cef19fe1ea7a4"
+        },
+        {
+          "fold": "1",
+          "config": "configs/fusion/av014/f3__fold1.yaml",
+          "config_sha256": "3b7d9a98ed315bc4bee39a89088cb2e19b783bf25a10fedd16768687a4848240",
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av014/f3__fold1_2026-12-04_15-54_carewsm_disease_specific_audio_anchored_fusion_b28afb5a/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.8542.pt",
+          "checkpoint_sha256": "5ebe094cd74e177ebf1f60c1fb61caaf18beb1389bcf4ffac056205c30a7c00e"
+        },
+        {
+          "fold": "2",
+          "config": "configs/fusion/av014/f3__fold2.yaml",
+          "config_sha256": "fb0ab3f924c67710c1b05a0f6e5e3bde02adc2b37112585c9236770e8cf5be41",
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av014/f3__fold2_2026-12-04_15-55_carewsm_disease_specific_audio_anchored_fusion_d801f330/checkpoints/epoch=22_val_mean_corpora_tasks_macro_recall=0.8106.pt",
+          "checkpoint_sha256": "6d0dda01b851df6abb33f601f78cd9d54dc776edf554d317f44173e0b62c13a6"
+        },
+        {
+          "fold": "3",
+          "config": "configs/fusion/av014/f3__fold3.yaml",
+          "config_sha256": "69a911e2759a06edf224873cf374522298437e9dcbad3d37f6707e493e8e0c58",
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av014/f3__fold3_2026-12-04_15-58_carewsm_disease_specific_audio_anchored_fusion_0681dbed/checkpoints/epoch=2_val_mean_corpora_tasks_macro_recall=0.7811.pt",
+          "checkpoint_sha256": "353304130f0e65863f43ad3b99248cbc335b460b4228da01842c1beaacd34a66"
+        },
+        {
+          "fold": "4",
+          "config": "configs/fusion/av014/f3__fold4.yaml",
+          "config_sha256": "84b0e6ddc0085fa5aba2cd5fa4fde5d285de84bbb5e2e9b2630cb9f23053daa7",
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av014/f3__fold4_2026-12-04_15-59_carewsm_disease_specific_audio_anchored_fusion_79503e56/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.8758.pt",
+          "checkpoint_sha256": "c39cf29da90eef0b9af064e917e118fdd16bbfb38dd08d12fe5aeed54d7b3c5b"
+        }
+      ]
+    },
+    {
+      "configuration": "F5",
+      "role": "prespecified_control",
+      "folds": [
+        {
+          "fold": "0",
+          "config": "configs/fusion/av014/f5__fold0.yaml",
+          "config_sha256": "4d6010b5b37e4c7074cc29117195ec98dabf11297c49b61e01267a6dacd0dfd9",
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av014/f5__fold0_2026-12-04_16-05_carewsm_disease_specific_audio_anchored_fusion_0a4c5a4c/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.7090.pt",
+          "checkpoint_sha256": "6a7963de99bdf6c8c030fee4a575a585ee8207a1d0bda890dd456b458ba1343f"
+        },
+        {
+          "fold": "1",
+          "config": "configs/fusion/av014/f5__fold1.yaml",
+          "config_sha256": "1873c10d3cd8e515efeb01dd4f50a78f1216c916344f028779e950ba52f9ae14",
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av014/f5__fold1_2026-12-04_16-06_carewsm_disease_specific_audio_anchored_fusion_06485df3/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.6804.pt",
+          "checkpoint_sha256": "fd837109638e9a34873e13ed63d0937350238a830e6f10e60a2dc9fd05a9f2ee"
+        },
+        {
+          "fold": "2",
+          "config": "configs/fusion/av014/f5__fold2.yaml",
+          "config_sha256": "283a36d3593cfda4e15438bc6fd25d424c1b61515d90b2b4ae0c951d3ec8d987",
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av014/f5__fold2_2026-12-04_16-08_carewsm_disease_specific_audio_anchored_fusion_af0e65fe/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.7420.pt",
+          "checkpoint_sha256": "cfbaf29e87e6ad86fd2492a95cf47c702011f9496d38293971691b09f0a0f69b"
+        },
+        {
+          "fold": "3",
+          "config": "configs/fusion/av014/f5__fold3.yaml",
+          "config_sha256": "5a05bac05e2c4c401f8769df6db56d61061550b9e02cf341113e80c8dd96e5eb",
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av014/f5__fold3_2026-12-04_16-09_carewsm_disease_specific_audio_anchored_fusion_6cb49872/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.7173.pt",
+          "checkpoint_sha256": "06672c6a39abb56cf5ffdd6f04c5843f64612ef9da2f33dd5a6921435fdb0898"
+        },
+        {
+          "fold": "4",
+          "config": "configs/fusion/av014/f5__fold4.yaml",
+          "config_sha256": "c5c9d57cb5b20dd3253b74fd1f4db048b4625ad4cedea4abdce1ae244c1ccd44",
+          "checkpoint": "/media/maxim/Programs/Projects/CAREWSM/logs/fusion/av014/f5__fold4_2026-12-04_16-10_carewsm_disease_specific_audio_anchored_fusion_3bcafe98/checkpoints/epoch=1_val_mean_corpora_tasks_macro_recall=0.8379.pt",
+          "checkpoint_sha256": "675253d835787b076e3dae4e25bd7c592bf45410af3011abbad56eae881097b0"
+        }
+      ]
+    }
+  ]
+}
