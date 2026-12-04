@@ -1,8 +1,6 @@
 callbacks:
 - name: carewsm_validation_monitor
-  params:
-    experiment_name: av015
-    run_name: g4__fold2_2026
+  params: {}
 - name: checkpoint_callback
   params:
     filename_template: epoch={epoch}_{monitor}={value:.4f}.pt
@@ -19,13 +17,9 @@ callbacks:
     mode: max
     monitor: val_mean_corpora_tasks/macro_recall
     patience: 7
-    experiment_name: av015
-    run_name: g4__fold2_2026
 - name: carewsm_summary_callback
   params:
     filename: summary.txt
-    experiment_name: av015
-    run_name: g4__fold2_2026
 - name: snapshot_callback
   params:
     include:
