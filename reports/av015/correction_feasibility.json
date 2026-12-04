@@ -1,0 +1,2402 @@
+{
+  "train/joint/fold0": {
+    "depression": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 62,
+          "patient_errors": 18,
+          "healthy_errors": 44
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 63,
+          "patient_errors": 17,
+          "healthy_errors": 46
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 65,
+          "patient_errors": 19,
+          "healthy_errors": 46
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 26,
+          "patient_errors": 5,
+          "healthy_errors": 21
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 12,
+          "patient_errors": 7,
+          "healthy_errors": 5
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 7,
+          "patient_errors": 6,
+          "healthy_errors": 1
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 95,
+          "correctable_fraction_of_errors": 0.40425531914893614,
+          "ideal_uar": 0.9705530436734111
+        },
+        "1.0": {
+          "correctable_errors": 125,
+          "correctable_fraction_of_errors": 0.5319148936170213,
+          "ideal_uar": 0.9765399897464795
+        },
+        "1.25": {
+          "correctable_errors": 150,
+          "correctable_fraction_of_errors": 0.6382978723404256,
+          "ideal_uar": 0.9816843338647112
+        },
+        "2.0": {
+          "correctable_errors": 190,
+          "correctable_fraction_of_errors": 0.8085106382978723,
+          "ideal_uar": 0.9900217226646306
+        },
+        "3.0": {
+          "correctable_errors": 216,
+          "correctable_fraction_of_errors": 0.9191489361702128,
+          "ideal_uar": 0.9950684916469585
+        },
+        "4.0": {
+          "correctable_errors": 228,
+          "correctable_fraction_of_errors": 0.9702127659574468,
+          "ideal_uar": 0.9980220706826153
+        }
+      },
+      "audio_uar": 0.9508182691553204
+    },
+    "parkinson": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 24,
+          "patient_errors": 4,
+          "healthy_errors": 20
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 22,
+          "patient_errors": 2,
+          "healthy_errors": 20
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 26,
+          "patient_errors": 0,
+          "healthy_errors": 26
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 11,
+          "patient_errors": 2,
+          "healthy_errors": 9
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 3,
+          "patient_errors": 0,
+          "healthy_errors": 3
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 2,
+          "patient_errors": 0,
+          "healthy_errors": 2
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 38,
+          "correctable_fraction_of_errors": 0.4318181818181818,
+          "ideal_uar": 0.988907720944616
+        },
+        "1.0": {
+          "correctable_errors": 46,
+          "correctable_fraction_of_errors": 0.5227272727272727,
+          "ideal_uar": 0.9908270047714482
+        },
+        "1.25": {
+          "correctable_errors": 53,
+          "correctable_fraction_of_errors": 0.6022727272727273,
+          "ideal_uar": 0.992263196810841
+        },
+        "2.0": {
+          "correctable_errors": 72,
+          "correctable_fraction_of_errors": 0.8181818181818182,
+          "ideal_uar": 0.9961614323463355
+        },
+        "3.0": {
+          "correctable_errors": 83,
+          "correctable_fraction_of_errors": 0.9431818181818182,
+          "ideal_uar": 0.9989741485432909
+        },
+        "4.0": {
+          "correctable_errors": 86,
+          "correctable_fraction_of_errors": 0.9772727272727273,
+          "ideal_uar": 0.9995896594173164
+        }
+      },
+      "audio_uar": 0.9797216423931381
+    }
+  },
+  "val/care/fold0": {
+    "depression": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 9,
+          "patient_errors": 5,
+          "healthy_errors": 4
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 8,
+          "patient_errors": 1,
+          "healthy_errors": 7
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 12,
+          "patient_errors": 8,
+          "healthy_errors": 4
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 6,
+          "patient_errors": 6,
+          "healthy_errors": 0
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 3,
+          "patient_errors": 2,
+          "healthy_errors": 1
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 3,
+          "patient_errors": 3,
+          "healthy_errors": 0
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 14,
+          "correctable_fraction_of_errors": 0.34146341463414637,
+          "ideal_uar": 0.869148726051748
+        },
+        "1.0": {
+          "correctable_errors": 17,
+          "correctable_fraction_of_errors": 0.4146341463414634,
+          "ideal_uar": 0.8752962670353546
+        },
+        "1.25": {
+          "correctable_errors": 21,
+          "correctable_fraction_of_errors": 0.5121951219512195,
+          "ideal_uar": 0.8914428204621766
+        },
+        "2.0": {
+          "correctable_errors": 29,
+          "correctable_fraction_of_errors": 0.7073170731707317,
+          "ideal_uar": 0.9316857594311674
+        },
+        "3.0": {
+          "correctable_errors": 35,
+          "correctable_fraction_of_errors": 0.8536585365853658,
+          "ideal_uar": 0.9678303377444204
+        },
+        "4.0": {
+          "correctable_errors": 38,
+          "correctable_fraction_of_errors": 0.926829268292683,
+          "ideal_uar": 0.9819277108433735
+        }
+      },
+      "audio_uar": 0.8166107051155442
+    },
+    "parkinson": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 14,
+          "patient_errors": 2,
+          "healthy_errors": 12
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 3,
+          "patient_errors": 0,
+          "healthy_errors": 3
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 11,
+          "patient_errors": 3,
+          "healthy_errors": 8
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 8,
+          "patient_errors": 1,
+          "healthy_errors": 7
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 7,
+          "patient_errors": 0,
+          "healthy_errors": 7
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 5,
+          "patient_errors": 3,
+          "healthy_errors": 2
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 16,
+          "correctable_fraction_of_errors": 0.3333333333333333,
+          "ideal_uar": 0.8514223871366728
+        },
+        "1.0": {
+          "correctable_errors": 17,
+          "correctable_fraction_of_errors": 0.3541666666666667,
+          "ideal_uar": 0.8531230674087817
+        },
+        "1.25": {
+          "correctable_errors": 21,
+          "correctable_fraction_of_errors": 0.4375,
+          "ideal_uar": 0.8733766233766234
+        },
+        "2.0": {
+          "correctable_errors": 28,
+          "correctable_fraction_of_errors": 0.5833333333333334,
+          "ideal_uar": 0.9121830550401979
+        },
+        "3.0": {
+          "correctable_errors": 36,
+          "correctable_fraction_of_errors": 0.75,
+          "ideal_uar": 0.9392393320964749
+        },
+        "4.0": {
+          "correctable_errors": 43,
+          "correctable_fraction_of_errors": 0.8958333333333334,
+          "ideal_uar": 0.9511440940012368
+        }
+      },
+      "audio_uar": 0.7973098330241187
+    }
+  },
+  "val/wsm/fold0": {
+    "depression": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 19,
+          "patient_errors": 4,
+          "healthy_errors": 15
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 36,
+          "patient_errors": 12,
+          "healthy_errors": 24
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 52,
+          "patient_errors": 18,
+          "healthy_errors": 34
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 41,
+          "patient_errors": 13,
+          "healthy_errors": 28
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 15,
+          "patient_errors": 5,
+          "healthy_errors": 10
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 32,
+          "patient_errors": 9,
+          "healthy_errors": 23
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 38,
+          "correctable_fraction_of_errors": 0.19487179487179487,
+          "ideal_uar": 0.8217692367976176
+        },
+        "1.0": {
+          "correctable_errors": 55,
+          "correctable_fraction_of_errors": 0.28205128205128205,
+          "ideal_uar": 0.8419604572273038
+        },
+        "1.25": {
+          "correctable_errors": 68,
+          "correctable_fraction_of_errors": 0.3487179487179487,
+          "ideal_uar": 0.8573543735515725
+        },
+        "2.0": {
+          "correctable_errors": 107,
+          "correctable_fraction_of_errors": 0.5487179487179488,
+          "ideal_uar": 0.9011682583043181
+        },
+        "3.0": {
+          "correctable_errors": 148,
+          "correctable_fraction_of_errors": 0.7589743589743589,
+          "ideal_uar": 0.9473807951097726
+        },
+        "4.0": {
+          "correctable_errors": 163,
+          "correctable_fraction_of_errors": 0.8358974358974359,
+          "ideal_uar": 0.9643840754133965
+        }
+      },
+      "audio_uar": 0.7805359321995947
+    },
+    "parkinson": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 8,
+          "patient_errors": 6,
+          "healthy_errors": 2
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 7,
+          "patient_errors": 3,
+          "healthy_errors": 4
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 12,
+          "patient_errors": 4,
+          "healthy_errors": 8
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 9,
+          "patient_errors": 1,
+          "healthy_errors": 8
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 8,
+          "patient_errors": 3,
+          "healthy_errors": 5
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 8,
+          "patient_errors": 0,
+          "healthy_errors": 8
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 10,
+          "correctable_fraction_of_errors": 0.19230769230769232,
+          "ideal_uar": 0.9285981308411215
+        },
+        "1.0": {
+          "correctable_errors": 15,
+          "correctable_fraction_of_errors": 0.28846153846153844,
+          "ideal_uar": 0.9370508826583592
+        },
+        "1.25": {
+          "correctable_errors": 18,
+          "correctable_fraction_of_errors": 0.34615384615384615,
+          "ideal_uar": 0.941723779854621
+        },
+        "2.0": {
+          "correctable_errors": 27,
+          "correctable_fraction_of_errors": 0.5192307692307693,
+          "ideal_uar": 0.9584008307372793
+        },
+        "3.0": {
+          "correctable_errors": 36,
+          "correctable_fraction_of_errors": 0.6923076923076923,
+          "ideal_uar": 0.9730841121495327
+        },
+        "4.0": {
+          "correctable_errors": 44,
+          "correctable_fraction_of_errors": 0.8461538461538461,
+          "ideal_uar": 0.9875389408099688
+        }
+      },
+      "audio_uar": 0.907705088265836
+    }
+  },
+  "train/joint/fold1": {
+    "depression": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 117,
+          "patient_errors": 27,
+          "healthy_errors": 90
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 93,
+          "patient_errors": 27,
+          "healthy_errors": 66
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 108,
+          "patient_errors": 30,
+          "healthy_errors": 78
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 51,
+          "patient_errors": 17,
+          "healthy_errors": 34
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 19,
+          "patient_errors": 9,
+          "healthy_errors": 10
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 5,
+          "patient_errors": 4,
+          "healthy_errors": 1
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 166,
+          "correctable_fraction_of_errors": 0.4223918575063613,
+          "ideal_uar": 0.9520381085703524
+        },
+        "1.0": {
+          "correctable_errors": 210,
+          "correctable_fraction_of_errors": 0.5343511450381679,
+          "ideal_uar": 0.9613940802368965
+        },
+        "1.25": {
+          "correctable_errors": 240,
+          "correctable_fraction_of_errors": 0.6106870229007634,
+          "ideal_uar": 0.9680007758409863
+        },
+        "2.0": {
+          "correctable_errors": 318,
+          "correctable_fraction_of_errors": 0.8091603053435115,
+          "ideal_uar": 0.9834832609897755
+        },
+        "3.0": {
+          "correctable_errors": 369,
+          "correctable_fraction_of_errors": 0.9389312977099237,
+          "ideal_uar": 0.9942780723323137
+        },
+        "4.0": {
+          "correctable_errors": 388,
+          "correctable_fraction_of_errors": 0.9872773536895675,
+          "ideal_uar": 0.9986420774869178
+        }
+      },
+      "audio_uar": 0.9189993096942777
+    },
+    "parkinson": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 39,
+          "patient_errors": 10,
+          "healthy_errors": 29
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 22,
+          "patient_errors": 8,
+          "healthy_errors": 14
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 34,
+          "patient_errors": 12,
+          "healthy_errors": 22
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 17,
+          "patient_errors": 6,
+          "healthy_errors": 11
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 3,
+          "patient_errors": 1,
+          "healthy_errors": 2
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 1,
+          "patient_errors": 0,
+          "healthy_errors": 1
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 48,
+          "correctable_fraction_of_errors": 0.41379310344827586,
+          "ideal_uar": 0.9797034681291583
+        },
+        "1.0": {
+          "correctable_errors": 61,
+          "correctable_fraction_of_errors": 0.5258620689655172,
+          "ideal_uar": 0.9834737571622862
+        },
+        "1.25": {
+          "correctable_errors": 69,
+          "correctable_fraction_of_errors": 0.5948275862068966,
+          "ideal_uar": 0.9859430142894468
+        },
+        "2.0": {
+          "correctable_errors": 95,
+          "correctable_fraction_of_errors": 0.8189655172413793,
+          "ideal_uar": 0.9937604538397116
+        },
+        "3.0": {
+          "correctable_errors": 112,
+          "correctable_fraction_of_errors": 0.9655172413793104,
+          "ideal_uar": 0.9989038021784242
+        },
+        "4.0": {
+          "correctable_errors": 115,
+          "correctable_fraction_of_errors": 0.9913793103448276,
+          "ideal_uar": 0.9997951659156084
+        }
+      },
+      "audio_uar": 0.9659953713022318
+    }
+  },
+  "val/care/fold1": {
+    "depression": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 9,
+          "patient_errors": 2,
+          "healthy_errors": 7
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 9,
+          "patient_errors": 0,
+          "healthy_errors": 9
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 11,
+          "patient_errors": 0,
+          "healthy_errors": 11
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 7,
+          "patient_errors": 2,
+          "healthy_errors": 5
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 3,
+          "patient_errors": 1,
+          "healthy_errors": 2
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 0,
+          "patient_errors": 0,
+          "healthy_errors": 0
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 12,
+          "correctable_fraction_of_errors": 0.3076923076923077,
+          "ideal_uar": 0.93325
+        },
+        "1.0": {
+          "correctable_errors": 18,
+          "correctable_fraction_of_errors": 0.46153846153846156,
+          "ideal_uar": 0.94525
+        },
+        "1.25": {
+          "correctable_errors": 20,
+          "correctable_fraction_of_errors": 0.5128205128205128,
+          "ideal_uar": 0.94925
+        },
+        "2.0": {
+          "correctable_errors": 29,
+          "correctable_fraction_of_errors": 0.7435897435897436,
+          "ideal_uar": 0.9672499999999999
+        },
+        "3.0": {
+          "correctable_errors": 36,
+          "correctable_fraction_of_errors": 0.9230769230769231,
+          "ideal_uar": 0.98975
+        },
+        "4.0": {
+          "correctable_errors": 39,
+          "correctable_fraction_of_errors": 1.0,
+          "ideal_uar": 1.0
+        }
+      },
+      "audio_uar": 0.9007499999999999
+    },
+    "parkinson": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 1,
+          "patient_errors": 0,
+          "healthy_errors": 1
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 2,
+          "patient_errors": 0,
+          "healthy_errors": 2
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 4,
+          "patient_errors": 4,
+          "healthy_errors": 0
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 1,
+          "patient_errors": 1,
+          "healthy_errors": 0
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 0,
+          "patient_errors": 0,
+          "healthy_errors": 0
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 1,
+          "patient_errors": 1,
+          "healthy_errors": 0
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 2,
+          "correctable_fraction_of_errors": 0.2222222222222222,
+          "ideal_uar": 0.9213587100185039
+        },
+        "1.0": {
+          "correctable_errors": 3,
+          "correctable_fraction_of_errors": 0.3333333333333333,
+          "ideal_uar": 0.9230769230769231
+        },
+        "1.25": {
+          "correctable_errors": 3,
+          "correctable_fraction_of_errors": 0.3333333333333333,
+          "ideal_uar": 0.9230769230769231
+        },
+        "2.0": {
+          "correctable_errors": 7,
+          "correctable_fraction_of_errors": 0.7777777777777778,
+          "ideal_uar": 0.9743589743589743
+        },
+        "3.0": {
+          "correctable_errors": 8,
+          "correctable_fraction_of_errors": 0.8888888888888888,
+          "ideal_uar": 0.9871794871794872
+        },
+        "4.0": {
+          "correctable_errors": 8,
+          "correctable_fraction_of_errors": 0.8888888888888888,
+          "ideal_uar": 0.9871794871794872
+        }
+      },
+      "audio_uar": 0.9179222839016654
+    }
+  },
+  "val/wsm/fold1": {
+    "depression": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 37,
+          "patient_errors": 17,
+          "healthy_errors": 20
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 31,
+          "patient_errors": 22,
+          "healthy_errors": 9
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 72,
+          "patient_errors": 32,
+          "healthy_errors": 40
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 35,
+          "patient_errors": 19,
+          "healthy_errors": 16
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 23,
+          "patient_errors": 14,
+          "healthy_errors": 9
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 13,
+          "patient_errors": 4,
+          "healthy_errors": 9
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 48,
+          "correctable_fraction_of_errors": 0.22748815165876776,
+          "ideal_uar": 0.7976576297996587
+        },
+        "1.0": {
+          "correctable_errors": 68,
+          "correctable_fraction_of_errors": 0.3222748815165877,
+          "ideal_uar": 0.8234778161664575
+        },
+        "1.25": {
+          "correctable_errors": 92,
+          "correctable_fraction_of_errors": 0.43601895734597157,
+          "ideal_uar": 0.8552327206341466
+        },
+        "2.0": {
+          "correctable_errors": 140,
+          "correctable_fraction_of_errors": 0.6635071090047393,
+          "ideal_uar": 0.9110357212942205
+        },
+        "3.0": {
+          "correctable_errors": 175,
+          "correctable_fraction_of_errors": 0.8293838862559242,
+          "ideal_uar": 0.9552576964017054
+        },
+        "4.0": {
+          "correctable_errors": 199,
+          "correctable_fraction_of_errors": 0.943127962085308,
+          "ideal_uar": 0.9860492498349815
+        }
+      },
+      "audio_uar": 0.7365561984503131
+    },
+    "parkinson": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 16,
+          "patient_errors": 2,
+          "healthy_errors": 14
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 12,
+          "patient_errors": 5,
+          "healthy_errors": 7
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 19,
+          "patient_errors": 4,
+          "healthy_errors": 15
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 15,
+          "patient_errors": 8,
+          "healthy_errors": 7
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 4,
+          "patient_errors": 4,
+          "healthy_errors": 0
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 1,
+          "patient_errors": 1,
+          "healthy_errors": 0
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 22,
+          "correctable_fraction_of_errors": 0.3283582089552239,
+          "ideal_uar": 0.9146412037037037
+        },
+        "1.0": {
+          "correctable_errors": 28,
+          "correctable_fraction_of_errors": 0.417910447761194,
+          "ideal_uar": 0.9262731481481481
+        },
+        "1.25": {
+          "correctable_errors": 35,
+          "correctable_fraction_of_errors": 0.5223880597014925,
+          "ideal_uar": 0.9379629629629629
+        },
+        "2.0": {
+          "correctable_errors": 47,
+          "correctable_fraction_of_errors": 0.7014925373134329,
+          "ideal_uar": 0.9589699074074074
+        },
+        "3.0": {
+          "correctable_errors": 62,
+          "correctable_fraction_of_errors": 0.9253731343283582,
+          "ideal_uar": 0.9884259259259259
+        },
+        "4.0": {
+          "correctable_errors": 66,
+          "correctable_fraction_of_errors": 0.9850746268656716,
+          "ideal_uar": 0.9976851851851851
+        }
+      },
+      "audio_uar": 0.8772569444444445
+    }
+  },
+  "train/joint/fold2": {
+    "depression": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 81,
+          "patient_errors": 27,
+          "healthy_errors": 54
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 60,
+          "patient_errors": 24,
+          "healthy_errors": 36
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 77,
+          "patient_errors": 33,
+          "healthy_errors": 44
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 20,
+          "patient_errors": 11,
+          "healthy_errors": 9
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 8,
+          "patient_errors": 3,
+          "healthy_errors": 5
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 3,
+          "patient_errors": 3,
+          "healthy_errors": 0
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 117,
+          "correctable_fraction_of_errors": 0.46987951807228917,
+          "ideal_uar": 0.9702835893719346
+        },
+        "1.0": {
+          "correctable_errors": 141,
+          "correctable_fraction_of_errors": 0.5662650602409639,
+          "ideal_uar": 0.9754645566924454
+        },
+        "1.25": {
+          "correctable_errors": 168,
+          "correctable_fraction_of_errors": 0.6746987951807228,
+          "ideal_uar": 0.98204829291706
+        },
+        "2.0": {
+          "correctable_errors": 218,
+          "correctable_fraction_of_errors": 0.8755020080321285,
+          "ideal_uar": 0.9926170371359277
+        },
+        "3.0": {
+          "correctable_errors": 238,
+          "correctable_fraction_of_errors": 0.9558232931726908,
+          "ideal_uar": 0.997384385300746
+        },
+        "4.0": {
+          "correctable_errors": 246,
+          "correctable_fraction_of_errors": 0.9879518072289156,
+          "ideal_uar": 0.999111374407583
+        }
+      },
+      "audio_uar": 0.945267378361798
+    },
+    "parkinson": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 22,
+          "patient_errors": 5,
+          "healthy_errors": 17
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 15,
+          "patient_errors": 4,
+          "healthy_errors": 11
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 22,
+          "patient_errors": 7,
+          "healthy_errors": 15
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 7,
+          "patient_errors": 1,
+          "healthy_errors": 6
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 4,
+          "patient_errors": 0,
+          "healthy_errors": 4
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 2,
+          "patient_errors": 0,
+          "healthy_errors": 2
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 32,
+          "correctable_fraction_of_errors": 0.4444444444444444,
+          "ideal_uar": 0.9893496826113684
+        },
+        "1.0": {
+          "correctable_errors": 37,
+          "correctable_fraction_of_errors": 0.5138888888888888,
+          "ideal_uar": 0.9906465225245569
+        },
+        "1.25": {
+          "correctable_errors": 47,
+          "correctable_fraction_of_errors": 0.6527777777777778,
+          "ideal_uar": 0.9935158004340572
+        },
+        "2.0": {
+          "correctable_errors": 59,
+          "correctable_fraction_of_errors": 0.8194444444444444,
+          "ideal_uar": 0.9970691731587069
+        },
+        "3.0": {
+          "correctable_errors": 66,
+          "correctable_fraction_of_errors": 0.9166666666666666,
+          "ideal_uar": 0.9987745098039216
+        },
+        "4.0": {
+          "correctable_errors": 70,
+          "correctable_fraction_of_errors": 0.9722222222222222,
+          "ideal_uar": 0.9995915032679739
+        }
+      },
+      "audio_uar": 0.9806089502339643
+    }
+  },
+  "val/care/fold2": {
+    "depression": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 4,
+          "patient_errors": 1,
+          "healthy_errors": 3
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 9,
+          "patient_errors": 5,
+          "healthy_errors": 4
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 10,
+          "patient_errors": 4,
+          "healthy_errors": 6
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 5,
+          "patient_errors": 3,
+          "healthy_errors": 2
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 9,
+          "patient_errors": 8,
+          "healthy_errors": 1
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 9,
+          "patient_errors": 9,
+          "healthy_errors": 0
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 10,
+          "correctable_fraction_of_errors": 0.21739130434782608,
+          "ideal_uar": 0.818759599597479
+        },
+        "1.0": {
+          "correctable_errors": 13,
+          "correctable_fraction_of_errors": 0.2826086956521739,
+          "ideal_uar": 0.8292728139399397
+        },
+        "1.25": {
+          "correctable_errors": 16,
+          "correctable_fraction_of_errors": 0.34782608695652173,
+          "ideal_uar": 0.8397860282824003
+        },
+        "2.0": {
+          "correctable_errors": 23,
+          "correctable_fraction_of_errors": 0.5,
+          "ideal_uar": 0.8671415708913723
+        },
+        "3.0": {
+          "correctable_errors": 28,
+          "correctable_fraction_of_errors": 0.6086956521739131,
+          "ideal_uar": 0.8903130130819342
+        },
+        "4.0": {
+          "correctable_errors": 37,
+          "correctable_fraction_of_errors": 0.8043478260869565,
+          "ideal_uar": 0.9430379746835442
+        }
+      },
+      "audio_uar": 0.7766537789312007
+    },
+    "parkinson": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 6,
+          "patient_errors": 3,
+          "healthy_errors": 3
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 6,
+          "patient_errors": 0,
+          "healthy_errors": 6
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 7,
+          "patient_errors": 2,
+          "healthy_errors": 5
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 5,
+          "patient_errors": 3,
+          "healthy_errors": 2
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 1,
+          "patient_errors": 0,
+          "healthy_errors": 1
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 0,
+          "patient_errors": 0,
+          "healthy_errors": 0
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 8,
+          "correctable_fraction_of_errors": 0.32,
+          "ideal_uar": 0.8984489153647297
+        },
+        "1.0": {
+          "correctable_errors": 12,
+          "correctable_fraction_of_errors": 0.48,
+          "ideal_uar": 0.9054175564797122
+        },
+        "1.25": {
+          "correctable_errors": 14,
+          "correctable_fraction_of_errors": 0.56,
+          "ideal_uar": 0.9232887490165225
+        },
+        "2.0": {
+          "correctable_errors": 19,
+          "correctable_fraction_of_errors": 0.76,
+          "ideal_uar": 0.9463864223895695
+        },
+        "3.0": {
+          "correctable_errors": 24,
+          "correctable_fraction_of_errors": 0.96,
+          "ideal_uar": 0.9982578397212544
+        },
+        "4.0": {
+          "correctable_errors": 25,
+          "correctable_fraction_of_errors": 1.0,
+          "ideal_uar": 1.0
+        }
+      },
+      "audio_uar": 0.8413510171968079
+    }
+  },
+  "val/wsm/fold2": {
+    "depression": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 31,
+          "patient_errors": 11,
+          "healthy_errors": 20
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 46,
+          "patient_errors": 17,
+          "healthy_errors": 29
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 71,
+          "patient_errors": 35,
+          "healthy_errors": 36
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 50,
+          "patient_errors": 22,
+          "healthy_errors": 28
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 23,
+          "patient_errors": 16,
+          "healthy_errors": 7
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 12,
+          "patient_errors": 8,
+          "healthy_errors": 4
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 53,
+          "correctable_fraction_of_errors": 0.22746781115879827,
+          "ideal_uar": 0.7719497622391407
+        },
+        "1.0": {
+          "correctable_errors": 77,
+          "correctable_fraction_of_errors": 0.33047210300429186,
+          "ideal_uar": 0.8013249316283539
+        },
+        "1.25": {
+          "correctable_errors": 95,
+          "correctable_fraction_of_errors": 0.40772532188841204,
+          "ideal_uar": 0.8231145440658338
+        },
+        "2.0": {
+          "correctable_errors": 148,
+          "correctable_fraction_of_errors": 0.6351931330472103,
+          "ideal_uar": 0.8908455909527682
+        },
+        "3.0": {
+          "correctable_errors": 198,
+          "correctable_fraction_of_errors": 0.8497854077253219,
+          "ideal_uar": 0.9526079779239658
+        },
+        "4.0": {
+          "correctable_errors": 221,
+          "correctable_fraction_of_errors": 0.9484978540772532,
+          "ideal_uar": 0.9838618276788134
+        }
+      },
+      "audio_uar": 0.7090540074408062
+    },
+    "parkinson": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 12,
+          "patient_errors": 1,
+          "healthy_errors": 11
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 12,
+          "patient_errors": 2,
+          "healthy_errors": 10
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 25,
+          "patient_errors": 4,
+          "healthy_errors": 21
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 13,
+          "patient_errors": 1,
+          "healthy_errors": 12
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 8,
+          "patient_errors": 2,
+          "healthy_errors": 6
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 6,
+          "patient_errors": 0,
+          "healthy_errors": 6
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 20,
+          "correctable_fraction_of_errors": 0.2631578947368421,
+          "ideal_uar": 0.9061084026383711
+        },
+        "1.0": {
+          "correctable_errors": 24,
+          "correctable_fraction_of_errors": 0.3157894736842105,
+          "ideal_uar": 0.9131129911098366
+        },
+        "1.25": {
+          "correctable_errors": 33,
+          "correctable_fraction_of_errors": 0.4342105263157895,
+          "ideal_uar": 0.9280040149125323
+        },
+        "2.0": {
+          "correctable_errors": 49,
+          "correctable_fraction_of_errors": 0.6447368421052632,
+          "ideal_uar": 0.9553269285919128
+        },
+        "3.0": {
+          "correctable_errors": 62,
+          "correctable_fraction_of_errors": 0.8157894736842105,
+          "ideal_uar": 0.9765271006595928
+        },
+        "4.0": {
+          "correctable_errors": 71,
+          "correctable_fraction_of_errors": 0.9342105263157895,
+          "ideal_uar": 0.9921135646687698
+        }
+      },
+      "audio_uar": 0.8731717809004875
+    }
+  },
+  "train/joint/fold3": {
+    "depression": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 70,
+          "patient_errors": 18,
+          "healthy_errors": 52
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 60,
+          "patient_errors": 12,
+          "healthy_errors": 48
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 62,
+          "patient_errors": 12,
+          "healthy_errors": 50
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 22,
+          "patient_errors": 5,
+          "healthy_errors": 17
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 18,
+          "patient_errors": 4,
+          "healthy_errors": 14
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 1,
+          "patient_errors": 0,
+          "healthy_errors": 1
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 107,
+          "correctable_fraction_of_errors": 0.4592274678111588,
+          "ideal_uar": 0.9757439241256669
+        },
+        "1.0": {
+          "correctable_errors": 130,
+          "correctable_fraction_of_errors": 0.5579399141630901,
+          "ideal_uar": 0.9799944210049165
+        },
+        "1.25": {
+          "correctable_errors": 156,
+          "correctable_fraction_of_errors": 0.6695278969957081,
+          "ideal_uar": 0.9851340702256006
+        },
+        "2.0": {
+          "correctable_errors": 192,
+          "correctable_fraction_of_errors": 0.8240343347639485,
+          "ideal_uar": 0.9919543917151923
+        },
+        "3.0": {
+          "correctable_errors": 214,
+          "correctable_fraction_of_errors": 0.9184549356223176,
+          "ideal_uar": 0.9962934551413927
+        },
+        "4.0": {
+          "correctable_errors": 232,
+          "correctable_fraction_of_errors": 0.9957081545064378,
+          "ideal_uar": 0.9998319327731092
+        }
+      },
+      "audio_uar": 0.9542961749014959
+    },
+    "parkinson": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 6,
+          "patient_errors": 6,
+          "healthy_errors": 0
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 2,
+          "patient_errors": 1,
+          "healthy_errors": 1
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 7,
+          "patient_errors": 2,
+          "healthy_errors": 5
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 1,
+          "patient_errors": 1,
+          "healthy_errors": 0
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 0,
+          "patient_errors": 0,
+          "healthy_errors": 0
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 0,
+          "patient_errors": 0,
+          "healthy_errors": 0
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 7,
+          "correctable_fraction_of_errors": 0.4375,
+          "ideal_uar": 0.9970160496321525
+        },
+        "1.0": {
+          "correctable_errors": 8,
+          "correctable_fraction_of_errors": 0.5,
+          "ideal_uar": 0.997506726766598
+        },
+        "1.25": {
+          "correctable_errors": 11,
+          "correctable_fraction_of_errors": 0.6875,
+          "ideal_uar": 0.9981194718646372
+        },
+        "2.0": {
+          "correctable_errors": 15,
+          "correctable_fraction_of_errors": 0.9375,
+          "ideal_uar": 0.9995093228655545
+        },
+        "3.0": {
+          "correctable_errors": 16,
+          "correctable_fraction_of_errors": 1.0,
+          "ideal_uar": 1.0
+        },
+        "4.0": {
+          "correctable_errors": 16,
+          "correctable_fraction_of_errors": 1.0,
+          "ideal_uar": 1.0
+        }
+      },
+      "audio_uar": 0.9938677384594663
+    }
+  },
+  "val/care/fold3": {
+    "depression": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 3,
+          "patient_errors": 1,
+          "healthy_errors": 2
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 8,
+          "patient_errors": 2,
+          "healthy_errors": 6
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 9,
+          "patient_errors": 1,
+          "healthy_errors": 8
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 6,
+          "patient_errors": 1,
+          "healthy_errors": 5
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 2,
+          "patient_errors": 0,
+          "healthy_errors": 2
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 10,
+          "patient_errors": 4,
+          "healthy_errors": 6
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 6,
+          "correctable_fraction_of_errors": 0.15789473684210525,
+          "ideal_uar": 0.9014263600176913
+        },
+        "1.0": {
+          "correctable_errors": 11,
+          "correctable_fraction_of_errors": 0.2894736842105263,
+          "ideal_uar": 0.9164086687306501
+        },
+        "1.25": {
+          "correctable_errors": 13,
+          "correctable_fraction_of_errors": 0.34210526315789475,
+          "ideal_uar": 0.920610349402919
+        },
+        "2.0": {
+          "correctable_errors": 20,
+          "correctable_fraction_of_errors": 0.5263157894736842,
+          "ideal_uar": 0.9397943387881469
+        },
+        "3.0": {
+          "correctable_errors": 26,
+          "correctable_fraction_of_errors": 0.6842105263157895,
+          "ideal_uar": 0.9568774878372401
+        },
+        "4.0": {
+          "correctable_errors": 28,
+          "correctable_fraction_of_errors": 0.7368421052631579,
+          "ideal_uar": 0.961079168509509
+        }
+      },
+      "audio_uar": 0.8798651039363113
+    },
+    "parkinson": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 2,
+          "patient_errors": 1,
+          "healthy_errors": 1
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 1,
+          "patient_errors": 1,
+          "healthy_errors": 0
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 5,
+          "patient_errors": 3,
+          "healthy_errors": 2
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 5,
+          "patient_errors": 3,
+          "healthy_errors": 2
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 2,
+          "patient_errors": 2,
+          "healthy_errors": 0
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 19,
+          "patient_errors": 15,
+          "healthy_errors": 4
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 2,
+          "correctable_fraction_of_errors": 0.058823529411764705,
+          "ideal_uar": 0.6108156028368794
+        },
+        "1.0": {
+          "correctable_errors": 3,
+          "correctable_fraction_of_errors": 0.08823529411764706,
+          "ideal_uar": 0.6264406028368794
+        },
+        "1.25": {
+          "correctable_errors": 4,
+          "correctable_fraction_of_errors": 0.11764705882352941,
+          "ideal_uar": 0.6420656028368794
+        },
+        "2.0": {
+          "correctable_errors": 8,
+          "correctable_fraction_of_errors": 0.23529411764705882,
+          "ideal_uar": 0.6768617021276595
+        },
+        "3.0": {
+          "correctable_errors": 13,
+          "correctable_fraction_of_errors": 0.38235294117647056,
+          "ideal_uar": 0.7272828014184397
+        },
+        "4.0": {
+          "correctable_errors": 15,
+          "correctable_fraction_of_errors": 0.4411764705882353,
+          "ideal_uar": 0.7585328014184397
+        }
+      },
+      "audio_uar": 0.5934175531914894
+    }
+  },
+  "val/wsm/fold3": {
+    "depression": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 25,
+          "patient_errors": 14,
+          "healthy_errors": 11
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 25,
+          "patient_errors": 12,
+          "healthy_errors": 13
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 47,
+          "patient_errors": 13,
+          "healthy_errors": 34
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 45,
+          "patient_errors": 6,
+          "healthy_errors": 39
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 49,
+          "patient_errors": 2,
+          "healthy_errors": 47
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 44,
+          "patient_errors": 3,
+          "healthy_errors": 41
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 39,
+          "correctable_fraction_of_errors": 0.16595744680851063,
+          "ideal_uar": 0.7883551307847083
+        },
+        "1.0": {
+          "correctable_errors": 50,
+          "correctable_fraction_of_errors": 0.2127659574468085,
+          "ideal_uar": 0.8023138832997988
+        },
+        "1.25": {
+          "correctable_errors": 61,
+          "correctable_fraction_of_errors": 0.25957446808510637,
+          "ideal_uar": 0.8157905767940978
+        },
+        "2.0": {
+          "correctable_errors": 97,
+          "correctable_fraction_of_errors": 0.4127659574468085,
+          "ideal_uar": 0.8558643527833669
+        },
+        "3.0": {
+          "correctable_errors": 142,
+          "correctable_fraction_of_errors": 0.6042553191489362,
+          "ideal_uar": 0.9040283366867874
+        },
+        "4.0": {
+          "correctable_errors": 191,
+          "correctable_fraction_of_errors": 0.8127659574468085,
+          "ideal_uar": 0.9542882293762576
+        }
+      },
+      "audio_uar": 0.7394785378940308
+    },
+    "parkinson": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 9,
+          "patient_errors": 4,
+          "healthy_errors": 5
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 3,
+          "patient_errors": 2,
+          "healthy_errors": 1
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 4,
+          "patient_errors": 3,
+          "healthy_errors": 1
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 4,
+          "patient_errors": 1,
+          "healthy_errors": 3
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 8,
+          "patient_errors": 3,
+          "healthy_errors": 5
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 13,
+          "patient_errors": 7,
+          "healthy_errors": 6
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 10,
+          "correctable_fraction_of_errors": 0.24390243902439024,
+          "ideal_uar": 0.9441635439659155
+        },
+        "1.0": {
+          "correctable_errors": 12,
+          "correctable_fraction_of_errors": 0.2926829268292683,
+          "ideal_uar": 0.9477824546994507
+        },
+        "1.25": {
+          "correctable_errors": 13,
+          "correctable_fraction_of_errors": 0.3170731707317073,
+          "ideal_uar": 0.94984857040193
+        },
+        "2.0": {
+          "correctable_errors": 16,
+          "correctable_fraction_of_errors": 0.3902439024390244,
+          "ideal_uar": 0.9555335968379447
+        },
+        "3.0": {
+          "correctable_errors": 20,
+          "correctable_fraction_of_errors": 0.4878048780487805,
+          "ideal_uar": 0.9622580976335917
+        },
+        "4.0": {
+          "correctable_errors": 28,
+          "correctable_fraction_of_errors": 0.6829268292682927,
+          "ideal_uar": 0.9762204198963091
+        }
+      },
+      "audio_uar": 0.9260689902982393
+    }
+  },
+  "train/joint/fold4": {
+    "depression": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 50,
+          "patient_errors": 24,
+          "healthy_errors": 26
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 48,
+          "patient_errors": 19,
+          "healthy_errors": 29
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 38,
+          "patient_errors": 19,
+          "healthy_errors": 19
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 16,
+          "patient_errors": 5,
+          "healthy_errors": 11
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 7,
+          "patient_errors": 2,
+          "healthy_errors": 5
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 8,
+          "patient_errors": 7,
+          "healthy_errors": 1
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 76,
+          "correctable_fraction_of_errors": 0.4550898203592814,
+          "ideal_uar": 0.9794728784232253
+        },
+        "1.0": {
+          "correctable_errors": 98,
+          "correctable_fraction_of_errors": 0.5868263473053892,
+          "ideal_uar": 0.9840930434808868
+        },
+        "1.25": {
+          "correctable_errors": 108,
+          "correctable_fraction_of_errors": 0.6467065868263473,
+          "ideal_uar": 0.9865545144246788
+        },
+        "2.0": {
+          "correctable_errors": 136,
+          "correctable_fraction_of_errors": 0.8143712574850299,
+          "ideal_uar": 0.9929593314752017
+        },
+        "3.0": {
+          "correctable_errors": 152,
+          "correctable_fraction_of_errors": 0.9101796407185628,
+          "ideal_uar": 0.996307793584312
+        },
+        "4.0": {
+          "correctable_errors": 159,
+          "correctable_fraction_of_errors": 0.9520958083832335,
+          "ideal_uar": 0.9977487012705957
+        }
+      },
+      "audio_uar": 0.9619967769567506
+    },
+    "parkinson": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 10,
+          "patient_errors": 4,
+          "healthy_errors": 6
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 8,
+          "patient_errors": 3,
+          "healthy_errors": 5
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 10,
+          "patient_errors": 6,
+          "healthy_errors": 4
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 2,
+          "patient_errors": 1,
+          "healthy_errors": 1
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 4,
+          "patient_errors": 1,
+          "healthy_errors": 3
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 0,
+          "patient_errors": 0,
+          "healthy_errors": 0
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 12,
+          "correctable_fraction_of_errors": 0.35294117647058826,
+          "ideal_uar": 0.9924416938585201
+        },
+        "1.0": {
+          "correctable_errors": 18,
+          "correctable_fraction_of_errors": 0.5294117647058824,
+          "ideal_uar": 0.9945030500789237
+        },
+        "1.25": {
+          "correctable_errors": 25,
+          "correctable_fraction_of_errors": 0.7352941176470589,
+          "ideal_uar": 0.996769829471061
+        },
+        "2.0": {
+          "correctable_errors": 28,
+          "correctable_fraction_of_errors": 0.8235294117647058,
+          "ideal_uar": 0.9982149161762633
+        },
+        "3.0": {
+          "correctable_errors": 30,
+          "correctable_fraction_of_errors": 0.8823529411764706,
+          "ideal_uar": 0.998902034916398
+        },
+        "4.0": {
+          "correctable_errors": 34,
+          "correctable_fraction_of_errors": 1.0,
+          "ideal_uar": 1.0
+        }
+      },
+      "audio_uar": 0.9888715262110468
+    }
+  },
+  "val/care/fold4": {
+    "depression": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 8,
+          "patient_errors": 3,
+          "healthy_errors": 5
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 7,
+          "patient_errors": 2,
+          "healthy_errors": 5
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 10,
+          "patient_errors": 4,
+          "healthy_errors": 6
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 4,
+          "patient_errors": 2,
+          "healthy_errors": 2
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 2,
+          "patient_errors": 2,
+          "healthy_errors": 0
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 1,
+          "patient_errors": 1,
+          "healthy_errors": 0
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 12,
+          "correctable_fraction_of_errors": 0.375,
+          "ideal_uar": 0.9235533237685318
+        },
+        "1.0": {
+          "correctable_errors": 15,
+          "correctable_fraction_of_errors": 0.46875,
+          "ideal_uar": 0.9294356767097083
+        },
+        "1.25": {
+          "correctable_errors": 19,
+          "correctable_fraction_of_errors": 0.59375,
+          "ideal_uar": 0.9455523672883788
+        },
+        "2.0": {
+          "correctable_errors": 26,
+          "correctable_fraction_of_errors": 0.8125,
+          "ideal_uar": 0.9675514108082257
+        },
+        "3.0": {
+          "correctable_errors": 29,
+          "correctable_fraction_of_errors": 0.90625,
+          "ideal_uar": 0.9817073170731707
+        },
+        "4.0": {
+          "correctable_errors": 31,
+          "correctable_fraction_of_errors": 0.96875,
+          "ideal_uar": 0.9939024390243902
+        }
+      },
+      "audio_uar": 0.8793400286944046
+    },
+    "parkinson": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 3,
+          "patient_errors": 0,
+          "healthy_errors": 3
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 2,
+          "patient_errors": 1,
+          "healthy_errors": 1
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 5,
+          "patient_errors": 1,
+          "healthy_errors": 4
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 2,
+          "patient_errors": 1,
+          "healthy_errors": 1
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 2,
+          "patient_errors": 0,
+          "healthy_errors": 2
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 9,
+          "patient_errors": 0,
+          "healthy_errors": 9
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 4,
+          "correctable_fraction_of_errors": 0.17391304347826086,
+          "ideal_uar": 0.9294797126771501
+        },
+        "1.0": {
+          "correctable_errors": 5,
+          "correctable_fraction_of_errors": 0.21739130434782608,
+          "ideal_uar": 0.9441855950300913
+        },
+        "1.25": {
+          "correctable_errors": 6,
+          "correctable_fraction_of_errors": 0.2608695652173913,
+          "ideal_uar": 0.9458357600465929
+        },
+        "2.0": {
+          "correctable_errors": 10,
+          "correctable_fraction_of_errors": 0.43478260869565216,
+          "ideal_uar": 0.9654921374490391
+        },
+        "3.0": {
+          "correctable_errors": 12,
+          "correctable_fraction_of_errors": 0.5217391304347826,
+          "ideal_uar": 0.9818481848184819
+        },
+        "4.0": {
+          "correctable_errors": 14,
+          "correctable_fraction_of_errors": 0.6086956521739131,
+          "ideal_uar": 0.9851485148514851
+        }
+      },
+      "audio_uar": 0.9228790526111434
+    }
+  },
+  "val/wsm/fold4": {
+    "depression": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 28,
+          "patient_errors": 16,
+          "healthy_errors": 12
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 26,
+          "patient_errors": 11,
+          "healthy_errors": 15
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 41,
+          "patient_errors": 21,
+          "healthy_errors": 20
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 26,
+          "patient_errors": 12,
+          "healthy_errors": 14
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 22,
+          "patient_errors": 17,
+          "healthy_errors": 5
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 14,
+          "patient_errors": 11,
+          "healthy_errors": 3
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 42,
+          "correctable_fraction_of_errors": 0.267515923566879,
+          "ideal_uar": 0.8513214285714286
+        },
+        "1.0": {
+          "correctable_errors": 54,
+          "correctable_fraction_of_errors": 0.34394904458598724,
+          "ideal_uar": 0.8672261904761904
+        },
+        "1.25": {
+          "correctable_errors": 65,
+          "correctable_fraction_of_errors": 0.4140127388535032,
+          "ideal_uar": 0.8811547619047619
+        },
+        "2.0": {
+          "correctable_errors": 95,
+          "correctable_fraction_of_errors": 0.6050955414012739,
+          "ideal_uar": 0.9184761904761904
+        },
+        "3.0": {
+          "correctable_errors": 121,
+          "correctable_fraction_of_errors": 0.7707006369426752,
+          "ideal_uar": 0.9503333333333333
+        },
+        "4.0": {
+          "correctable_errors": 143,
+          "correctable_fraction_of_errors": 0.910828025477707,
+          "ideal_uar": 0.9806309523809524
+        }
+      },
+      "audio_uar": 0.8000476190476191
+    },
+    "parkinson": {
+      "audio_errors_by_abs_logit": [
+        {
+          "low": 0,
+          "high": 0.5,
+          "errors": 7,
+          "patient_errors": 5,
+          "healthy_errors": 2
+        },
+        {
+          "low": 0.5,
+          "high": 1,
+          "errors": 3,
+          "patient_errors": 0,
+          "healthy_errors": 3
+        },
+        {
+          "low": 1,
+          "high": 2,
+          "errors": 18,
+          "patient_errors": 9,
+          "healthy_errors": 9
+        },
+        {
+          "low": 2,
+          "high": 3,
+          "errors": 7,
+          "patient_errors": 6,
+          "healthy_errors": 1
+        },
+        {
+          "low": 3,
+          "high": 4,
+          "errors": 9,
+          "patient_errors": 4,
+          "healthy_errors": 5
+        },
+        {
+          "low": 4,
+          "high": Infinity,
+          "errors": 9,
+          "patient_errors": 9,
+          "healthy_errors": 0
+        }
+      ],
+      "bounds": {
+        "0.75": {
+          "correctable_errors": 9,
+          "correctable_fraction_of_errors": 0.16981132075471697,
+          "ideal_uar": 0.9112547583135818
+        },
+        "1.0": {
+          "correctable_errors": 10,
+          "correctable_fraction_of_errors": 0.18867924528301888,
+          "ideal_uar": 0.9128420599008834
+        },
+        "1.25": {
+          "correctable_errors": 13,
+          "correctable_fraction_of_errors": 0.24528301886792453,
+          "ideal_uar": 0.9189542483660131
+        },
+        "2.0": {
+          "correctable_errors": 28,
+          "correctable_fraction_of_errors": 0.5283018867924528,
+          "ideal_uar": 0.9474897651368239
+        },
+        "3.0": {
+          "correctable_errors": 35,
+          "correctable_fraction_of_errors": 0.660377358490566,
+          "ideal_uar": 0.9626517273576096
+        },
+        "4.0": {
+          "correctable_errors": 44,
+          "correctable_fraction_of_errors": 0.8301886792452831,
+          "ideal_uar": 0.9796380090497738
+        }
+      },
+      "audio_uar": 0.8935933347698053
+    }
+  }
+}

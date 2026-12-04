@@ -1,0 +1,1862 @@
+{
+  "train/joint/fold0": {
+    "depression": {
+      "observed_targets": 4625,
+      "audio_errors": 235,
+      "audio_error_prevalence": 0.05081081081081081,
+      "error_patient_prevalence": 0.04342581423401689,
+      "error_healthy_prevalence": 0.0549376474553421,
+      "errors_text_correct": 107,
+      "errors_video_correct": 233,
+      "errors_either_correct": 234,
+      "errors_both_correct": 106,
+      "errors_all_modalities_wrong": 1,
+      "correct_audio_agreement": {
+        "text": 2957,
+        "video": 4313,
+        "both": 2913
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.7516129032258064,
+          "recall": 0.9914893617021276,
+          "coverage": 0.06702702702702702,
+          "flipped_uar": 0.9866868891135827
+        },
+        "text_disagrees": {
+          "precision": 0.06948051948051948,
+          "recall": 0.4553191489361702,
+          "coverage": 0.33297297297297296,
+          "flipped_uar": 0.6741411253584362
+        },
+        "both_disagree": {
+          "precision": 0.762589928057554,
+          "recall": 0.451063829787234,
+          "coverage": 0.030054054054054053,
+          "flipped_uar": 0.9680430249430507
+        },
+        "either_disagrees": {
+          "precision": 0.13676212741087085,
+          "recall": 0.9957446808510638,
+          "coverage": 0.36994594594594593,
+          "flipped_uar": 0.6927849895289682
+        },
+        "audio_abs_below_1": {
+          "precision": 0.37202380952380953,
+          "recall": 0.5319148936170213,
+          "coverage": 0.07264864864864864,
+          "flipped_uar": 0.9320679871021933
+        },
+        "audio_abs_below_2": {
+          "precision": 0.22727272727272727,
+          "recall": 0.8085106382978723,
+          "coverage": 0.18075675675675676,
+          "flipped_uar": 0.8530844720148412
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.39789473684210525,
+          "recall": 0.8042553191489362,
+          "coverage": 0.10270270270270271,
+          "flipped_uar": 0.932742170306829
+        }
+      }
+    },
+    "parkinson": {
+      "observed_targets": 3472,
+      "audio_errors": 88,
+      "audio_error_prevalence": 0.02534562211981567,
+      "error_patient_prevalence": 0.007729468599033816,
+      "error_healthy_prevalence": 0.03282724661469019,
+      "errors_text_correct": 53,
+      "errors_video_correct": 87,
+      "errors_either_correct": 88,
+      "errors_both_correct": 52,
+      "errors_all_modalities_wrong": 0,
+      "correct_audio_agreement": {
+        "text": 2116,
+        "video": 3335,
+        "both": 2084
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.6397058823529411,
+          "recall": 0.9886363636363636,
+          "coverage": 0.03917050691244239,
+          "flipped_uar": 0.9894635639368115
+        },
+        "text_disagrees": {
+          "precision": 0.04012112036336109,
+          "recall": 0.6022727272727273,
+          "coverage": 0.38047235023041476,
+          "flipped_uar": 0.6870839850215775
+        },
+        "both_disagree": {
+          "precision": 0.7536231884057971,
+          "recall": 0.5909090909090909,
+          "coverage": 0.019873271889400922,
+          "flipped_uar": 0.9891259745588838
+        },
+        "either_disagrees": {
+          "precision": 0.06340057636887608,
+          "recall": 1.0,
+          "coverage": 0.39976958525345624,
+          "flipped_uar": 0.6874215743995051
+        },
+        "audio_abs_below_1": {
+          "precision": 0.36220472440944884,
+          "recall": 0.5227272727272727,
+          "coverage": 0.036578341013824886,
+          "flipped_uar": 0.9722627607000767
+        },
+        "audio_abs_below_2": {
+          "precision": 0.22712933753943218,
+          "recall": 0.8181818181818182,
+          "coverage": 0.09130184331797235,
+          "flipped_uar": 0.9358895371080702
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.37894736842105264,
+          "recall": 0.8181818181818182,
+          "coverage": 0.054723502304147464,
+          "flipped_uar": 0.9694500445031211
+        }
+      }
+    }
+  },
+  "val/care/fold0": {
+    "depression": {
+      "observed_targets": 327,
+      "audio_errors": 41,
+      "audio_error_prevalence": 0.12538226299694188,
+      "error_patient_prevalence": 0.30120481927710846,
+      "error_healthy_prevalence": 0.06557377049180328,
+      "errors_text_correct": 27,
+      "errors_video_correct": 24,
+      "errors_either_correct": 39,
+      "errors_both_correct": 12,
+      "errors_all_modalities_wrong": 2,
+      "correct_audio_agreement": {
+        "text": 172,
+        "video": 182,
+        "both": 128
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.1875,
+          "recall": 0.5853658536585366,
+          "coverage": 0.39143730886850153,
+          "flipped_uar": 0.5811277898479162
+        },
+        "text_disagrees": {
+          "precision": 0.19148936170212766,
+          "recall": 0.6585365853658537,
+          "coverage": 0.43119266055045874,
+          "flipped_uar": 0.6582065968793205
+        },
+        "both_disagree": {
+          "precision": 0.16666666666666666,
+          "recall": 0.2926829268292683,
+          "coverage": 0.22018348623853212,
+          "flipped_uar": 0.7103002172624926
+        },
+        "either_disagrees": {
+          "precision": 0.19796954314720813,
+          "recall": 0.9512195121951219,
+          "coverage": 0.6024464831804281,
+          "flipped_uar": 0.5290341694647442
+        },
+        "audio_abs_below_1": {
+          "precision": 0.3148148148148148,
+          "recall": 0.4146341463414634,
+          "coverage": 0.1651376146788991,
+          "flipped_uar": 0.7517776022121272
+        },
+        "audio_abs_below_2": {
+          "precision": 0.3333333333333333,
+          "recall": 0.7073170731707317,
+          "coverage": 0.26605504587155965,
+          "flipped_uar": 0.7214102310882875
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.39705882352941174,
+          "recall": 0.6585365853658537,
+          "coverage": 0.20795107033639143,
+          "flipped_uar": 0.7879221805253802
+        }
+      }
+    },
+    "parkinson": {
+      "observed_targets": 327,
+      "audio_errors": 48,
+      "audio_error_prevalence": 0.14678899082568808,
+      "error_patient_prevalence": 0.2727272727272727,
+      "error_healthy_prevalence": 0.1326530612244898,
+      "errors_text_correct": 26,
+      "errors_video_correct": 38,
+      "errors_either_correct": 43,
+      "errors_both_correct": 21,
+      "errors_all_modalities_wrong": 5,
+      "correct_audio_agreement": {
+        "text": 197,
+        "video": 243,
+        "both": 180
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.5135135135135135,
+          "recall": 0.7916666666666666,
+          "coverage": 0.22629969418960244,
+          "flipped_uar": 0.6123995052566481
+        },
+        "text_disagrees": {
+          "precision": 0.24074074074074073,
+          "recall": 0.5416666666666666,
+          "coverage": 0.3302752293577982,
+          "flipped_uar": 0.5137600494743352
+        },
+        "both_disagree": {
+          "precision": 0.525,
+          "recall": 0.4375,
+          "coverage": 0.12232415902140673,
+          "flipped_uar": 0.6393011750154607
+        },
+        "either_disagrees": {
+          "precision": 0.3028169014084507,
+          "recall": 0.8958333333333334,
+          "coverage": 0.43425076452599387,
+          "flipped_uar": 0.4868583797155226
+        },
+        "audio_abs_below_1": {
+          "precision": 0.425,
+          "recall": 0.3541666666666667,
+          "coverage": 0.12232415902140673,
+          "flipped_uar": 0.7871057513914657
+        },
+        "audio_abs_below_2": {
+          "precision": 0.3373493975903614,
+          "recall": 0.5833333333333334,
+          "coverage": 0.25382262996941896,
+          "flipped_uar": 0.75139146567718
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.5217391304347826,
+          "recall": 0.5,
+          "coverage": 0.14067278287461774,
+          "flipped_uar": 0.7738095238095237
+        }
+      }
+    }
+  },
+  "val/wsm/fold0": {
+    "depression": {
+      "observed_targets": 857,
+      "audio_errors": 195,
+      "audio_error_prevalence": 0.22753792298716452,
+      "error_patient_prevalence": 0.17039106145251395,
+      "error_healthy_prevalence": 0.2685370741482966,
+      "errors_text_correct": 89,
+      "errors_video_correct": 109,
+      "errors_either_correct": 148,
+      "errors_both_correct": 50,
+      "errors_all_modalities_wrong": 47,
+      "correct_audio_agreement": {
+        "text": 450,
+        "video": 472,
+        "both": 330
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.36454849498327757,
+          "recall": 0.558974358974359,
+          "coverage": 0.34889148191365227,
+          "flipped_uar": 0.6938485910368223
+        },
+        "text_disagrees": {
+          "precision": 0.2956810631229236,
+          "recall": 0.4564102564102564,
+          "coverage": 0.35122520420070014,
+          "flipped_uar": 0.6458447621499983
+        },
+        "both_disagree": {
+          "precision": 0.4166666666666667,
+          "recall": 0.2564102564102564,
+          "coverage": 0.14002333722287047,
+          "flipped_uar": 0.7672048006627781
+        },
+        "either_disagrees": {
+          "precision": 0.30833333333333335,
+          "recall": 0.7589743589743589,
+          "coverage": 0.5600933488914819,
+          "flipped_uar": 0.5724885525240425
+        },
+        "audio_abs_below_1": {
+          "precision": 0.44715447154471544,
+          "recall": 0.28205128205128205,
+          "coverage": 0.14352392065344224,
+          "flipped_uar": 0.763958083765296
+        },
+        "audio_abs_below_2": {
+          "precision": 0.4196078431372549,
+          "recall": 0.5487179487179488,
+          "coverage": 0.2975495915985998,
+          "flipped_uar": 0.7311662431007266
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.48314606741573035,
+          "recall": 0.441025641025641,
+          "coverage": 0.20770128354725786,
+          "flipped_uar": 0.775313196224852
+        }
+      }
+    },
+    "parkinson": {
+      "observed_targets": 546,
+      "audio_errors": 52,
+      "audio_error_prevalence": 0.09523809523809523,
+      "error_patient_prevalence": 0.07555555555555556,
+      "error_healthy_prevalence": 0.10903426791277258,
+      "errors_text_correct": 27,
+      "errors_video_correct": 24,
+      "errors_either_correct": 39,
+      "errors_both_correct": 12,
+      "errors_all_modalities_wrong": 13,
+      "correct_audio_agreement": {
+        "text": 255,
+        "video": 337,
+        "both": 145
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.13259668508287292,
+          "recall": 0.46153846153846156,
+          "coverage": 0.3315018315018315,
+          "flipped_uar": 0.6187954309449637
+        },
+        "text_disagrees": {
+          "precision": 0.10150375939849623,
+          "recall": 0.5192307692307693,
+          "coverage": 0.48717948717948717,
+          "flipped_uar": 0.5635306334371755
+        },
+        "both_disagree": {
+          "precision": 0.2033898305084746,
+          "recall": 0.23076923076923078,
+          "coverage": 0.10805860805860806,
+          "flipped_uar": 0.8412253374870198
+        },
+        "either_disagrees": {
+          "precision": 0.10051546391752578,
+          "recall": 0.75,
+          "coverage": 0.7106227106227107,
+          "flipped_uar": 0.3411007268951194
+        },
+        "audio_abs_below_1": {
+          "precision": 0.42857142857142855,
+          "recall": 0.28846153846153844,
+          "coverage": 0.0641025641025641,
+          "flipped_uar": 0.8972585669781932
+        },
+        "audio_abs_below_2": {
+          "precision": 0.30337078651685395,
+          "recall": 0.5192307692307693,
+          "coverage": 0.163003663003663,
+          "flipped_uar": 0.8405607476635514
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.3181818181818182,
+          "recall": 0.40384615384615385,
+          "coverage": 0.12087912087912088,
+          "flipped_uar": 0.8596884735202492
+        }
+      }
+    }
+  },
+  "train/joint/fold1": {
+    "depression": {
+      "observed_targets": 4643,
+      "audio_errors": 393,
+      "audio_error_prevalence": 0.08464354942924833,
+      "error_patient_prevalence": 0.06777645659928656,
+      "error_healthy_prevalence": 0.09422492401215805,
+      "errors_text_correct": 199,
+      "errors_video_correct": 392,
+      "errors_either_correct": 392,
+      "errors_both_correct": 199,
+      "errors_all_modalities_wrong": 1,
+      "correct_audio_agreement": {
+        "text": 2966,
+        "video": 4191,
+        "both": 2932
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.8691796008869179,
+          "recall": 0.9974554707379135,
+          "coverage": 0.09713547275468447,
+          "flipped_uar": 0.9887126581348253
+        },
+        "text_disagrees": {
+          "precision": 0.1341874578556979,
+          "recall": 0.5063613231552163,
+          "coverage": 0.3194055567520999,
+          "flipped_uar": 0.6893021888594535
+        },
+        "both_disagree": {
+          "precision": 0.8883928571428571,
+          "recall": 0.5063613231552163,
+          "coverage": 0.04824466939478785,
+          "flipped_uar": 0.956213875908009
+        },
+        "either_disagrees": {
+          "precision": 0.22923976608187135,
+          "recall": 0.9974554707379135,
+          "coverage": 0.36829636011199657,
+          "flipped_uar": 0.7218009710862697
+        },
+        "audio_abs_below_1": {
+          "precision": 0.34539473684210525,
+          "recall": 0.5343511450381679,
+          "coverage": 0.13094981692870988,
+          "flipped_uar": 0.8783934509704237
+        },
+        "audio_abs_below_2": {
+          "precision": 0.22537207654145996,
+          "recall": 0.8091603053435115,
+          "coverage": 0.30389834158948953,
+          "flipped_uar": 0.7533340682137707
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.42379679144385024,
+          "recall": 0.806615776081425,
+          "coverage": 0.1611027353004523,
+          "flipped_uar": 0.8953833445573269
+        }
+      }
+    },
+    "parkinson": {
+      "observed_targets": 3479,
+      "audio_errors": 116,
+      "audio_error_prevalence": 0.03334291463064099,
+      "error_patient_prevalence": 0.03564547206165703,
+      "error_healthy_prevalence": 0.032363785333879555,
+      "errors_text_correct": 62,
+      "errors_video_correct": 105,
+      "errors_either_correct": 112,
+      "errors_both_correct": 55,
+      "errors_all_modalities_wrong": 4,
+      "correct_audio_agreement": {
+        "text": 2161,
+        "video": 3160,
+        "both": 2061
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.3409090909090909,
+          "recall": 0.9051724137931034,
+          "coverage": 0.08853118712273642,
+          "flipped_uar": 0.9561655059401885
+        },
+        "text_disagrees": {
+          "precision": 0.0490506329113924,
+          "recall": 0.5344827586206896,
+          "coverage": 0.3633227939062949,
+          "flipped_uar": 0.7028603363067822
+        },
+        "both_disagree": {
+          "precision": 0.34810126582278483,
+          "recall": 0.47413793103448276,
+          "coverage": 0.04541534923828686,
+          "flipped_uar": 0.9636385953196793
+        },
+        "either_disagrees": {
+          "precision": 0.07920792079207921,
+          "recall": 0.9655172413793104,
+          "coverage": 0.40643863179074446,
+          "flipped_uar": 0.6953872469272915
+        },
+        "audio_abs_below_1": {
+          "precision": 0.33516483516483514,
+          "recall": 0.5258620689655172,
+          "coverage": 0.052313883299798795,
+          "flipped_uar": 0.9514904343666601
+        },
+        "audio_abs_below_2": {
+          "precision": 0.2025586353944563,
+          "recall": 0.8189655172413793,
+          "coverage": 0.13480885311871227,
+          "flipped_uar": 0.8933424186524521
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.35826771653543305,
+          "recall": 0.7844827586206896,
+          "coverage": 0.07300948548433459,
+          "flipped_uar": 0.9554002394861704
+        }
+      }
+    }
+  },
+  "val/care/fold1": {
+    "depression": {
+      "observed_targets": 330,
+      "audio_errors": 39,
+      "audio_error_prevalence": 0.11818181818181818,
+      "error_patient_prevalence": 0.0625,
+      "error_healthy_prevalence": 0.136,
+      "errors_text_correct": 27,
+      "errors_video_correct": 21,
+      "errors_either_correct": 32,
+      "errors_both_correct": 16,
+      "errors_all_modalities_wrong": 7,
+      "correct_audio_agreement": {
+        "text": 215,
+        "video": 202,
+        "both": 156
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.19090909090909092,
+          "recall": 0.5384615384615384,
+          "coverage": 0.3333333333333333,
+          "flipped_uar": 0.5607500000000001
+        },
+        "text_disagrees": {
+          "precision": 0.2621359223300971,
+          "recall": 0.6923076923076923,
+          "coverage": 0.31212121212121213,
+          "flipped_uar": 0.7262500000000001
+        },
+        "both_disagree": {
+          "precision": 0.34782608695652173,
+          "recall": 0.41025641025641024,
+          "coverage": 0.1393939393939394,
+          "flipped_uar": 0.8089999999999999
+        },
+        "either_disagrees": {
+          "precision": 0.19161676646706588,
+          "recall": 0.8205128205128205,
+          "coverage": 0.5060606060606061,
+          "flipped_uar": 0.478
+        },
+        "audio_abs_below_1": {
+          "precision": 0.4090909090909091,
+          "recall": 0.46153846153846156,
+          "coverage": 0.13333333333333333,
+          "flipped_uar": 0.8805000000000001
+        },
+        "audio_abs_below_2": {
+          "precision": 0.26851851851851855,
+          "recall": 0.7435897435897436,
+          "coverage": 0.32727272727272727,
+          "flipped_uar": 0.7497499999999999
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.4262295081967213,
+          "recall": 0.6666666666666666,
+          "coverage": 0.18484848484848485,
+          "flipped_uar": 0.8572500000000001
+        }
+      }
+    },
+    "parkinson": {
+      "observed_targets": 330,
+      "audio_errors": 9,
+      "audio_error_prevalence": 0.02727272727272727,
+      "error_patient_prevalence": 0.15384615384615385,
+      "error_healthy_prevalence": 0.010309278350515464,
+      "errors_text_correct": 2,
+      "errors_video_correct": 3,
+      "errors_either_correct": 4,
+      "errors_both_correct": 1,
+      "errors_all_modalities_wrong": 5,
+      "correct_audio_agreement": {
+        "text": 225,
+        "video": 224,
+        "both": 168
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.03,
+          "recall": 0.3333333333333333,
+          "coverage": 0.30303030303030304,
+          "flipped_uar": 0.5343642611683849
+        },
+        "text_disagrees": {
+          "precision": 0.02040816326530612,
+          "recall": 0.2222222222222222,
+          "coverage": 0.296969696969697,
+          "flipped_uar": 0.5898757599788528
+        },
+        "both_disagree": {
+          "precision": 0.024390243902439025,
+          "recall": 0.1111111111111111,
+          "coverage": 0.12424242424242424,
+          "flipped_uar": 0.7065820777160983
+        },
+        "either_disagrees": {
+          "precision": 0.025477707006369428,
+          "recall": 0.4444444444444444,
+          "coverage": 0.47575757575757577,
+          "flipped_uar": 0.4176579434311393
+        },
+        "audio_abs_below_1": {
+          "precision": 0.13043478260869565,
+          "recall": 0.3333333333333333,
+          "coverage": 0.0696969696969697,
+          "flipped_uar": 0.8332011630980702
+        },
+        "audio_abs_below_2": {
+          "precision": 0.10144927536231885,
+          "recall": 0.7777777777777778,
+          "coverage": 0.20909090909090908,
+          "flipped_uar": 0.6790906687813905
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.075,
+          "recall": 0.3333333333333333,
+          "coverage": 0.12121212121212122,
+          "flipped_uar": 0.7262754427702881
+        }
+      }
+    }
+  },
+  "val/wsm/fold1": {
+    "depression": {
+      "observed_targets": 836,
+      "audio_errors": 211,
+      "audio_error_prevalence": 0.25239234449760767,
+      "error_patient_prevalence": 0.32047477744807124,
+      "error_healthy_prevalence": 0.20641282565130262,
+      "errors_text_correct": 108,
+      "errors_video_correct": 118,
+      "errors_either_correct": 166,
+      "errors_both_correct": 60,
+      "errors_all_modalities_wrong": 45,
+      "correct_audio_agreement": {
+        "text": 466,
+        "video": 493,
+        "both": 374
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.472,
+          "recall": 0.5592417061611374,
+          "coverage": 0.29904306220095694,
+          "flipped_uar": 0.708077876821893
+        },
+        "text_disagrees": {
+          "precision": 0.4044943820224719,
+          "recall": 0.5118483412322274,
+          "coverage": 0.319377990430622,
+          "flipped_uar": 0.6777471857661911
+        },
+        "both_disagree": {
+          "precision": 0.6,
+          "recall": 0.2843601895734597,
+          "coverage": 0.11961722488038277,
+          "flipped_uar": 0.7541879010246011
+        },
+        "either_disagrees": {
+          "precision": 0.3980815347721823,
+          "recall": 0.7867298578199052,
+          "coverage": 0.4988038277511962,
+          "flipped_uar": 0.631637161563483
+        },
+        "audio_abs_below_1": {
+          "precision": 0.4788732394366197,
+          "recall": 0.3222748815165877,
+          "coverage": 0.16985645933014354,
+          "flipped_uar": 0.7315075254366299
+        },
+        "audio_abs_below_2": {
+          "precision": 0.438871473354232,
+          "recall": 0.6635071090047393,
+          "coverage": 0.3815789473684211,
+          "flipped_uar": 0.6883262073107639
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.5336538461538461,
+          "recall": 0.5260663507109005,
+          "coverage": 0.24880382775119617,
+          "flipped_uar": 0.7501025790453311
+        }
+      }
+    },
+    "parkinson": {
+      "observed_targets": 536,
+      "audio_errors": 67,
+      "audio_error_prevalence": 0.125,
+      "error_patient_prevalence": 0.1111111111111111,
+      "error_healthy_prevalence": 0.134375,
+      "errors_text_correct": 35,
+      "errors_video_correct": 36,
+      "errors_either_correct": 50,
+      "errors_both_correct": 21,
+      "errors_all_modalities_wrong": 17,
+      "correct_audio_agreement": {
+        "text": 230,
+        "video": 311,
+        "both": 182
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.18556701030927836,
+          "recall": 0.5373134328358209,
+          "coverage": 0.3619402985074627,
+          "flipped_uar": 0.6700810185185185
+        },
+        "text_disagrees": {
+          "precision": 0.12773722627737227,
+          "recall": 0.5223880597014925,
+          "coverage": 0.5111940298507462,
+          "flipped_uar": 0.5502314814814815
+        },
+        "both_disagree": {
+          "precision": 0.16030534351145037,
+          "recall": 0.31343283582089554,
+          "coverage": 0.24440298507462688,
+          "flipped_uar": 0.7434606481481482
+        },
+        "either_disagrees": {
+          "precision": 0.14836795252225518,
+          "recall": 0.746268656716418,
+          "coverage": 0.628731343283582,
+          "flipped_uar": 0.47685185185185186
+        },
+        "audio_abs_below_1": {
+          "precision": 0.49122807017543857,
+          "recall": 0.417910447761194,
+          "coverage": 0.10634328358208955,
+          "flipped_uar": 0.8696759259259259
+        },
+        "audio_abs_below_2": {
+          "precision": 0.3821138211382114,
+          "recall": 0.7014925373134329,
+          "coverage": 0.2294776119402985,
+          "flipped_uar": 0.8131365740740741
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.4074074074074074,
+          "recall": 0.4925373134328358,
+          "coverage": 0.15111940298507462,
+          "flipped_uar": 0.8523148148148147
+        }
+      }
+    }
+  },
+  "train/joint/fold2": {
+    "depression": {
+      "observed_targets": 4670,
+      "audio_errors": 249,
+      "audio_error_prevalence": 0.053319057815845824,
+      "error_patient_prevalence": 0.059834123222748815,
+      "error_healthy_prevalence": 0.04963112005365526,
+      "errors_text_correct": 139,
+      "errors_video_correct": 247,
+      "errors_either_correct": 248,
+      "errors_both_correct": 138,
+      "errors_all_modalities_wrong": 1,
+      "correct_audio_agreement": {
+        "text": 3114,
+        "video": 4318,
+        "both": 3051
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.7057142857142857,
+          "recall": 0.9919678714859438,
+          "coverage": 0.07494646680942184,
+          "flipped_uar": 0.9823943661971831
+        },
+        "text_disagrees": {
+          "precision": 0.09612724757952974,
+          "recall": 0.5582329317269076,
+          "coverage": 0.30963597430406853,
+          "flipped_uar": 0.6980113302246338
+        },
+        "both_disagree": {
+          "precision": 0.7752808988764045,
+          "recall": 0.5542168674698795,
+          "coverage": 0.038115631691648826,
+          "flipped_uar": 0.9688973096080432
+        },
+        "either_disagrees": {
+          "precision": 0.15327564894932014,
+          "recall": 0.9959839357429718,
+          "coverage": 0.34646680942184155,
+          "flipped_uar": 0.7115083868137737
+        },
+        "audio_abs_below_1": {
+          "precision": 0.31756756756756754,
+          "recall": 0.5662650602409639,
+          "coverage": 0.09507494646680942,
+          "flipped_uar": 0.9097495716796832
+        },
+        "audio_abs_below_2": {
+          "precision": 0.2082139446036294,
+          "recall": 0.8755020080321285,
+          "coverage": 0.22419700214132762,
+          "flipped_uar": 0.8073434683932982
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.3833922261484099,
+          "recall": 0.8714859437751004,
+          "coverage": 0.12119914346895075,
+          "flipped_uar": 0.9186358276038538
+        }
+      }
+    },
+    "parkinson": {
+      "observed_targets": 3490,
+      "audio_errors": 72,
+      "audio_error_prevalence": 0.020630372492836675,
+      "error_patient_prevalence": 0.016314779270633396,
+      "error_healthy_prevalence": 0.02246732026143791,
+      "errors_text_correct": 42,
+      "errors_video_correct": 67,
+      "errors_either_correct": 70,
+      "errors_both_correct": 39,
+      "errors_all_modalities_wrong": 2,
+      "correct_audio_agreement": {
+        "text": 2260,
+        "video": 3381,
+        "both": 2238
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.6442307692307693,
+          "recall": 0.9305555555555556,
+          "coverage": 0.02979942693409742,
+          "flipped_uar": 0.991421568627451
+        },
+        "text_disagrees": {
+          "precision": 0.035,
+          "recall": 0.5833333333333334,
+          "coverage": 0.3438395415472779,
+          "flipped_uar": 0.7022333245518297
+        },
+        "both_disagree": {
+          "precision": 0.7222222222222222,
+          "recall": 0.5416666666666666,
+          "coverage": 0.015472779369627506,
+          "flipped_uar": 0.9882668918495101
+        },
+        "either_disagrees": {
+          "precision": 0.056,
+          "recall": 0.9722222222222222,
+          "coverage": 0.35816618911174786,
+          "flipped_uar": 0.7053880013297705
+        },
+        "audio_abs_below_1": {
+          "precision": 0.27611940298507465,
+          "recall": 0.5138888888888888,
+          "coverage": 0.038395415472779366,
+          "flipped_uar": 0.9672516559406872
+        },
+        "audio_abs_below_2": {
+          "precision": 0.1787878787878788,
+          "recall": 0.8194444444444444,
+          "coverage": 0.09455587392550144,
+          "flipped_uar": 0.9306939426442362
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.3473053892215569,
+          "recall": 0.8055555555555556,
+          "coverage": 0.04785100286532951,
+          "flipped_uar": 0.9723970682322833
+        }
+      }
+    }
+  },
+  "val/care/fold2": {
+    "depression": {
+      "observed_targets": 318,
+      "audio_errors": 46,
+      "audio_error_prevalence": 0.14465408805031446,
+      "error_patient_prevalence": 0.379746835443038,
+      "error_healthy_prevalence": 0.06694560669456066,
+      "errors_text_correct": 27,
+      "errors_video_correct": 38,
+      "errors_either_correct": 44,
+      "errors_both_correct": 21,
+      "errors_all_modalities_wrong": 2,
+      "correct_audio_agreement": {
+        "text": 199,
+        "video": 189,
+        "both": 149
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.3140495867768595,
+          "recall": 0.8260869565217391,
+          "coverage": 0.3805031446540881,
+          "flipped_uar": 0.7418304115248133
+        },
+        "text_disagrees": {
+          "precision": 0.27,
+          "recall": 0.5869565217391305,
+          "coverage": 0.31446540880503143,
+          "flipped_uar": 0.6677082781632329
+        },
+        "both_disagree": {
+          "precision": 0.3888888888888889,
+          "recall": 0.45652173913043476,
+          "coverage": 0.16981132075471697,
+          "flipped_uar": 0.7896827498543509
+        },
+        "either_disagrees": {
+          "precision": 0.2634730538922156,
+          "recall": 0.9565217391304348,
+          "coverage": 0.5251572327044025,
+          "flipped_uar": 0.6198559398336952
+        },
+        "audio_abs_below_1": {
+          "precision": 0.34210526315789475,
+          "recall": 0.2826086956521739,
+          "coverage": 0.11949685534591195,
+          "flipped_uar": 0.7303638578465124
+        },
+        "audio_abs_below_2": {
+          "precision": 0.2839506172839506,
+          "recall": 0.5,
+          "coverage": 0.25471698113207547,
+          "flipped_uar": 0.6610613844605688
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.46808510638297873,
+          "recall": 0.4782608695652174,
+          "coverage": 0.14779874213836477,
+          "flipped_uar": 0.7788517557332768
+        }
+      }
+    },
+    "parkinson": {
+      "observed_targets": 318,
+      "audio_errors": 25,
+      "audio_error_prevalence": 0.07861635220125786,
+      "error_patient_prevalence": 0.25806451612903225,
+      "error_healthy_prevalence": 0.059233449477351915,
+      "errors_text_correct": 17,
+      "errors_video_correct": 18,
+      "errors_either_correct": 22,
+      "errors_both_correct": 13,
+      "errors_all_modalities_wrong": 3,
+      "correct_audio_agreement": {
+        "text": 208,
+        "video": 248,
+        "both": 178
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.2857142857142857,
+          "recall": 0.72,
+          "coverage": 0.19811320754716982,
+          "flipped_uar": 0.6792177138361246
+        },
+        "text_disagrees": {
+          "precision": 0.16666666666666666,
+          "recall": 0.68,
+          "coverage": 0.32075471698113206,
+          "flipped_uar": 0.6653366303248286
+        },
+        "both_disagree": {
+          "precision": 0.4642857142857143,
+          "recall": 0.52,
+          "coverage": 0.0880503144654088,
+          "flipped_uar": 0.8090929526806789
+        },
+        "either_disagrees": {
+          "precision": 0.16058394160583941,
+          "recall": 0.88,
+          "coverage": 0.4308176100628931,
+          "flipped_uar": 0.5354613914802743
+        },
+        "audio_abs_below_1": {
+          "precision": 0.5217391304347826,
+          "recall": 0.48,
+          "coverage": 0.07232704402515723,
+          "flipped_uar": 0.8574800494548724
+        },
+        "audio_abs_below_2": {
+          "precision": 0.30158730158730157,
+          "recall": 0.76,
+          "coverage": 0.19811320754716982,
+          "flipped_uar": 0.7546363942902101
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.4857142857142857,
+          "recall": 0.68,
+          "coverage": 0.11006289308176101,
+          "flipped_uar": 0.8108351129594245
+        }
+      }
+    }
+  },
+  "val/wsm/fold2": {
+    "depression": {
+      "observed_targets": 821,
+      "audio_errors": 233,
+      "audio_error_prevalence": 0.2838002436053593,
+      "error_patient_prevalence": 0.32831325301204817,
+      "error_healthy_prevalence": 0.25357873210633947,
+      "errors_text_correct": 131,
+      "errors_video_correct": 121,
+      "errors_either_correct": 184,
+      "errors_both_correct": 68,
+      "errors_all_modalities_wrong": 49,
+      "correct_audio_agreement": {
+        "text": 408,
+        "video": 378,
+        "both": 267
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.36555891238670696,
+          "recall": 0.51931330472103,
+          "coverage": 0.40316686967113274,
+          "flipped_uar": 0.620953137704191
+        },
+        "text_disagrees": {
+          "precision": 0.4212218649517685,
+          "recall": 0.5622317596566524,
+          "coverage": 0.37880633373934225,
+          "flipped_uar": 0.6608858747874935
+        },
+        "both_disagree": {
+          "precision": 0.49635036496350365,
+          "recall": 0.2918454935622318,
+          "coverage": 0.1668696711327649,
+          "flipped_uar": 0.7177020967304801
+        },
+        "either_disagrees": {
+          "precision": 0.36435643564356435,
+          "recall": 0.7896995708154506,
+          "coverage": 0.6151035322777101,
+          "flipped_uar": 0.5641369157612043
+        },
+        "audio_abs_below_1": {
+          "precision": 0.425414364640884,
+          "recall": 0.33047210300429186,
+          "coverage": 0.220462850182704,
+          "flipped_uar": 0.6746772365535763
+        },
+        "audio_abs_below_2": {
+          "precision": 0.42165242165242167,
+          "recall": 0.6351931330472103,
+          "coverage": 0.42752740560292324,
+          "flipped_uar": 0.6416956168231207
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.48638132295719844,
+          "recall": 0.5364806866952789,
+          "coverage": 0.31303288672350793,
+          "flipped_uar": 0.707215364525587
+        }
+      }
+    },
+    "parkinson": {
+      "observed_targets": 537,
+      "audio_errors": 76,
+      "audio_error_prevalence": 0.14152700186219738,
+      "error_patient_prevalence": 0.045454545454545456,
+      "error_healthy_prevalence": 0.2082018927444795,
+      "errors_text_correct": 22,
+      "errors_video_correct": 42,
+      "errors_either_correct": 54,
+      "errors_both_correct": 10,
+      "errors_all_modalities_wrong": 22,
+      "correct_audio_agreement": {
+        "text": 256,
+        "video": 325,
+        "both": 185
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.23595505617977527,
+          "recall": 0.5526315789473685,
+          "coverage": 0.33147113594040967,
+          "flipped_uar": 0.6880484657298538
+        },
+        "text_disagrees": {
+          "precision": 0.09691629955947137,
+          "recall": 0.2894736842105263,
+          "coverage": 0.4227188081936685,
+          "flipped_uar": 0.5567106395182104
+        },
+        "both_disagree": {
+          "precision": 0.13333333333333333,
+          "recall": 0.13157894736842105,
+          "coverage": 0.13966480446927373,
+          "flipped_uar": 0.781552910811586
+        },
+        "either_disagrees": {
+          "precision": 0.16363636363636364,
+          "recall": 0.7105263157894737,
+          "coverage": 0.6145251396648045,
+          "flipped_uar": 0.46320619443647837
+        },
+        "audio_abs_below_1": {
+          "precision": 0.42857142857142855,
+          "recall": 0.3157894736842105,
+          "coverage": 0.1042830540037244,
+          "flipped_uar": 0.8591626039575566
+        },
+        "audio_abs_below_2": {
+          "precision": 0.4336283185840708,
+          "recall": 0.6447368421052632,
+          "coverage": 0.21042830540037244,
+          "flipped_uar": 0.8467307140808717
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.4025974025974026,
+          "recall": 0.40789473684210525,
+          "coverage": 0.14338919925512103,
+          "flipped_uar": 0.8481215944938343
+        }
+      }
+    }
+  },
+  "train/joint/fold3": {
+    "depression": {
+      "observed_targets": 4662,
+      "audio_errors": 233,
+      "audio_error_prevalence": 0.04997854997854998,
+      "error_patient_prevalence": 0.03023117960877297,
+      "error_healthy_prevalence": 0.0611764705882353,
+      "errors_text_correct": 99,
+      "errors_video_correct": 230,
+      "errors_either_correct": 230,
+      "errors_both_correct": 99,
+      "errors_all_modalities_wrong": 3,
+      "correct_audio_agreement": {
+        "text": 3055,
+        "video": 4334,
+        "both": 2995
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.7076923076923077,
+          "recall": 0.9871244635193133,
+          "coverage": 0.06971256971256971,
+          "flipped_uar": 0.9835294117647059
+        },
+        "text_disagrees": {
+          "precision": 0.06720977596741344,
+          "recall": 0.4248927038626609,
+          "coverage": 0.315958815958816,
+          "flipped_uar": 0.6880421214128805
+        },
+        "both_disagree": {
+          "precision": 0.7388059701492538,
+          "recall": 0.4248927038626609,
+          "coverage": 0.028743028743028743,
+          "flipped_uar": 0.9685170333693643
+        },
+        "either_disagrees": {
+          "precision": 0.13822115384615385,
+          "recall": 0.9871244635193133,
+          "coverage": 0.35692835692835695,
+          "flipped_uar": 0.703054499808222
+        },
+        "audio_abs_below_1": {
+          "precision": 0.36827195467422097,
+          "recall": 0.5579399141630901,
+          "coverage": 0.07571857571857572,
+          "flipped_uar": 0.9378960214791311
+        },
+        "audio_abs_below_2": {
+          "precision": 0.25,
+          "recall": 0.8240343347639485,
+          "coverage": 0.16473616473616473,
+          "flipped_uar": 0.8800062763694689
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.40552016985138006,
+          "recall": 0.8197424892703863,
+          "coverage": 0.10102960102960103,
+          "flipped_uar": 0.9390815579343771
+        }
+      }
+    },
+    "parkinson": {
+      "observed_targets": 3467,
+      "audio_errors": 16,
+      "audio_error_prevalence": 0.004614940871070089,
+      "error_patient_prevalence": 0.009813542688910697,
+      "error_healthy_prevalence": 0.0024509803921568627,
+      "errors_text_correct": 9,
+      "errors_video_correct": 15,
+      "errors_either_correct": 15,
+      "errors_both_correct": 9,
+      "errors_all_modalities_wrong": 1,
+      "correct_audio_agreement": {
+        "text": 2251,
+        "video": 3355,
+        "both": 2179
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.13513513513513514,
+          "recall": 0.9375,
+          "coverage": 0.032016152293048744,
+          "flipped_uar": 0.980187908496732
+        },
+        "text_disagrees": {
+          "precision": 0.007444168734491315,
+          "recall": 0.5625,
+          "coverage": 0.3487164695702336,
+          "flipped_uar": 0.6749907396717274
+        },
+        "both_disagree": {
+          "precision": 0.2727272727272727,
+          "recall": 0.5625,
+          "coverage": 0.00951831554658206,
+          "flipped_uar": 0.9928090143482974
+        },
+        "either_disagrees": {
+          "precision": 0.011655011655011656,
+          "recall": 0.9375,
+          "coverage": 0.3712143063167003,
+          "flipped_uar": 0.662369633820162
+        },
+        "audio_abs_below_1": {
+          "precision": 0.32,
+          "recall": 0.5,
+          "coverage": 0.007210845111047015,
+          "flipped_uar": 0.9914566456284837
+        },
+        "audio_abs_below_2": {
+          "precision": 0.14150943396226415,
+          "recall": 0.9375,
+          "coverage": 0.030573983270839343,
+          "flipped_uar": 0.9654555680630119
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.2641509433962264,
+          "recall": 0.875,
+          "coverage": 0.015286991635419672,
+          "flipped_uar": 0.9870429566985446
+        }
+      }
+    }
+  },
+  "val/care/fold3": {
+    "depression": {
+      "observed_targets": 314,
+      "audio_errors": 38,
+      "audio_error_prevalence": 0.12101910828025478,
+      "error_patient_prevalence": 0.11842105263157894,
+      "error_healthy_prevalence": 0.12184873949579832,
+      "errors_text_correct": 26,
+      "errors_video_correct": 26,
+      "errors_either_correct": 30,
+      "errors_both_correct": 22,
+      "errors_all_modalities_wrong": 8,
+      "correct_audio_agreement": {
+        "text": 166,
+        "video": 178,
+        "both": 116
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.20967741935483872,
+          "recall": 0.6842105263157895,
+          "coverage": 0.39490445859872614,
+          "flipped_uar": 0.6345643520566121
+        },
+        "text_disagrees": {
+          "precision": 0.19117647058823528,
+          "recall": 0.6842105263157895,
+          "coverage": 0.43312101910828027,
+          "flipped_uar": 0.5466607695709863
+        },
+        "both_disagree": {
+          "precision": 0.3142857142857143,
+          "recall": 0.5789473684210527,
+          "coverage": 0.2229299363057325,
+          "flipped_uar": 0.7625497567448032
+        },
+        "either_disagrees": {
+          "precision": 0.15789473684210525,
+          "recall": 0.7894736842105263,
+          "coverage": 0.6050955414012739,
+          "flipped_uar": 0.4186753648827952
+        },
+        "audio_abs_below_1": {
+          "precision": 0.3235294117647059,
+          "recall": 0.2894736842105263,
+          "coverage": 0.10828025477707007,
+          "flipped_uar": 0.8456988058381247
+        },
+        "audio_abs_below_2": {
+          "precision": 0.29850746268656714,
+          "recall": 0.5263157894736842,
+          "coverage": 0.21337579617834396,
+          "flipped_uar": 0.7962737726669615
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.375,
+          "recall": 0.39473684210526316,
+          "coverage": 0.12738853503184713,
+          "flipped_uar": 0.8319880583812473
+        }
+      }
+    },
+    "parkinson": {
+      "observed_targets": 314,
+      "audio_errors": 34,
+      "audio_error_prevalence": 0.10828025477707007,
+      "error_patient_prevalence": 0.78125,
+      "error_healthy_prevalence": 0.031914893617021274,
+      "errors_text_correct": 15,
+      "errors_video_correct": 15,
+      "errors_either_correct": 22,
+      "errors_both_correct": 8,
+      "errors_all_modalities_wrong": 12,
+      "correct_audio_agreement": {
+        "text": 222,
+        "video": 237,
+        "both": 188
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.25862068965517243,
+          "recall": 0.4411764705882353,
+          "coverage": 0.18471337579617833,
+          "flipped_uar": 0.6268838652482269
+        },
+        "text_disagrees": {
+          "precision": 0.2054794520547945,
+          "recall": 0.4411764705882353,
+          "coverage": 0.23248407643312102,
+          "flipped_uar": 0.586436170212766
+        },
+        "both_disagree": {
+          "precision": 0.47058823529411764,
+          "recall": 0.23529411764705882,
+          "coverage": 0.054140127388535034,
+          "flipped_uar": 0.6332003546099291
+        },
+        "either_disagrees": {
+          "precision": 0.19298245614035087,
+          "recall": 0.6470588235294118,
+          "coverage": 0.3630573248407643,
+          "flipped_uar": 0.5801196808510638
+        },
+        "audio_abs_below_1": {
+          "precision": 0.42857142857142855,
+          "recall": 0.08823529411764706,
+          "coverage": 0.022292993630573247,
+          "flipped_uar": 0.5639406028368794
+        },
+        "audio_abs_below_2": {
+          "precision": 0.4444444444444444,
+          "recall": 0.23529411764705882,
+          "coverage": 0.05732484076433121,
+          "flipped_uar": 0.5760195035460993
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.46153846153846156,
+          "recall": 0.17647058823529413,
+          "coverage": 0.041401273885350316,
+          "flipped_uar": 0.5639406028368794
+        }
+      }
+    }
+  },
+  "val/wsm/fold3": {
+    "depression": {
+      "observed_targets": 833,
+      "audio_errors": 235,
+      "audio_error_prevalence": 0.28211284513805523,
+      "error_patient_prevalence": 0.1488095238095238,
+      "error_healthy_prevalence": 0.3722334004024145,
+      "errors_text_correct": 51,
+      "errors_video_correct": 82,
+      "errors_either_correct": 107,
+      "errors_both_correct": 26,
+      "errors_all_modalities_wrong": 128,
+      "correct_audio_agreement": {
+        "text": 389,
+        "video": 367,
+        "both": 253
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.26198083067092653,
+          "recall": 0.34893617021276596,
+          "coverage": 0.375750300120048,
+          "flipped_uar": 0.5577632461435278
+        },
+        "text_disagrees": {
+          "precision": 0.19615384615384615,
+          "recall": 0.2170212765957447,
+          "coverage": 0.31212484993997597,
+          "flipped_uar": 0.544852448021462
+        },
+        "both_disagree": {
+          "precision": 0.21487603305785125,
+          "recall": 0.11063829787234042,
+          "coverage": 0.1452581032412965,
+          "flipped_uar": 0.6594567404426559
+        },
+        "either_disagrees": {
+          "precision": 0.23672566371681417,
+          "recall": 0.4553191489361702,
+          "coverage": 0.5426170468187275,
+          "flipped_uar": 0.443158953722334
+        },
+        "audio_abs_below_1": {
+          "precision": 0.5,
+          "recall": 0.2127659574468085,
+          "coverage": 0.12004801920768307,
+          "flipped_uar": 0.7414067739771966
+        },
+        "audio_abs_below_2": {
+          "precision": 0.4898989898989899,
+          "recall": 0.4127659574468085,
+          "coverage": 0.23769507803121248,
+          "flipped_uar": 0.7315979208584842
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.417910447761194,
+          "recall": 0.23829787234042554,
+          "coverage": 0.1608643457382953,
+          "flipped_uar": 0.7144533869885983
+        }
+      }
+    },
+    "parkinson": {
+      "observed_targets": 564,
+      "audio_errors": 41,
+      "audio_error_prevalence": 0.0726950354609929,
+      "error_patient_prevalence": 0.08264462809917356,
+      "error_healthy_prevalence": 0.06521739130434782,
+      "errors_text_correct": 20,
+      "errors_video_correct": 15,
+      "errors_either_correct": 25,
+      "errors_both_correct": 10,
+      "errors_all_modalities_wrong": 16,
+      "correct_audio_agreement": {
+        "text": 266,
+        "video": 308,
+        "both": 162
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.06521739130434782,
+          "recall": 0.36585365853658536,
+          "coverage": 0.4078014184397163,
+          "flipped_uar": 0.5703377650017967
+        },
+        "text_disagrees": {
+          "precision": 0.07220216606498195,
+          "recall": 0.4878048780487805,
+          "coverage": 0.49113475177304966,
+          "flipped_uar": 0.5246907242954674
+        },
+        "both_disagree": {
+          "precision": 0.08264462809917356,
+          "recall": 0.24390243902439024,
+          "coverage": 0.21453900709219859,
+          "flipped_uar": 0.7528104306760434
+        },
+        "either_disagrees": {
+          "precision": 0.06476683937823834,
+          "recall": 0.6097560975609756,
+          "coverage": 0.6843971631205674,
+          "flipped_uar": 0.3422180586212207
+        },
+        "audio_abs_below_1": {
+          "precision": 0.34285714285714286,
+          "recall": 0.2926829268292683,
+          "coverage": 0.06205673758865248,
+          "flipped_uar": 0.9059083209280838
+        },
+        "audio_abs_below_2": {
+          "precision": 0.25806451612903225,
+          "recall": 0.3902439024390244,
+          "coverage": 0.1099290780141844,
+          "flipped_uar": 0.8743519326523279
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.1590909090909091,
+          "recall": 0.17073170731707318,
+          "coverage": 0.07801418439716312,
+          "flipped_uar": 0.8733252913094811
+        }
+      }
+    }
+  },
+  "train/joint/fold4": {
+    "depression": {
+      "observed_targets": 4636,
+      "audio_errors": 167,
+      "audio_error_prevalence": 0.036022433132010354,
+      "error_patient_prevalence": 0.045211183819155266,
+      "error_healthy_prevalence": 0.030795262267343484,
+      "errors_text_correct": 76,
+      "errors_video_correct": 167,
+      "errors_either_correct": 167,
+      "errors_both_correct": 76,
+      "errors_all_modalities_wrong": 0,
+      "correct_audio_agreement": {
+        "text": 2936,
+        "video": 4379,
+        "both": 2889
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.6498054474708171,
+          "recall": 1.0,
+          "coverage": 0.05543572044866264,
+          "flipped_uar": 0.9836174382543628
+        },
+        "text_disagrees": {
+          "precision": 0.04723430702299565,
+          "recall": 0.4550898203592814,
+          "coverage": 0.3470664365832614,
+          "flipped_uar": 0.6569892830288957
+        },
+        "both_disagree": {
+          "precision": 0.6386554621848739,
+          "recall": 0.4550898203592814,
+          "coverage": 0.025668679896462467,
+          "flipped_uar": 0.9723253119617986
+        },
+        "either_disagrees": {
+          "precision": 0.09559244419004007,
+          "recall": 1.0,
+          "coverage": 0.3768334771354616,
+          "flipped_uar": 0.6682814093214597
+        },
+        "audio_abs_below_1": {
+          "precision": 0.2832369942196532,
+          "recall": 0.5868263473053892,
+          "coverage": 0.07463330457290768,
+          "flipped_uar": 0.9268700344549564
+        },
+        "audio_abs_below_2": {
+          "precision": 0.17548387096774193,
+          "recall": 0.8143712574850299,
+          "coverage": 0.1671699741156169,
+          "flipped_uar": 0.844058055041365
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.3140877598152425,
+          "recall": 0.8143712574850299,
+          "coverage": 0.09339948231233822,
+          "flipped_uar": 0.9274452903003712
+        }
+      }
+    },
+    "parkinson": {
+      "observed_targets": 3472,
+      "audio_errors": 34,
+      "audio_error_prevalence": 0.009792626728110598,
+      "error_patient_prevalence": 0.014450867052023121,
+      "error_healthy_prevalence": 0.0078060805258833195,
+      "errors_text_correct": 20,
+      "errors_video_correct": 33,
+      "errors_either_correct": 33,
+      "errors_both_correct": 20,
+      "errors_all_modalities_wrong": 1,
+      "correct_audio_agreement": {
+        "text": 1922,
+        "video": 3300,
+        "both": 1858
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.19298245614035087,
+          "recall": 0.9705882352941176,
+          "coverage": 0.04925115207373272,
+          "flipped_uar": 0.9714461791290058
+        },
+        "text_disagrees": {
+          "precision": 0.013020833333333334,
+          "recall": 0.5882352941176471,
+          "coverage": 0.4423963133640553,
+          "flipped_uar": 0.6459193221272816
+        },
+        "both_disagree": {
+          "precision": 0.2127659574468085,
+          "recall": 0.5882352941176471,
+          "coverage": 0.02707373271889401,
+          "flipped_uar": 0.981370216094094
+        },
+        "either_disagrees": {
+          "precision": 0.02045877247365158,
+          "recall": 0.9705882352941176,
+          "coverage": 0.464573732718894,
+          "flipped_uar": 0.6359952851621933
+        },
+        "audio_abs_below_1": {
+          "precision": 0.35294117647058826,
+          "recall": 0.5294117647058824,
+          "coverage": 0.0146889400921659,
+          "flipped_uar": 0.9846850890483723
+        },
+        "audio_abs_below_2": {
+          "precision": 0.18543046357615894,
+          "recall": 0.8235294117647058,
+          "coverage": 0.04349078341013825,
+          "flipped_uar": 0.9610681529963285
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.3253012048192771,
+          "recall": 0.7941176470588235,
+          "coverage": 0.02390552995391705,
+          "flipped_uar": 0.9848481610074364
+        }
+      }
+    }
+  },
+  "val/care/fold4": {
+    "depression": {
+      "observed_targets": 337,
+      "audio_errors": 32,
+      "audio_error_prevalence": 0.09495548961424333,
+      "error_patient_prevalence": 0.17073170731707318,
+      "error_healthy_prevalence": 0.07058823529411765,
+      "errors_text_correct": 19,
+      "errors_video_correct": 23,
+      "errors_either_correct": 27,
+      "errors_both_correct": 15,
+      "errors_all_modalities_wrong": 5,
+      "correct_audio_agreement": {
+        "text": 198,
+        "video": 228,
+        "both": 156
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.23,
+          "recall": 0.71875,
+          "coverage": 0.29673590504451036,
+          "flipped_uar": 0.6576279292204686
+        },
+        "text_disagrees": {
+          "precision": 0.15079365079365079,
+          "recall": 0.59375,
+          "coverage": 0.37388724035608306,
+          "flipped_uar": 0.6447393591582975
+        },
+        "both_disagree": {
+          "precision": 0.3,
+          "recall": 0.46875,
+          "coverage": 0.14836795252225518,
+          "flipped_uar": 0.7946197991391679
+        },
+        "either_disagrees": {
+          "precision": 0.1534090909090909,
+          "recall": 0.84375,
+          "coverage": 0.5222551928783383,
+          "flipped_uar": 0.5077474892395982
+        },
+        "audio_abs_below_1": {
+          "precision": 0.39473684210526316,
+          "recall": 0.46875,
+          "coverage": 0.11275964391691394,
+          "flipped_uar": 0.8512434241989479
+        },
+        "audio_abs_below_2": {
+          "precision": 0.30864197530864196,
+          "recall": 0.78125,
+          "coverage": 0.2403560830860534,
+          "flipped_uar": 0.7813247250119559
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.4,
+          "recall": 0.6875,
+          "coverage": 0.1632047477744807,
+          "flipped_uar": 0.8453610712577715
+        }
+      }
+    },
+    "parkinson": {
+      "observed_targets": 337,
+      "audio_errors": 23,
+      "audio_error_prevalence": 0.06824925816023739,
+      "error_patient_prevalence": 0.08823529411764706,
+      "error_healthy_prevalence": 0.066006600660066,
+      "errors_text_correct": 13,
+      "errors_video_correct": 14,
+      "errors_either_correct": 17,
+      "errors_both_correct": 10,
+      "errors_all_modalities_wrong": 6,
+      "correct_audio_agreement": {
+        "text": 206,
+        "video": 253,
+        "both": 175
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.18666666666666668,
+          "recall": 0.6086956521739131,
+          "coverage": 0.22255192878338279,
+          "flipped_uar": 0.6364298194525335
+        },
+        "text_disagrees": {
+          "precision": 0.10743801652892562,
+          "recall": 0.5652173913043478,
+          "coverage": 0.3590504451038576,
+          "flipped_uar": 0.5963890506697729
+        },
+        "both_disagree": {
+          "precision": 0.25,
+          "recall": 0.43478260869565216,
+          "coverage": 0.11869436201780416,
+          "flipped_uar": 0.7984857309260338
+        },
+        "either_disagrees": {
+          "precision": 0.10897435897435898,
+          "recall": 0.7391304347826086,
+          "coverage": 0.4629080118694362,
+          "flipped_uar": 0.4343331391962726
+        },
+        "audio_abs_below_1": {
+          "precision": 0.2631578947368421,
+          "recall": 0.21739130434782608,
+          "coverage": 0.05637982195845697,
+          "flipped_uar": 0.8558046981168705
+        },
+        "audio_abs_below_2": {
+          "precision": 0.2631578947368421,
+          "recall": 0.43478260869565216,
+          "coverage": 0.11275964391691394,
+          "flipped_uar": 0.801786060959037
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.4,
+          "recall": 0.34782608695652173,
+          "coverage": 0.05934718100890208,
+          "flipped_uar": 0.8509998058629392
+        }
+      }
+    }
+  },
+  "val/wsm/fold4": {
+    "depression": {
+      "observed_targets": 836,
+      "audio_errors": 157,
+      "audio_error_prevalence": 0.18779904306220097,
+      "error_patient_prevalence": 0.2619047619047619,
+      "error_healthy_prevalence": 0.138,
+      "errors_text_correct": 73,
+      "errors_video_correct": 90,
+      "errors_either_correct": 124,
+      "errors_both_correct": 39,
+      "errors_all_modalities_wrong": 33,
+      "correct_audio_agreement": {
+        "text": 463,
+        "video": 481,
+        "both": 339
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.3125,
+          "recall": 0.5732484076433121,
+          "coverage": 0.3444976076555024,
+          "flipped_uar": 0.6808214285714285
+        },
+        "text_disagrees": {
+          "precision": 0.25259515570934254,
+          "recall": 0.46496815286624205,
+          "coverage": 0.3456937799043062,
+          "flipped_uar": 0.6414285714285715
+        },
+        "both_disagree": {
+          "precision": 0.34513274336283184,
+          "recall": 0.2484076433121019,
+          "coverage": 0.13516746411483255,
+          "flipped_uar": 0.7621190476190476
+        },
+        "either_disagrees": {
+          "precision": 0.2672413793103448,
+          "recall": 0.7898089171974523,
+          "coverage": 0.5550239234449761,
+          "flipped_uar": 0.5601309523809523
+        },
+        "audio_abs_below_1": {
+          "precision": 0.46956521739130436,
+          "recall": 0.34394904458598724,
+          "coverage": 0.1375598086124402,
+          "flipped_uar": 0.7915833333333333
+        },
+        "audio_abs_below_2": {
+          "precision": 0.3925619834710744,
+          "recall": 0.6050955414012739,
+          "coverage": 0.2894736842105263,
+          "flipped_uar": 0.7363333333333333
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.5032679738562091,
+          "recall": 0.49044585987261147,
+          "coverage": 0.18301435406698566,
+          "flipped_uar": 0.8044642857142856
+        }
+      }
+    },
+    "parkinson": {
+      "observed_targets": 536,
+      "audio_errors": 53,
+      "audio_error_prevalence": 0.09888059701492537,
+      "error_patient_prevalence": 0.1493212669683258,
+      "error_healthy_prevalence": 0.06349206349206349,
+      "errors_text_correct": 33,
+      "errors_video_correct": 36,
+      "errors_either_correct": 44,
+      "errors_both_correct": 25,
+      "errors_all_modalities_wrong": 9,
+      "correct_audio_agreement": {
+        "text": 224,
+        "video": 294,
+        "both": 170
+      },
+      "rules": {
+        "video_disagrees": {
+          "precision": 0.16,
+          "recall": 0.6792452830188679,
+          "coverage": 0.4197761194029851,
+          "flipped_uar": 0.6473604826546002
+        },
+        "text_disagrees": {
+          "precision": 0.11301369863013698,
+          "recall": 0.6226415094339622,
+          "coverage": 0.5447761194029851,
+          "flipped_uar": 0.5416145945557711
+        },
+        "both_disagree": {
+          "precision": 0.15625,
+          "recall": 0.4716981132075472,
+          "coverage": 0.29850746268656714,
+          "flipped_uar": 0.7338432809021045
+        },
+        "either_disagrees": {
+          "precision": 0.12324929971988796,
+          "recall": 0.8301886792452831,
+          "coverage": 0.6660447761194029,
+          "flipped_uar": 0.4551317963082669
+        },
+        "audio_abs_below_1": {
+          "precision": 0.3333333333333333,
+          "recall": 0.18867924528301888,
+          "coverage": 0.055970149253731345,
+          "flipped_uar": 0.8750197514903397
+        },
+        "audio_abs_below_2": {
+          "precision": 0.35,
+          "recall": 0.5283018867924528,
+          "coverage": 0.14925373134328357,
+          "flipped_uar": 0.8507721037132802
+        },
+        "audio_abs_below_2_and_disagrees": {
+          "precision": 0.47058823529411764,
+          "recall": 0.4528301886792453,
+          "coverage": 0.09514925373134328,
+          "flipped_uar": 0.895582848524025
+        }
+      }
+    }
+  }
+}

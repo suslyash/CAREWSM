@@ -1,0 +1,5 @@
+configuration,overall_val_uar_mean,overall_val_uar_sd,fallback_count,selected_folds
+G1,0.8303484323618993,0.04013235495600933,2,"['epoch0', 'trained', 'trained', 'epoch0', 'trained']"
+G2,0.8304007976242304,0.03958734353736596,3,"['epoch0', 'epoch0', 'trained', 'epoch0', 'trained']"
+G3,0.8289996540024875,0.038111366905325676,3,"['epoch0', 'epoch0', 'trained', 'epoch0', 'trained']"
+G4,0.8301888079006584,0.040362474425342666,4,"['epoch0', 'epoch0', 'epoch0', 'epoch0', 'trained']"
