@@ -23,6 +23,8 @@ class ReliabilityAttentionFusion(nn.Module):
         self.disease_specific = disease_specific
         self.text_budget = text_budget
         self.video_budget = video_budget
+        self.suppress_text = False
+        self.suppress_video = False
         dims = {"audio": 64, "video": 128, "text": 64}
         if disease_specific:
             self.projections = nn.ModuleDict(
@@ -157,11 +159,16 @@ class ReliabilityAttentionFusion(nn.Module):
                             torch.cat((context, rel), dim=1)
                         )
                     )
-                    values.append(
+                    correction = (
                         budget
                         * gate
                         * torch.tanh(self.delta_heads[2 * branch + i](context))
                     )
+                    if (modality == "text" and self.suppress_text) or (
+                        modality == "video" and self.suppress_video
+                    ):
+                        correction = torch.zeros_like(correction)
+                    values.append(correction)
                     gates.append(gate)
                 branch_values.append(torch.cat(values, dim=1))
             text_delta, video_delta = branch_values
