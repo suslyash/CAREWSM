@@ -51,6 +51,7 @@ class CAREWSMTrimodalDataset(Dataset[dict[str, Any]]):
         representation_key="shared_features",
         extra_representation_keys=None,
         extra_logit_modalities=None,
+        representation_keys=None,
     ):
         self.records = tuple(records)
         if isinstance(sources, dict):
@@ -68,6 +69,10 @@ class CAREWSMTrimodalDataset(Dataset[dict[str, Any]]):
         }
         self.modalities = tuple(self.sources)
         self.representation_key = representation_key
+        self.representation_keys = {
+            modality: tuple(keys)
+            for modality, keys in (representation_keys or {}).items()
+        }
         self.extra_logit_modalities = tuple(extra_logit_modalities or ())
         self.extra_representation_keys = {
             modality: tuple(keys)
@@ -82,11 +87,18 @@ class CAREWSMTrimodalDataset(Dataset[dict[str, Any]]):
         inputs, lengths, paths = {}, {}, {}
         for modality in self.modalities:
             path = Path(record["artifact_paths"][modality])
-            values = load_pickle_array(path, self.representation_key)
-            inputs[modality] = torch.from_numpy(values)
-            lengths[modality] = int(values.shape[0])
-            paths[modality] = str(path)
+            keys = self.representation_keys.get(modality, (self.representation_key,))
+            for key in keys:
+                extra = load_pickle_array(path, key)
+                name = (
+                    modality if key == self.representation_key else f"{modality}_{key}"
+                )
+                inputs[name] = torch.from_numpy(extra)
+                lengths[name] = int(extra.shape[0])
+                paths[name] = str(path)
             for key in self.extra_representation_keys.get(modality, ()):
+                if key in keys:
+                    continue
                 extra = load_pickle_array(path, key)
                 inputs[f"{modality}_{key}"] = torch.from_numpy(extra)
                 lengths[f"{modality}_{key}"] = int(extra.shape[0])
@@ -123,7 +135,12 @@ class CAREWSMTrimodalDataset(Dataset[dict[str, Any]]):
             "observed_targets": observed,
             "masks": {
                 "sequence_mask": torch.ones(
-                    lengths[self.modalities[0]], dtype=torch.bool
+                    lengths[
+                        next(
+                            key for key in lengths if key.startswith(self.modalities[0])
+                        )
+                    ],
+                    dtype=torch.bool,
                 ),
                 "target_mask": observed,
                 "observed_targets": observed,

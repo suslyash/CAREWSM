@@ -1,0 +1,90 @@
+data:
+  name: carewsm_fusion
+  params:
+    care_root: /media/maxim/Databases/CARE
+    wsm_root: /media/maxim/Databases/WSM_NEW
+    manifest: reports/feature_audit/sample_feature_availability.csv
+    validity_manifest: logs/fusion/advanced/audit/availability.csv
+    fold: 1
+    modalities: &id001
+    - audio
+    - text
+    audio_source: audio_id2
+    video_source: video_4
+    text_source: text_id10
+    representation_keys:
+      audio:
+      - shared_features
+      - depression_features
+      - pd_features
+      text:
+      - shared_features
+      - depression_features
+      - pd_features
+    extra_logit_modalities: *id001
+    common_cohort: true
+    strict_test_split: true
+    batch_size: 32
+    num_workers: 8
+    shuffle_train: true
+model:
+  name: carewsm_disease_specific_audio_anchored_fusion
+  params:
+    modalities: *id001
+    dimensions:
+      audio: 64
+      video: 128
+      text: 64
+    use_shared_features: true
+    audio_anchor: true
+    reliability_gate: true
+    hidden_dim: 64
+    attention_heads: 4
+    dropout: 0.1
+loss:
+  name: carewsm_weighted_depression_parkinson_bce
+  params:
+    depression_pos_weight: 1.747422680412371
+    parkinson_pos_weight: 2.375234521575985
+metrics:
+- name: carewsm_masked_multitask_classification
+optimizer:
+  name: adamw_optimizer
+  params:
+    lr: 0.0001
+    weight_decay: 0.0
+seed: 5
+train:
+  params:
+    device: cuda
+    epochs: 50
+    grad_clip_norm: 1.0
+    mixed_precision: true
+experiment_info:
+  params:
+    experiment_name: fusion/av014
+    run_name: f3__fold1
+    include_time: false
+callbacks:
+- name: carewsm_validation_monitor
+  params: {}
+- name: checkpoint_callback
+  params:
+    filename_template: epoch={epoch}_{monitor}={value:.4f}.pt
+    log_path: logs
+    experiment_name: fusion/av014
+    run_name: f3__fold1
+    mode: max
+    monitor: val_mean_corpora_tasks/macro_recall
+    save_last: true
+    save_top_k: 1
+- name: early_stopping_callback
+  params:
+    min_delta: 0.0
+    mode: max
+    monitor: val_mean_corpora_tasks/macro_recall
+    patience: 7
+- name: carewsm_summary_callback
+  params:
+    filename: summary.txt
+logging: []

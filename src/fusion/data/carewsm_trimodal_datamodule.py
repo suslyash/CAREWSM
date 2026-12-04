@@ -59,6 +59,7 @@ class CAREWSMTrimodalDataModule(DataModule):
         strict_test_split: bool = False,
         extra_representation_keys: dict[str, list[str]] | None = None,
         extra_logit_modalities: list[str] | None = None,
+        representation_keys: dict[str, list[str]] | None = None,
     ) -> None:
         if fold not in FOLDS:
             raise ValueError("fold must be one of 0, 1, 2, 3, 4")
@@ -67,6 +68,7 @@ class CAREWSMTrimodalDataModule(DataModule):
         self.strict_test_split = bool(strict_test_split)
         self.extra_representation_keys = extra_representation_keys or {}
         self.extra_logit_modalities = tuple(extra_logit_modalities or ())
+        self.representation_keys = representation_keys or {}
         self.valid_sources = None
         if validity_manifest is not None:
             self.valid_sources = {
@@ -99,14 +101,25 @@ class CAREWSMTrimodalDataModule(DataModule):
                 representation_key=representation_key,
                 extra_representation_keys=self.extra_representation_keys,
                 extra_logit_modalities=self.extra_logit_modalities,
+                representation_keys=self.representation_keys,
             )
             for name, view in self.views.items()
         }
-        val_datasets = {"val_care": datasets["val_care"], "val_wsm": datasets["val_wsm"]}
-        test_datasets = {"test_care": datasets["test_care"], "test_wsm": datasets["test_wsm"]}
+        val_datasets = {
+            "val_care": datasets["val_care"],
+            "val_wsm": datasets["val_wsm"],
+        }
+        test_datasets = {
+            "test_care": datasets["test_care"],
+            "test_wsm": datasets["test_wsm"],
+        }
         super().__init__(
             train_dataset=datasets["train"],
-            val_dataset=val_datasets if self.strict_test_split else {**val_datasets, **test_datasets},
+            val_dataset=(
+                val_datasets
+                if self.strict_test_split
+                else {**val_datasets, **test_datasets}
+            ),
             test_dataset=test_datasets if self.strict_test_split else None,
             batch_size=batch_size,
             num_workers=num_workers,

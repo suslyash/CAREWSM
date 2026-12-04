@@ -1,0 +1,322 @@
+{
+  "text_id9/val_care/depression/fold0": {
+    "audio_uar": 0.8166107051155442,
+    "text_uar": 0.6582065968793205,
+    "audio_errors_corrected_by_text": 27,
+    "text_errors_corrected_by_audio": 114,
+    "shared_errors": 14,
+    "oracle_uar": 0.9593867272368162
+  },
+  "text_id9/val_care/parkinson/fold0": {
+    "audio_uar": 0.7973098330241187,
+    "text_uar": 0.5137600494743352,
+    "audio_errors_corrected_by_text": 26,
+    "text_errors_corrected_by_audio": 82,
+    "shared_errors": 22,
+    "oracle_uar": 0.8684291898577613
+  },
+  "text_id9/val_wsm/depression/fold0": {
+    "audio_uar": 0.7805359321995947,
+    "text_uar": 0.6458447621499983,
+    "audio_errors_corrected_by_text": 89,
+    "text_errors_corrected_by_audio": 212,
+    "shared_errors": 106,
+    "oracle_uar": 0.8851054063434132
+  },
+  "text_id9/val_wsm/parkinson/fold0": {
+    "audio_uar": 0.907705088265836,
+    "text_uar": 0.5635306334371755,
+    "audio_errors_corrected_by_text": 27,
+    "text_errors_corrected_by_audio": 239,
+    "shared_errors": 25,
+    "oracle_uar": 0.9590654205607476
+  },
+  "text_id9/val_care/depression/fold1": {
+    "audio_uar": 0.9007499999999999,
+    "text_uar": 0.7262500000000001,
+    "audio_errors_corrected_by_text": 27,
+    "text_errors_corrected_by_audio": 76,
+    "shared_errors": 12,
+    "oracle_uar": 0.97175
+  },
+  "text_id9/val_care/parkinson/fold1": {
+    "audio_uar": 0.9179222839016654,
+    "text_uar": 0.5898757599788528,
+    "audio_errors_corrected_by_text": 2,
+    "text_errors_corrected_by_audio": 96,
+    "shared_errors": 7,
+    "oracle_uar": 0.9324610097805974
+  },
+  "text_id9/val_wsm/depression/fold1": {
+    "audio_uar": 0.7365561984503131,
+    "text_uar": 0.6777471857661911,
+    "audio_errors_corrected_by_text": 108,
+    "text_errors_corrected_by_audio": 159,
+    "shared_errors": 103,
+    "oracle_uar": 0.8722281357968162
+  },
+  "text_id9/val_wsm/parkinson/fold1": {
+    "audio_uar": 0.8772569444444445,
+    "text_uar": 0.5502314814814815,
+    "audio_errors_corrected_by_text": 35,
+    "text_errors_corrected_by_audio": 239,
+    "shared_errors": 32,
+    "oracle_uar": 0.946238425925926
+  },
+  "text_id9/val_care/depression/fold2": {
+    "audio_uar": 0.7766537789312007,
+    "text_uar": 0.6677082781632329,
+    "audio_errors_corrected_by_text": 27,
+    "text_errors_corrected_by_audio": 73,
+    "shared_errors": 19,
+    "oracle_uar": 0.9178804088766485
+  },
+  "text_id9/val_care/parkinson/fold2": {
+    "audio_uar": 0.8413510171968079,
+    "text_uar": 0.6653366303248286,
+    "audio_errors_corrected_by_text": 17,
+    "text_errors_corrected_by_audio": 85,
+    "shared_errors": 8,
+    "oracle_uar": 0.9429021018320782
+  },
+  "text_id9/val_wsm/depression/fold2": {
+    "audio_uar": 0.7090540074408062,
+    "text_uar": 0.6608858747874935,
+    "audio_errors_corrected_by_text": 131,
+    "text_errors_corrected_by_audio": 180,
+    "shared_errors": 102,
+    "oracle_uar": 0.8739467070736935
+  },
+  "text_id9/val_wsm/parkinson/fold2": {
+    "audio_uar": 0.8731717809004875,
+    "text_uar": 0.5567106395182104,
+    "audio_errors_corrected_by_text": 22,
+    "text_errors_corrected_by_audio": 205,
+    "shared_errors": 54,
+    "oracle_uar": 0.9127401778032693
+  },
+  "text_id9/val_care/depression/fold3": {
+    "audio_uar": 0.8798651039363113,
+    "text_uar": 0.5466607695709863,
+    "audio_errors_corrected_by_text": 26,
+    "text_errors_corrected_by_audio": 110,
+    "shared_errors": 12,
+    "oracle_uar": 0.9523993808049536
+  },
+  "text_id9/val_care/parkinson/fold3": {
+    "audio_uar": 0.5934175531914894,
+    "text_uar": 0.586436170212766,
+    "audio_errors_corrected_by_text": 15,
+    "text_errors_corrected_by_audio": 58,
+    "shared_errors": 19,
+    "oracle_uar": 0.7446808510638299
+  },
+  "text_id9/val_wsm/depression/fold3": {
+    "audio_uar": 0.7394785378940308,
+    "text_uar": 0.544852448021462,
+    "audio_errors_corrected_by_text": 51,
+    "text_errors_corrected_by_audio": 209,
+    "shared_errors": 184,
+    "oracle_uar": 0.8023558014755199
+  },
+  "text_id9/val_wsm/parkinson/fold3": {
+    "audio_uar": 0.9260689902982393,
+    "text_uar": 0.5246907242954674,
+    "audio_errors_corrected_by_text": 20,
+    "text_errors_corrected_by_audio": 257,
+    "shared_errors": 21,
+    "oracle_uar": 0.9632847389764385
+  },
+  "text_id9/val_care/depression/fold4": {
+    "audio_uar": 0.8793400286944046,
+    "text_uar": 0.6447393591582975,
+    "audio_errors_corrected_by_text": 19,
+    "text_errors_corrected_by_audio": 107,
+    "shared_errors": 13,
+    "oracle_uar": 0.9538259206121473
+  },
+  "text_id9/val_care/parkinson/fold4": {
+    "audio_uar": 0.9228790526111434,
+    "text_uar": 0.5963890506697729,
+    "audio_errors_corrected_by_text": 13,
+    "text_errors_corrected_by_audio": 108,
+    "shared_errors": 10,
+    "oracle_uar": 0.9573869151621044
+  },
+  "text_id9/val_wsm/depression/fold4": {
+    "audio_uar": 0.8000476190476191,
+    "text_uar": 0.6414285714285715,
+    "audio_errors_corrected_by_text": 73,
+    "text_errors_corrected_by_audio": 216,
+    "shared_errors": 84,
+    "oracle_uar": 0.8930595238095238
+  },
+  "text_id9/val_wsm/parkinson/fold4": {
+    "audio_uar": 0.8935933347698053,
+    "text_uar": 0.5416145945557711,
+    "audio_errors_corrected_by_text": 33,
+    "text_errors_corrected_by_audio": 259,
+    "shared_errors": 20,
+    "oracle_uar": 0.964878258995906
+  },
+  "text_id10/val_care/depression/fold0": {
+    "audio_uar": 0.8166107051155442,
+    "text_uar": 0.6484544736322339,
+    "audio_errors_corrected_by_text": 27,
+    "text_errors_corrected_by_audio": 111,
+    "shared_errors": 14,
+    "oracle_uar": 0.9593867272368162
+  },
+  "text_id10/val_care/parkinson/fold0": {
+    "audio_uar": 0.7973098330241187,
+    "text_uar": 0.5810142238713667,
+    "audio_errors_corrected_by_text": 34,
+    "text_errors_corrected_by_audio": 90,
+    "shared_errors": 14,
+    "oracle_uar": 0.9358379715522572
+  },
+  "text_id10/val_wsm/depression/fold0": {
+    "audio_uar": 0.7805359321995947,
+    "text_uar": 0.6399530905386192,
+    "audio_errors_corrected_by_text": 88,
+    "text_errors_corrected_by_audio": 222,
+    "shared_errors": 107,
+    "oracle_uar": 0.8864712665554573
+  },
+  "text_id10/val_wsm/parkinson/fold0": {
+    "audio_uar": 0.907705088265836,
+    "text_uar": 0.5176116303219107,
+    "audio_errors_corrected_by_text": 20,
+    "text_errors_corrected_by_audio": 273,
+    "shared_errors": 32,
+    "oracle_uar": 0.9481619937694704
+  },
+  "text_id10/val_care/depression/fold1": {
+    "audio_uar": 0.9007499999999999,
+    "text_uar": 0.70425,
+    "audio_errors_corrected_by_text": 21,
+    "text_errors_corrected_by_audio": 81,
+    "shared_errors": 18,
+    "oracle_uar": 0.9597500000000001
+  },
+  "text_id10/val_care/parkinson/fold1": {
+    "audio_uar": 0.9179222839016654,
+    "text_uar": 0.6222574676182924,
+    "audio_errors_corrected_by_text": 4,
+    "text_errors_corrected_by_audio": 105,
+    "shared_errors": 5,
+    "oracle_uar": 0.9469997356595294
+  },
+  "text_id10/val_wsm/depression/fold1": {
+    "audio_uar": 0.7365561984503131,
+    "text_uar": 0.6791357195102371,
+    "audio_errors_corrected_by_text": 108,
+    "text_errors_corrected_by_audio": 148,
+    "shared_errors": 103,
+    "oracle_uar": 0.8703014337279902
+  },
+  "text_id10/val_wsm/parkinson/fold1": {
+    "audio_uar": 0.8772569444444445,
+    "text_uar": 0.5494212962962963,
+    "audio_errors_corrected_by_text": 40,
+    "text_errors_corrected_by_audio": 245,
+    "shared_errors": 27,
+    "oracle_uar": 0.9555555555555556
+  },
+  "text_id10/val_care/depression/fold2": {
+    "audio_uar": 0.7766537789312007,
+    "text_uar": 0.6720512684709496,
+    "audio_errors_corrected_by_text": 27,
+    "text_errors_corrected_by_audio": 77,
+    "shared_errors": 19,
+    "oracle_uar": 0.922117472591494
+  },
+  "text_id10/val_care/parkinson/fold2": {
+    "audio_uar": 0.8413510171968079,
+    "text_uar": 0.7023715859278408,
+    "audio_errors_corrected_by_text": 18,
+    "text_errors_corrected_by_audio": 73,
+    "shared_errors": 7,
+    "oracle_uar": 0.9590311340901427
+  },
+  "text_id10/val_wsm/depression/fold2": {
+    "audio_uar": 0.7090540074408062,
+    "text_uar": 0.6601959987188015,
+    "audio_errors_corrected_by_text": 130,
+    "text_errors_corrected_by_audio": 174,
+    "shared_errors": 103,
+    "oracle_uar": 0.8709900953507281
+  },
+  "text_id10/val_wsm/parkinson/fold2": {
+    "audio_uar": 0.8731717809004875,
+    "text_uar": 0.47460567823343847,
+    "audio_errors_corrected_by_text": 22,
+    "text_errors_corrected_by_audio": 250,
+    "shared_errors": 54,
+    "oracle_uar": 0.9148264984227129
+  },
+  "text_id10/val_care/depression/fold3": {
+    "audio_uar": 0.8798651039363113,
+    "text_uar": 0.5456656346749226,
+    "audio_errors_corrected_by_text": 23,
+    "text_errors_corrected_by_audio": 116,
+    "shared_errors": 15,
+    "oracle_uar": 0.9416187527642637
+  },
+  "text_id10/val_care/parkinson/fold3": {
+    "audio_uar": 0.5934175531914894,
+    "text_uar": 0.6041666666666667,
+    "audio_errors_corrected_by_text": 16,
+    "text_errors_corrected_by_audio": 49,
+    "shared_errors": 18,
+    "oracle_uar": 0.7603058510638299
+  },
+  "text_id10/val_wsm/depression/fold3": {
+    "audio_uar": 0.7394785378940308,
+    "text_uar": 0.553508551307847,
+    "audio_errors_corrected_by_text": 50,
+    "text_errors_corrected_by_audio": 197,
+    "shared_errors": 185,
+    "oracle_uar": 0.7994215291750503
+  },
+  "text_id10/val_wsm/parkinson/fold3": {
+    "audio_uar": 0.9260689902982393,
+    "text_uar": 0.5422719572917202,
+    "audio_errors_corrected_by_text": 22,
+    "text_errors_corrected_by_audio": 249,
+    "shared_errors": 19,
+    "oracle_uar": 0.9669036497099739
+  },
+  "text_id10/val_care/depression/fold4": {
+    "audio_uar": 0.8793400286944046,
+    "text_uar": 0.640363462458154,
+    "audio_errors_corrected_by_text": 17,
+    "text_errors_corrected_by_audio": 122,
+    "shared_errors": 15,
+    "oracle_uar": 0.9623146819703491
+  },
+  "text_id10/val_care/parkinson/fold4": {
+    "audio_uar": 0.9228790526111434,
+    "text_uar": 0.6814696175499904,
+    "audio_errors_corrected_by_text": 13,
+    "text_errors_corrected_by_audio": 96,
+    "shared_errors": 10,
+    "oracle_uar": 0.9573869151621044
+  },
+  "text_id10/val_wsm/depression/fold4": {
+    "audio_uar": 0.8000476190476191,
+    "text_uar": 0.6492142857142857,
+    "audio_errors_corrected_by_text": 75,
+    "text_errors_corrected_by_audio": 219,
+    "shared_errors": 82,
+    "oracle_uar": 0.8979880952380952
+  },
+  "text_id10/val_wsm/parkinson/fold4": {
+    "audio_uar": 0.8935933347698053,
+    "text_uar": 0.5273288802700568,
+    "audio_errors_corrected_by_text": 35,
+    "text_errors_corrected_by_audio": 270,
+    "shared_errors": 18,
+    "oracle_uar": 0.9687280040221217
+  }
+}

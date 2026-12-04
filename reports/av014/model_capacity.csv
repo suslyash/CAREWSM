@@ -1,0 +1,8 @@
+configuration,modalities,use_shared_features,audio_anchor,parameters
+F1,AV,True,True,171658
+F2,AT,True,True,158986
+F3,AT,True,True,158986
+F4,AVT,True,True,250448
+F5,AVT,True,True,250448
+F6,AVT,True,False,250448
+F7,AVT,False,True,208784
