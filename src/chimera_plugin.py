@@ -19,6 +19,7 @@ def register() -> None:
         "fusion.models.feature_anchored_m2",
         "fusion.models.av015_models",
         "fusion.models.at012_control",
+        "fusion.models.av016_models",
         "fusion.models.logit_fusion",
         "audio.data.carewsm_audio_datamodule",
         "audio.models.carewsm_audio_models",
@@ -33,6 +34,7 @@ def register() -> None:
         "audio.callbacks.carewsm_feature_extraction_callback",
         "audio.callbacks.carewsm_validation_monitor_callback",
         "audio.callbacks.carewsm_stageg_mtl_callback",
+        "audio.callbacks.av016_epoch0_callback",
     )
     for module in modules:
         try:

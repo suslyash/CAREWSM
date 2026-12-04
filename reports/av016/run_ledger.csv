@@ -1,0 +1,16 @@
+configuration,fold,status,test_evaluated,config
+H1,0,COMPLETED,NO,configs/fusion/av016/h1__fold0.yaml
+H1,1,COMPLETED,NO,configs/fusion/av016/h1__fold1.yaml
+H1,2,COMPLETED,NO,configs/fusion/av016/h1__fold2.yaml
+H1,3,COMPLETED,NO,configs/fusion/av016/h1__fold3.yaml
+H1,4,COMPLETED,NO,configs/fusion/av016/h1__fold4.yaml
+H2,0,COMPLETED,NO,configs/fusion/av016/h2__fold0.yaml
+H2,1,COMPLETED,NO,configs/fusion/av016/h2__fold1.yaml
+H2,2,COMPLETED,NO,configs/fusion/av016/h2__fold2.yaml
+H2,3,COMPLETED,NO,configs/fusion/av016/h2__fold3.yaml
+H2,4,COMPLETED,NO,configs/fusion/av016/h2__fold4.yaml
+H3,0,COMPLETED,NO,configs/fusion/av016/h3__fold0.yaml
+H3,1,COMPLETED,NO,configs/fusion/av016/h3__fold1.yaml
+H3,2,COMPLETED,NO,configs/fusion/av016/h3__fold2.yaml
+H3,3,COMPLETED,NO,configs/fusion/av016/h3__fold3.yaml
+H3,4,COMPLETED,NO,configs/fusion/av016/h3__fold4.yaml

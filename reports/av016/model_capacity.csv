@@ -1,0 +1,3 @@
+model,total_parameters,active_parameters,inactive_parameters,notes
+AV-016 H1/H2/H3,34244,34244,0,"All instantiated projections, attention, queries, normalization, residual and gate heads are used in forward."
+AV-012 FeatureAnchoredM2,29956,29956,0,Original Audio+Video two-token architecture.

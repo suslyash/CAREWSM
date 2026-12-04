@@ -1,0 +1,1682 @@
+[
+  {
+    "configuration": "H1",
+    "fold": 0,
+    "corpus": "val_care",
+    "audio_baseline": {
+      "depression": 0.8166107051155442,
+      "parkinson": 0.7973098330241187,
+      "overall_uar": 0.8069602690698314
+    },
+    "fusion": {
+      "depression": 0.8166107051155442,
+      "parkinson": 0.7973098330241187,
+      "overall_uar": 0.8069602690698314
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 47,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 47,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 76,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 84,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 101,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 299,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H1",
+    "fold": 0,
+    "corpus": "val_wsm",
+    "audio_baseline": {
+      "depression": 0.7805359321995947,
+      "parkinson": 0.907705088265836,
+      "overall_uar": 0.8441205102327154
+    },
+    "fusion": {
+      "depression": 0.7805359321995947,
+      "parkinson": 0.907705088265836,
+      "overall_uar": 0.8441205102327154
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 64,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 94,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 186,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 204,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 197,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 658,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H1",
+    "fold": 1,
+    "corpus": "val_care",
+    "audio_baseline": {
+      "depression": 0.9007499999999999,
+      "parkinson": 0.9179222839016654,
+      "overall_uar": 0.9093361419508327
+    },
+    "fusion": {
+      "depression": 0.9007499999999999,
+      "parkinson": 0.9179222839016654,
+      "overall_uar": 0.9093361419508327
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 28,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 39,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 110,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 138,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 157,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 188,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H1",
+    "fold": 1,
+    "corpus": "val_wsm",
+    "audio_baseline": {
+      "depression": 0.7365561984503131,
+      "parkinson": 0.8772569444444445,
+      "overall_uar": 0.8069065714473788
+    },
+    "fusion": {
+      "depression": 0.7365561984503131,
+      "parkinson": 0.8772569444444445,
+      "overall_uar": 0.8069065714473788
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 104,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 95,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 243,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 269,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 346,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 315,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H1",
+    "fold": 2,
+    "corpus": "val_care",
+    "audio_baseline": {
+      "depression": 0.7766537789312007,
+      "parkinson": 0.8413510171968079,
+      "overall_uar": 0.8090023980640043
+    },
+    "fusion": {
+      "depression": 0.7766537789312007,
+      "parkinson": 0.8413510171968079,
+      "overall_uar": 0.8090023980640043
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 26,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 35,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 83,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 80,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 118,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 294,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H1",
+    "fold": 2,
+    "corpus": "val_wsm",
+    "audio_baseline": {
+      "depression": 0.7090540074408062,
+      "parkinson": 0.8731717809004875,
+      "overall_uar": 0.7911128941706469
+    },
+    "fusion": {
+      "depression": 0.7090540074408062,
+      "parkinson": 0.8731717809004875,
+      "overall_uar": 0.7911128941706469
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 120,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 117,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 227,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 224,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 228,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 442,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H1",
+    "fold": 3,
+    "corpus": "val_care",
+    "audio_baseline": {
+      "depression": 0.8798651039363113,
+      "parkinson": 0.5934175531914894,
+      "overall_uar": 0.7366413285639004
+    },
+    "fusion": {
+      "depression": 0.8798651039363113,
+      "parkinson": 0.5934175531914894,
+      "overall_uar": 0.7366413285639004
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 15,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 26,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 44,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 51,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 46,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 446,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H1",
+    "fold": 3,
+    "corpus": "val_wsm",
+    "audio_baseline": {
+      "depression": 0.7394785378940308,
+      "parkinson": 0.9260689902982393,
+      "overall_uar": 0.832773764096135
+    },
+    "fusion": {
+      "depression": 0.7394785378940308,
+      "parkinson": 0.9260689902982393,
+      "overall_uar": 0.832773764096135
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 71,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 64,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 125,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 157,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 192,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 788,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H1",
+    "fold": 4,
+    "corpus": "val_care",
+    "audio_baseline": {
+      "depression": 0.8793400286944046,
+      "parkinson": 0.9228790526111434,
+      "overall_uar": 0.901109540652774
+    },
+    "fusion": {
+      "depression": 0.9054758488761359,
+      "parkinson": 0.9278295476606484,
+      "overall_uar": 0.9166526982683921
+    },
+    "corrected": 16,
+    "damaged": 6,
+    "changed": 22,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 30,
+        "corrected": 11,
+        "damaged": 2
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 27,
+        "corrected": 2,
+        "damaged": 1
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 62,
+        "corrected": 3,
+        "damaged": 3
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 70,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 90,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 395,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H1",
+    "fold": 4,
+    "corpus": "val_wsm",
+    "audio_baseline": {
+      "depression": 0.8000476190476191,
+      "parkinson": 0.8935933347698053,
+      "overall_uar": 0.8468204769087122
+    },
+    "fusion": {
+      "depression": 0.803047619047619,
+      "parkinson": 0.8922430510665804,
+      "overall_uar": 0.8476453350570997
+    },
+    "corrected": 30,
+    "damaged": 27,
+    "changed": 57,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 74,
+        "corrected": 14,
+        "damaged": 15
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 71,
+        "corrected": 11,
+        "damaged": 9
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 177,
+        "corrected": 5,
+        "damaged": 3
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 189,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 220,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 641,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H2",
+    "fold": 0,
+    "corpus": "val_care",
+    "audio_baseline": {
+      "depression": 0.8166107051155442,
+      "parkinson": 0.7973098330241187,
+      "overall_uar": 0.8069602690698314
+    },
+    "fusion": {
+      "depression": 0.8166107051155442,
+      "parkinson": 0.7973098330241187,
+      "overall_uar": 0.8069602690698314
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 47,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 47,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 76,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 84,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 101,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 299,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H2",
+    "fold": 0,
+    "corpus": "val_wsm",
+    "audio_baseline": {
+      "depression": 0.7805359321995947,
+      "parkinson": 0.907705088265836,
+      "overall_uar": 0.8441205102327154
+    },
+    "fusion": {
+      "depression": 0.7805359321995947,
+      "parkinson": 0.907705088265836,
+      "overall_uar": 0.8441205102327154
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 64,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 94,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 186,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 204,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 197,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 658,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H2",
+    "fold": 1,
+    "corpus": "val_care",
+    "audio_baseline": {
+      "depression": 0.9007499999999999,
+      "parkinson": 0.9179222839016654,
+      "overall_uar": 0.9093361419508327
+    },
+    "fusion": {
+      "depression": 0.9007499999999999,
+      "parkinson": 0.9179222839016654,
+      "overall_uar": 0.9093361419508327
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 28,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 39,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 110,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 138,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 157,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 188,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H2",
+    "fold": 1,
+    "corpus": "val_wsm",
+    "audio_baseline": {
+      "depression": 0.7365561984503131,
+      "parkinson": 0.8772569444444445,
+      "overall_uar": 0.8069065714473788
+    },
+    "fusion": {
+      "depression": 0.7365561984503131,
+      "parkinson": 0.8772569444444445,
+      "overall_uar": 0.8069065714473788
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 104,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 95,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 243,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 269,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 346,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 315,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H2",
+    "fold": 2,
+    "corpus": "val_care",
+    "audio_baseline": {
+      "depression": 0.7766537789312007,
+      "parkinson": 0.8413510171968079,
+      "overall_uar": 0.8090023980640043
+    },
+    "fusion": {
+      "depression": 0.7766537789312007,
+      "parkinson": 0.8413510171968079,
+      "overall_uar": 0.8090023980640043
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 26,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 35,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 83,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 80,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 118,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 294,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H2",
+    "fold": 2,
+    "corpus": "val_wsm",
+    "audio_baseline": {
+      "depression": 0.7090540074408062,
+      "parkinson": 0.8731717809004875,
+      "overall_uar": 0.7911128941706469
+    },
+    "fusion": {
+      "depression": 0.7090540074408062,
+      "parkinson": 0.8731717809004875,
+      "overall_uar": 0.7911128941706469
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 120,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 117,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 227,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 224,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 228,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 442,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H2",
+    "fold": 3,
+    "corpus": "val_care",
+    "audio_baseline": {
+      "depression": 0.8798651039363113,
+      "parkinson": 0.5934175531914894,
+      "overall_uar": 0.7366413285639004
+    },
+    "fusion": {
+      "depression": 0.8798651039363113,
+      "parkinson": 0.5934175531914894,
+      "overall_uar": 0.7366413285639004
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 15,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 26,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 44,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 51,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 46,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 446,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H2",
+    "fold": 3,
+    "corpus": "val_wsm",
+    "audio_baseline": {
+      "depression": 0.7394785378940308,
+      "parkinson": 0.9260689902982393,
+      "overall_uar": 0.832773764096135
+    },
+    "fusion": {
+      "depression": 0.7394785378940308,
+      "parkinson": 0.9260689902982393,
+      "overall_uar": 0.832773764096135
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 71,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 64,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 125,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 157,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 192,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 788,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H2",
+    "fold": 4,
+    "corpus": "val_care",
+    "audio_baseline": {
+      "depression": 0.8793400286944046,
+      "parkinson": 0.9228790526111434,
+      "overall_uar": 0.901109540652774
+    },
+    "fusion": {
+      "depression": 0.9074366331898613,
+      "parkinson": 0.9278295476606484,
+      "overall_uar": 0.9176330904252549
+    },
+    "corrected": 13,
+    "damaged": 2,
+    "changed": 15,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 30,
+        "corrected": 11,
+        "damaged": 2
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 27,
+        "corrected": 2,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 62,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 70,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 90,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 395,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H2",
+    "fold": 4,
+    "corpus": "val_wsm",
+    "audio_baseline": {
+      "depression": 0.8000476190476191,
+      "parkinson": 0.8935933347698053,
+      "overall_uar": 0.8468204769087122
+    },
+    "fusion": {
+      "depression": 0.8015595238095239,
+      "parkinson": 0.8929181929181929,
+      "overall_uar": 0.8472388583638584
+    },
+    "corrected": 21,
+    "damaged": 19,
+    "changed": 40,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 74,
+        "corrected": 14,
+        "damaged": 13
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 71,
+        "corrected": 6,
+        "damaged": 6
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 177,
+        "corrected": 1,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 189,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 220,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 641,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H3",
+    "fold": 0,
+    "corpus": "val_care",
+    "audio_baseline": {
+      "depression": 0.8166107051155442,
+      "parkinson": 0.7973098330241187,
+      "overall_uar": 0.8069602690698314
+    },
+    "fusion": {
+      "depression": 0.8166107051155442,
+      "parkinson": 0.7973098330241187,
+      "overall_uar": 0.8069602690698314
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 47,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 47,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 76,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 84,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 101,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 299,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H3",
+    "fold": 0,
+    "corpus": "val_wsm",
+    "audio_baseline": {
+      "depression": 0.7805359321995947,
+      "parkinson": 0.907705088265836,
+      "overall_uar": 0.8441205102327154
+    },
+    "fusion": {
+      "depression": 0.7805359321995947,
+      "parkinson": 0.907705088265836,
+      "overall_uar": 0.8441205102327154
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 64,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 94,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 186,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 204,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 197,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 658,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H3",
+    "fold": 1,
+    "corpus": "val_care",
+    "audio_baseline": {
+      "depression": 0.9007499999999999,
+      "parkinson": 0.9179222839016654,
+      "overall_uar": 0.9093361419508327
+    },
+    "fusion": {
+      "depression": 0.9007499999999999,
+      "parkinson": 0.9179222839016654,
+      "overall_uar": 0.9093361419508327
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 28,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 39,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 110,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 138,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 157,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 188,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H3",
+    "fold": 1,
+    "corpus": "val_wsm",
+    "audio_baseline": {
+      "depression": 0.7365561984503131,
+      "parkinson": 0.8772569444444445,
+      "overall_uar": 0.8069065714473788
+    },
+    "fusion": {
+      "depression": 0.7365561984503131,
+      "parkinson": 0.8772569444444445,
+      "overall_uar": 0.8069065714473788
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 104,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 95,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 243,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 269,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 346,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 315,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H3",
+    "fold": 2,
+    "corpus": "val_care",
+    "audio_baseline": {
+      "depression": 0.7766537789312007,
+      "parkinson": 0.8413510171968079,
+      "overall_uar": 0.8090023980640043
+    },
+    "fusion": {
+      "depression": 0.7766537789312007,
+      "parkinson": 0.8413510171968079,
+      "overall_uar": 0.8090023980640043
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 26,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 35,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 83,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 80,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 118,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 294,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H3",
+    "fold": 2,
+    "corpus": "val_wsm",
+    "audio_baseline": {
+      "depression": 0.7090540074408062,
+      "parkinson": 0.8731717809004875,
+      "overall_uar": 0.7911128941706469
+    },
+    "fusion": {
+      "depression": 0.7090540074408062,
+      "parkinson": 0.8731717809004875,
+      "overall_uar": 0.7911128941706469
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 120,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 117,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 227,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 224,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 228,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 442,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H3",
+    "fold": 3,
+    "corpus": "val_care",
+    "audio_baseline": {
+      "depression": 0.8798651039363113,
+      "parkinson": 0.5934175531914894,
+      "overall_uar": 0.7366413285639004
+    },
+    "fusion": {
+      "depression": 0.8798651039363113,
+      "parkinson": 0.5934175531914894,
+      "overall_uar": 0.7366413285639004
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 15,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 26,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 44,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 51,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 46,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 446,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H3",
+    "fold": 3,
+    "corpus": "val_wsm",
+    "audio_baseline": {
+      "depression": 0.7394785378940308,
+      "parkinson": 0.9260689902982393,
+      "overall_uar": 0.832773764096135
+    },
+    "fusion": {
+      "depression": 0.7394785378940308,
+      "parkinson": 0.9260689902982393,
+      "overall_uar": 0.832773764096135
+    },
+    "corrected": 0,
+    "damaged": 0,
+    "changed": 0,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 71,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 64,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 125,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 157,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 192,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 788,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H3",
+    "fold": 4,
+    "corpus": "val_care",
+    "audio_baseline": {
+      "depression": 0.8793400286944046,
+      "parkinson": 0.9228790526111434,
+      "overall_uar": 0.901109540652774
+    },
+    "fusion": {
+      "depression": 0.9074366331898613,
+      "parkinson": 0.9278295476606484,
+      "overall_uar": 0.9176330904252549
+    },
+    "corrected": 13,
+    "damaged": 2,
+    "changed": 15,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 30,
+        "corrected": 11,
+        "damaged": 2
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 27,
+        "corrected": 2,
+        "damaged": 0
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 62,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 70,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 90,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 395,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  },
+  {
+    "configuration": "H3",
+    "fold": 4,
+    "corpus": "val_wsm",
+    "audio_baseline": {
+      "depression": 0.8000476190476191,
+      "parkinson": 0.8935933347698053,
+      "overall_uar": 0.8468204769087122
+    },
+    "fusion": {
+      "depression": 0.8020714285714285,
+      "parkinson": 0.8929181929181929,
+      "overall_uar": 0.8474948107448107
+    },
+    "corrected": 20,
+    "damaged": 17,
+    "changed": 37,
+    "intervals": [
+      {
+        "interval": "[0, 0.5)",
+        "observed": 74,
+        "corrected": 14,
+        "damaged": 12
+      },
+      {
+        "interval": "[0.5, 1)",
+        "observed": 71,
+        "corrected": 5,
+        "damaged": 5
+      },
+      {
+        "interval": "[1, 2)",
+        "observed": 177,
+        "corrected": 1,
+        "damaged": 0
+      },
+      {
+        "interval": "[2, 3)",
+        "observed": 189,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[3, 4)",
+        "observed": 220,
+        "corrected": 0,
+        "damaged": 0
+      },
+      {
+        "interval": "[4, inf)",
+        "observed": 641,
+        "corrected": 0,
+        "damaged": 0
+      }
+    ]
+  }
+]

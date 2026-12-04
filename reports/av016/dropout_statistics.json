@@ -1,0 +1,170 @@
+[
+  {
+    "configuration": "H1",
+    "fold": 0,
+    "samples": 54384,
+    "audio_dropped": 0,
+    "video_dropped": 0,
+    "text_dropped": 0,
+    "audio_rate": 0.0,
+    "video_rate": 0.0,
+    "text_rate": 0.0,
+    "status": "derived_zero_probability"
+  },
+  {
+    "configuration": "H1",
+    "fold": 1,
+    "samples": 54608,
+    "audio_dropped": 0,
+    "video_dropped": 0,
+    "text_dropped": 0,
+    "audio_rate": 0.0,
+    "video_rate": 0.0,
+    "text_rate": 0.0,
+    "status": "derived_zero_probability"
+  },
+  {
+    "configuration": "H1",
+    "fold": 2,
+    "samples": 61668,
+    "audio_dropped": 0,
+    "video_dropped": 0,
+    "text_dropped": 0,
+    "audio_rate": 0.0,
+    "video_rate": 0.0,
+    "text_rate": 0.0,
+    "status": "derived_zero_probability"
+  },
+  {
+    "configuration": "H1",
+    "fold": 3,
+    "samples": 54536,
+    "audio_dropped": 0,
+    "video_dropped": 0,
+    "text_dropped": 0,
+    "audio_rate": 0.0,
+    "video_rate": 0.0,
+    "text_rate": 0.0
+  },
+  {
+    "configuration": "H1",
+    "fold": 4,
+    "samples": 61371,
+    "audio_dropped": 0,
+    "video_dropped": 0,
+    "text_dropped": 0,
+    "audio_rate": 0.0,
+    "video_rate": 0.0,
+    "text_rate": 0.0
+  },
+  {
+    "configuration": "H2",
+    "fold": 0,
+    "samples": 54384,
+    "audio_dropped": 0,
+    "video_dropped": 27285,
+    "text_dropped": 0,
+    "audio_rate": 0.0,
+    "video_rate": 0.5017100617828774,
+    "text_rate": 0.0
+  },
+  {
+    "configuration": "H2",
+    "fold": 1,
+    "samples": 54608,
+    "audio_dropped": 0,
+    "video_dropped": 27383,
+    "text_dropped": 0,
+    "audio_rate": 0.0,
+    "video_rate": 0.5014466744799296,
+    "text_rate": 0.0
+  },
+  {
+    "configuration": "H2",
+    "fold": 2,
+    "samples": 68520,
+    "audio_dropped": 0,
+    "video_dropped": 34299,
+    "text_dropped": 0,
+    "audio_rate": 0.0,
+    "video_rate": 0.500569176882662,
+    "text_rate": 0.0
+  },
+  {
+    "configuration": "H2",
+    "fold": 3,
+    "samples": 54536,
+    "audio_dropped": 0,
+    "video_dropped": 27345,
+    "text_dropped": 0,
+    "audio_rate": 0.0,
+    "video_rate": 0.5014119113979757,
+    "text_rate": 0.0
+  },
+  {
+    "configuration": "H2",
+    "fold": 4,
+    "samples": 61371,
+    "audio_dropped": 0,
+    "video_dropped": 30714,
+    "text_dropped": 0,
+    "audio_rate": 0.0,
+    "video_rate": 0.5004643887177983,
+    "text_rate": 0.0
+  },
+  {
+    "configuration": "H3",
+    "fold": 0,
+    "samples": 61182,
+    "audio_dropped": 15263,
+    "video_dropped": 30631,
+    "text_dropped": 0,
+    "audio_rate": 0.24946879801248734,
+    "video_rate": 0.5006537870615541,
+    "text_rate": 0.0
+  },
+  {
+    "configuration": "H3",
+    "fold": 1,
+    "samples": 54608,
+    "audio_dropped": 13559,
+    "video_dropped": 27383,
+    "text_dropped": 0,
+    "audio_rate": 0.24829695282742456,
+    "video_rate": 0.5014466744799296,
+    "text_rate": 0.0
+  },
+  {
+    "configuration": "H3",
+    "fold": 2,
+    "samples": 68520,
+    "audio_dropped": 17033,
+    "video_dropped": 34299,
+    "text_dropped": 0,
+    "audio_rate": 0.24858435493286632,
+    "video_rate": 0.500569176882662,
+    "text_rate": 0.0
+  },
+  {
+    "configuration": "H3",
+    "fold": 3,
+    "samples": 54536,
+    "audio_dropped": 13538,
+    "video_dropped": 27345,
+    "text_dropped": 0,
+    "audio_rate": 0.24823969488044595,
+    "video_rate": 0.5014119113979757,
+    "text_rate": 0.0
+  },
+  {
+    "configuration": "H3",
+    "fold": 4,
+    "samples": 61371,
+    "audio_dropped": 15302,
+    "video_dropped": 30714,
+    "text_dropped": 0,
+    "audio_rate": 0.2493360056052533,
+    "video_rate": 0.5004643887177983,
+    "text_rate": 0.0
+  }
+]

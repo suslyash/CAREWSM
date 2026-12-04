@@ -1,0 +1,16 @@
+{
+  "selected_configuration": "H3",
+  "selected_validation_uar": 0.8302053877595444,
+  "stored_audio_validation_reference": 0.8285,
+  "av012_validation_reference": 0.8346,
+  "criteria": {
+    "selected_exceeds_stored_audio": true,
+    "selected_exceeds_av012": false,
+    "text_permutation_decreases": true,
+    "video_permutation_decreases": true,
+    "text_suppression_decreases": false,
+    "video_suppression_decreases": true
+  },
+  "decision": "STOP_BEFORE_TEST",
+  "reason": "Mandatory numerical Validation criteria 1 and 2 fail; no TEST evaluation authorized."
+}
