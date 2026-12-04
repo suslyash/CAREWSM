@@ -1,0 +1,602 @@
+[
+  {
+    "configuration": "G1",
+    "fold": 0,
+    "views": {
+      "val_care": {
+        "depression": {
+          "audio_uar": 0.8166107051155442,
+          "epoch0_uar": 0.8166107051155442,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.7973098330241187,
+          "epoch0_uar": 0.7973098330241187,
+          "initialization_max_abs_error": 0.0
+        }
+      },
+      "val_wsm": {
+        "depression": {
+          "audio_uar": 0.7805359321995947,
+          "epoch0_uar": 0.7805359321995947,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.907705088265836,
+          "epoch0_uar": 0.907705088265836,
+          "initialization_max_abs_error": 0.0
+        }
+      }
+    }
+  },
+  {
+    "configuration": "G1",
+    "fold": 1,
+    "views": {
+      "val_care": {
+        "depression": {
+          "audio_uar": 0.9007499999999999,
+          "epoch0_uar": 0.9007499999999999,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.9179222839016654,
+          "epoch0_uar": 0.9179222839016654,
+          "initialization_max_abs_error": 0.0
+        }
+      },
+      "val_wsm": {
+        "depression": {
+          "audio_uar": 0.7365561984503131,
+          "epoch0_uar": 0.7365561984503131,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.8772569444444445,
+          "epoch0_uar": 0.8772569444444445,
+          "initialization_max_abs_error": 0.0
+        }
+      }
+    }
+  },
+  {
+    "configuration": "G1",
+    "fold": 2,
+    "views": {
+      "val_care": {
+        "depression": {
+          "audio_uar": 0.7766537789312007,
+          "epoch0_uar": 0.7766537789312007,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.8413510171968079,
+          "epoch0_uar": 0.8413510171968079,
+          "initialization_max_abs_error": 0.0
+        }
+      },
+      "val_wsm": {
+        "depression": {
+          "audio_uar": 0.7090540074408062,
+          "epoch0_uar": 0.7090540074408062,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.8731717809004875,
+          "epoch0_uar": 0.8731717809004875,
+          "initialization_max_abs_error": 0.0
+        }
+      }
+    }
+  },
+  {
+    "configuration": "G1",
+    "fold": 3,
+    "views": {
+      "val_care": {
+        "depression": {
+          "audio_uar": 0.8798651039363113,
+          "epoch0_uar": 0.8798651039363113,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.5934175531914894,
+          "epoch0_uar": 0.5934175531914894,
+          "initialization_max_abs_error": 0.0
+        }
+      },
+      "val_wsm": {
+        "depression": {
+          "audio_uar": 0.7394785378940308,
+          "epoch0_uar": 0.7394785378940308,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.9260689902982393,
+          "epoch0_uar": 0.9260689902982393,
+          "initialization_max_abs_error": 0.0
+        }
+      }
+    }
+  },
+  {
+    "configuration": "G1",
+    "fold": 4,
+    "views": {
+      "val_care": {
+        "depression": {
+          "audio_uar": 0.8793400286944046,
+          "epoch0_uar": 0.8793400286944046,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.9228790526111434,
+          "epoch0_uar": 0.9228790526111434,
+          "initialization_max_abs_error": 0.0
+        }
+      },
+      "val_wsm": {
+        "depression": {
+          "audio_uar": 0.8000476190476191,
+          "epoch0_uar": 0.8000476190476191,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.8935933347698053,
+          "epoch0_uar": 0.8935933347698053,
+          "initialization_max_abs_error": 0.0
+        }
+      }
+    }
+  },
+  {
+    "configuration": "G2",
+    "fold": 0,
+    "views": {
+      "val_care": {
+        "depression": {
+          "audio_uar": 0.8166107051155442,
+          "epoch0_uar": 0.8166107051155442,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.7973098330241187,
+          "epoch0_uar": 0.7973098330241187,
+          "initialization_max_abs_error": 0.0
+        }
+      },
+      "val_wsm": {
+        "depression": {
+          "audio_uar": 0.7805359321995947,
+          "epoch0_uar": 0.7805359321995947,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.907705088265836,
+          "epoch0_uar": 0.907705088265836,
+          "initialization_max_abs_error": 0.0
+        }
+      }
+    }
+  },
+  {
+    "configuration": "G2",
+    "fold": 1,
+    "views": {
+      "val_care": {
+        "depression": {
+          "audio_uar": 0.9007499999999999,
+          "epoch0_uar": 0.9007499999999999,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.9179222839016654,
+          "epoch0_uar": 0.9179222839016654,
+          "initialization_max_abs_error": 0.0
+        }
+      },
+      "val_wsm": {
+        "depression": {
+          "audio_uar": 0.7365561984503131,
+          "epoch0_uar": 0.7365561984503131,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.8772569444444445,
+          "epoch0_uar": 0.8772569444444445,
+          "initialization_max_abs_error": 0.0
+        }
+      }
+    }
+  },
+  {
+    "configuration": "G2",
+    "fold": 2,
+    "views": {
+      "val_care": {
+        "depression": {
+          "audio_uar": 0.7766537789312007,
+          "epoch0_uar": 0.7766537789312007,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.8413510171968079,
+          "epoch0_uar": 0.8413510171968079,
+          "initialization_max_abs_error": 0.0
+        }
+      },
+      "val_wsm": {
+        "depression": {
+          "audio_uar": 0.7090540074408062,
+          "epoch0_uar": 0.7090540074408062,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.8731717809004875,
+          "epoch0_uar": 0.8731717809004875,
+          "initialization_max_abs_error": 0.0
+        }
+      }
+    }
+  },
+  {
+    "configuration": "G2",
+    "fold": 3,
+    "views": {
+      "val_care": {
+        "depression": {
+          "audio_uar": 0.8798651039363113,
+          "epoch0_uar": 0.8798651039363113,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.5934175531914894,
+          "epoch0_uar": 0.5934175531914894,
+          "initialization_max_abs_error": 0.0
+        }
+      },
+      "val_wsm": {
+        "depression": {
+          "audio_uar": 0.7394785378940308,
+          "epoch0_uar": 0.7394785378940308,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.9260689902982393,
+          "epoch0_uar": 0.9260689902982393,
+          "initialization_max_abs_error": 0.0
+        }
+      }
+    }
+  },
+  {
+    "configuration": "G2",
+    "fold": 4,
+    "views": {
+      "val_care": {
+        "depression": {
+          "audio_uar": 0.8793400286944046,
+          "epoch0_uar": 0.8793400286944046,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.9228790526111434,
+          "epoch0_uar": 0.9228790526111434,
+          "initialization_max_abs_error": 0.0
+        }
+      },
+      "val_wsm": {
+        "depression": {
+          "audio_uar": 0.8000476190476191,
+          "epoch0_uar": 0.8000476190476191,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.8935933347698053,
+          "epoch0_uar": 0.8935933347698053,
+          "initialization_max_abs_error": 0.0
+        }
+      }
+    }
+  },
+  {
+    "configuration": "G3",
+    "fold": 0,
+    "views": {
+      "val_care": {
+        "depression": {
+          "audio_uar": 0.8166107051155442,
+          "epoch0_uar": 0.8166107051155442,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.7973098330241187,
+          "epoch0_uar": 0.7973098330241187,
+          "initialization_max_abs_error": 0.0
+        }
+      },
+      "val_wsm": {
+        "depression": {
+          "audio_uar": 0.7805359321995947,
+          "epoch0_uar": 0.7805359321995947,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.907705088265836,
+          "epoch0_uar": 0.907705088265836,
+          "initialization_max_abs_error": 0.0
+        }
+      }
+    }
+  },
+  {
+    "configuration": "G3",
+    "fold": 1,
+    "views": {
+      "val_care": {
+        "depression": {
+          "audio_uar": 0.9007499999999999,
+          "epoch0_uar": 0.9007499999999999,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.9179222839016654,
+          "epoch0_uar": 0.9179222839016654,
+          "initialization_max_abs_error": 0.0
+        }
+      },
+      "val_wsm": {
+        "depression": {
+          "audio_uar": 0.7365561984503131,
+          "epoch0_uar": 0.7365561984503131,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.8772569444444445,
+          "epoch0_uar": 0.8772569444444445,
+          "initialization_max_abs_error": 0.0
+        }
+      }
+    }
+  },
+  {
+    "configuration": "G3",
+    "fold": 2,
+    "views": {
+      "val_care": {
+        "depression": {
+          "audio_uar": 0.7766537789312007,
+          "epoch0_uar": 0.7766537789312007,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.8413510171968079,
+          "epoch0_uar": 0.8413510171968079,
+          "initialization_max_abs_error": 0.0
+        }
+      },
+      "val_wsm": {
+        "depression": {
+          "audio_uar": 0.7090540074408062,
+          "epoch0_uar": 0.7090540074408062,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.8731717809004875,
+          "epoch0_uar": 0.8731717809004875,
+          "initialization_max_abs_error": 0.0
+        }
+      }
+    }
+  },
+  {
+    "configuration": "G3",
+    "fold": 3,
+    "views": {
+      "val_care": {
+        "depression": {
+          "audio_uar": 0.8798651039363113,
+          "epoch0_uar": 0.8798651039363113,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.5934175531914894,
+          "epoch0_uar": 0.5934175531914894,
+          "initialization_max_abs_error": 0.0
+        }
+      },
+      "val_wsm": {
+        "depression": {
+          "audio_uar": 0.7394785378940308,
+          "epoch0_uar": 0.7394785378940308,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.9260689902982393,
+          "epoch0_uar": 0.9260689902982393,
+          "initialization_max_abs_error": 0.0
+        }
+      }
+    }
+  },
+  {
+    "configuration": "G3",
+    "fold": 4,
+    "views": {
+      "val_care": {
+        "depression": {
+          "audio_uar": 0.8793400286944046,
+          "epoch0_uar": 0.8793400286944046,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.9228790526111434,
+          "epoch0_uar": 0.9228790526111434,
+          "initialization_max_abs_error": 0.0
+        }
+      },
+      "val_wsm": {
+        "depression": {
+          "audio_uar": 0.8000476190476191,
+          "epoch0_uar": 0.8000476190476191,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.8935933347698053,
+          "epoch0_uar": 0.8935933347698053,
+          "initialization_max_abs_error": 0.0
+        }
+      }
+    }
+  },
+  {
+    "configuration": "G4",
+    "fold": 0,
+    "views": {
+      "val_care": {
+        "depression": {
+          "audio_uar": 0.8166107051155442,
+          "epoch0_uar": 0.8166107051155442,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.7973098330241187,
+          "epoch0_uar": 0.7973098330241187,
+          "initialization_max_abs_error": 0.0
+        }
+      },
+      "val_wsm": {
+        "depression": {
+          "audio_uar": 0.7805359321995947,
+          "epoch0_uar": 0.7805359321995947,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.907705088265836,
+          "epoch0_uar": 0.907705088265836,
+          "initialization_max_abs_error": 0.0
+        }
+      }
+    }
+  },
+  {
+    "configuration": "G4",
+    "fold": 1,
+    "views": {
+      "val_care": {
+        "depression": {
+          "audio_uar": 0.9007499999999999,
+          "epoch0_uar": 0.9007499999999999,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.9179222839016654,
+          "epoch0_uar": 0.9179222839016654,
+          "initialization_max_abs_error": 0.0
+        }
+      },
+      "val_wsm": {
+        "depression": {
+          "audio_uar": 0.7365561984503131,
+          "epoch0_uar": 0.7365561984503131,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.8772569444444445,
+          "epoch0_uar": 0.8772569444444445,
+          "initialization_max_abs_error": 0.0
+        }
+      }
+    }
+  },
+  {
+    "configuration": "G4",
+    "fold": 2,
+    "views": {
+      "val_care": {
+        "depression": {
+          "audio_uar": 0.7766537789312007,
+          "epoch0_uar": 0.7766537789312007,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.8413510171968079,
+          "epoch0_uar": 0.8413510171968079,
+          "initialization_max_abs_error": 0.0
+        }
+      },
+      "val_wsm": {
+        "depression": {
+          "audio_uar": 0.7090540074408062,
+          "epoch0_uar": 0.7090540074408062,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.8731717809004875,
+          "epoch0_uar": 0.8731717809004875,
+          "initialization_max_abs_error": 0.0
+        }
+      }
+    }
+  },
+  {
+    "configuration": "G4",
+    "fold": 3,
+    "views": {
+      "val_care": {
+        "depression": {
+          "audio_uar": 0.8798651039363113,
+          "epoch0_uar": 0.8798651039363113,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.5934175531914894,
+          "epoch0_uar": 0.5934175531914894,
+          "initialization_max_abs_error": 0.0
+        }
+      },
+      "val_wsm": {
+        "depression": {
+          "audio_uar": 0.7394785378940308,
+          "epoch0_uar": 0.7394785378940308,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.9260689902982393,
+          "epoch0_uar": 0.9260689902982393,
+          "initialization_max_abs_error": 0.0
+        }
+      }
+    }
+  },
+  {
+    "configuration": "G4",
+    "fold": 4,
+    "views": {
+      "val_care": {
+        "depression": {
+          "audio_uar": 0.8793400286944046,
+          "epoch0_uar": 0.8793400286944046,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.9228790526111434,
+          "epoch0_uar": 0.9228790526111434,
+          "initialization_max_abs_error": 0.0
+        }
+      },
+      "val_wsm": {
+        "depression": {
+          "audio_uar": 0.8000476190476191,
+          "epoch0_uar": 0.8000476190476191,
+          "initialization_max_abs_error": 0.0
+        },
+        "parkinson": {
+          "audio_uar": 0.8935933347698053,
+          "epoch0_uar": 0.8935933347698053,
+          "initialization_max_abs_error": 0.0
+        }
+      }
+    }
+  }
+]
