@@ -1,0 +1,16 @@
+{
+  "fold_records": 10,
+  "configs": [
+    "AT1",
+    "VT1"
+  ],
+  "test_care_counts": [
+    304
+  ],
+  "test_wsm_counts": [
+    1341
+  ],
+  "checkpoint_kind": "best_trained",
+  "selection_source": "historical Validation only",
+  "mtl001_interrupted": false
+}
