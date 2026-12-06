@@ -82,10 +82,19 @@ class CAREWSMTrimodalDataModule(DataModule):
         if any(modality not in FAMILIES for modality in self.modalities):
             raise ValueError(f"unsupported modality in {self.modalities}")
         selected = {"audio": audio_source, "video": video_source, "text": text_source}
+        self.selected_sources = selected
         self.sources = {modality: selected[modality] for modality in self.modalities}
+        self.logit_modalities = tuple(
+            dict.fromkeys((*self.modalities, *self.extra_logit_modalities))
+        )
+        if any(modality not in FAMILIES for modality in self.logit_modalities):
+            raise ValueError(f"unsupported logit modality in {self.logit_modalities}")
         for modality, source in self.sources.items():
             if source not in FAMILIES[modality]:
                 raise ValueError(f"unsupported {modality} source: {source}")
+        for modality in self.extra_logit_modalities:
+            if selected[modality] not in FAMILIES[modality]:
+                raise ValueError(f"unsupported {modality} source: {selected[modality]}")
         self.representation_key = representation_key
         self.roots = {"CARE": Path(care_root), "WSM": Path(wsm_root)}
         self.manifest = Path(manifest)
@@ -236,7 +245,19 @@ class CAREWSMTrimodalDataModule(DataModule):
                 if row.get(field) and row[field] != record[field]:
                     raise ValueError(f"fold metadata mismatch for {key}: {field}")
             required = (
-                ALL_FAMILIES if self.common_cohort else tuple(self.sources.values())
+                ALL_FAMILIES
+                if self.common_cohort
+                else tuple(
+                    dict.fromkeys(
+                        (
+                            *self.sources.values(),
+                            *(
+                                self.selected_sources[modality]
+                                for modality in self.extra_logit_modalities
+                            ),
+                        )
+                    )
+                )
             )
             if self.valid_sources is not None and not all(
                 (corpus, sample_id, source) in self.valid_sources for source in required
@@ -252,8 +273,8 @@ class CAREWSMTrimodalDataModule(DataModule):
                     )
                 continue
             record["artifact_paths"] = {
-                modality: str(all_paths[self.sources[modality]])
-                for modality in self.modalities
+                modality: str(all_paths[self.selected_sources[modality]])
+                for modality in self.logit_modalities
             }
             record["common_cohort"] = self.common_cohort
             output.append(record)

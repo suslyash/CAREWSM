@@ -91,11 +91,12 @@ class CAREWSMTrimodalDataset(Dataset[dict[str, Any]]):
                 inputs[f"{modality}_{key}"] = torch.from_numpy(extra)
                 lengths[f"{modality}_{key}"] = int(extra.shape[0])
                 paths[f"{modality}_{key}"] = str(path)
-            if modality in self.extra_logit_modalities:
-                logits = load_pickle_logits(path)
-                inputs[f"{modality}_logits"] = torch.from_numpy(logits)
-                lengths[f"{modality}_logits"] = 1
-                paths[f"{modality}_logits"] = str(path)
+        for modality in self.extra_logit_modalities:
+            path = Path(record["artifact_paths"][modality])
+            logits = load_pickle_logits(path)
+            inputs[f"{modality}_logits"] = torch.from_numpy(logits)
+            lengths[f"{modality}_logits"] = 1
+            paths[f"{modality}_logits"] = str(path)
         observed = torch.tensor(
             [record["targets"][target] is not None for target in TARGETS],
             dtype=torch.bool,
