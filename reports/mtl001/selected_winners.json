@@ -1,0 +1,32 @@
+[
+  {
+    "architecture": "M1",
+    "strategy": "S6",
+    "strategy_name": "pcgrad",
+    "folds": 5,
+    "val_overall_uar_mean": 0.83546,
+    "val_overall_uar_sd": 0.0432610448325049,
+    "test_overall_uar_mean": 0.8123471865305105,
+    "test_overall_uar_sd": 0.019517834351378424
+  },
+  {
+    "architecture": "M2",
+    "strategy": "S1",
+    "strategy_name": "equal",
+    "folds": 5,
+    "val_overall_uar_mean": 0.83432,
+    "val_overall_uar_sd": 0.04367799216997048,
+    "test_overall_uar_mean": 0.8115219454961313,
+    "test_overall_uar_sd": 0.017293088232972032
+  },
+  {
+    "architecture": "M3",
+    "strategy": "S6",
+    "strategy_name": "pcgrad",
+    "folds": 5,
+    "val_overall_uar_mean": 0.83548,
+    "val_overall_uar_sd": 0.0445350087010208,
+    "test_overall_uar_mean": 0.807631212285643,
+    "test_overall_uar_sd": 0.020222366493618367
+  }
+]

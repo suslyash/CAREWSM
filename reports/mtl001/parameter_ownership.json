@@ -1,0 +1,20 @@
+{
+  "M1": {
+    "total": 29956,
+    "shared": 26112,
+    "depression": 1922,
+    "parkinson": 1922
+  },
+  "M2": {
+    "total": 34244,
+    "shared": 30400,
+    "depression": 1922,
+    "parkinson": 1922
+  },
+  "M3": {
+    "total": 29956,
+    "shared": 26112,
+    "depression": 1922,
+    "parkinson": 1922
+  }
+}
