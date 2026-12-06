@@ -19,6 +19,7 @@ def register() -> None:
         "fusion.models.feature_anchored_m2",
         "fusion.models.av015_models",
         "fusion.models.at012_control",
+        "fusion.models.vt012_models",
         "fusion.models.av016_models",
         "fusion.models.logit_fusion",
         "audio.data.carewsm_audio_datamodule",
