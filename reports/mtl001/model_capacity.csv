@@ -1,4 +1,4 @@
-architecture,model,parameters
-M1,FeatureAnchoredM2,29956
-M2,TrimodalFeatureAnchoredM2,34244
-M3,VT012FeatureAnchoredM2,29956
+architecture,model,parameters,shared,depression,parkinson,total
+M1,FeatureAnchoredM2,29956,29568,194,194,29956
+M2,TrimodalFeatureAnchoredM2,34244,33856,194,194,34244
+M3,VT012FeatureAnchoredM2,29956,29568,194,194,29956

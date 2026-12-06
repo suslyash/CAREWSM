@@ -1,5 +1,3 @@
-# MTL001 Report
+# MTL001 Final Report
 
-MTL001 compares eight multitask strategies across three fixed multimodal architectures and five canonical joint CARE+WSM folds. All 120 runs completed and have automatic TEST evidence.
-
-Validation-only checkpoint selection is used; TEST is descriptive evidence.
+This directory contains the complete validation/test comparison, validation-only checkpoint selection evidence, matched Equal-control comparisons and validation-only modality/residual diagnostics. No TEST inference is performed by `mtl001_finalize_report.py`.

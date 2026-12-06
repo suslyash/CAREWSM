@@ -1,20 +1,32 @@
 {
   "M1": {
-    "total": 29956,
-    "shared": 26112,
-    "depression": 1922,
-    "parkinson": 1922
+    "model": "FeatureAnchoredM2",
+    "parameters": 29956,
+    "ownership_elements": {
+      "shared": 29568,
+      "depression": 194,
+      "parkinson": 194,
+      "total": 29956
+    }
   },
   "M2": {
-    "total": 34244,
-    "shared": 30400,
-    "depression": 1922,
-    "parkinson": 1922
+    "model": "TrimodalFeatureAnchoredM2",
+    "parameters": 34244,
+    "ownership_elements": {
+      "shared": 33856,
+      "depression": 194,
+      "parkinson": 194,
+      "total": 34244
+    }
   },
   "M3": {
-    "total": 29956,
-    "shared": 26112,
-    "depression": 1922,
-    "parkinson": 1922
+    "model": "VT012FeatureAnchoredM2",
+    "parameters": 29956,
+    "ownership_elements": {
+      "shared": 29568,
+      "depression": 194,
+      "parkinson": 194,
+      "total": 29956
+    }
   }
 }
