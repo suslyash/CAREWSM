@@ -3,7 +3,7 @@ import torch
 from audio.loss.carewsm_batch01_losses import (
     CAREWSMWeightedDepressionParkinsonBCELoss,
 )
-from fusion.loss.mtl001_loss import CAREWSMMTL001Loss
+from fusion.loss.mtl001_loss import CAREWSMMTL001Loss, _cagrad_two_stable
 from fusion.models.av013_models import TrimodalFeatureAnchoredM2
 from fusion.models.feature_anchored_m2 import FeatureAnchoredM2
 from fusion.models.vt012_models import VT012FeatureAnchoredM2
@@ -77,3 +77,12 @@ def test_all_mtl_methods_produce_finite_loss_and_gradients() -> None:
         assert torch.isfinite(value)
         value.backward()
         assert all(parameter.grad is None or torch.isfinite(parameter.grad).all() for parameter in model.parameters())
+
+
+def test_cagrad_degenerate_simplex_is_finite() -> None:
+    combined, weights = _cagrad_two_stable(
+        torch.zeros(16), torch.zeros(16), calpha=0.5
+    )
+    assert torch.isfinite(combined).all()
+    assert torch.isfinite(torch.as_tensor(weights)).all()
+    assert abs(float(weights.sum()) - 1.0) < 1.0e-10

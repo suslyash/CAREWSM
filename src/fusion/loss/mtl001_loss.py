@@ -4,11 +4,72 @@ from __future__ import annotations
 
 from typing import Any
 
+import numpy as np
 import torch
 from chimera_ml.core.registry import LOSSES
+from scipy.optimize import minimize, minimize_scalar
 from torch.nn import functional as F
 
-from audio.loss.carewsm_stageg_mtl_loss import CAREWSMStageGMTLLoss
+from audio.loss.carewsm_stageg_mtl_loss import (
+    EPS,
+    CAREWSMStageGMTLLoss,
+    _cosine,
+    _flat,
+)
+
+
+def _cagrad_two_stable(
+    depression: torch.Tensor,
+    parkinson: torch.Tensor,
+    calpha: float,
+) -> tuple[torch.Tensor, np.ndarray]:
+    """Solve CAGrad, including a one-dimensional degenerate-simplex fallback."""
+    gradients = torch.stack((depression, parkinson))
+    gram = (gradients @ gradients.T).detach().double().cpu().numpy()
+    gram = 0.5 * (gram + gram.T)
+    gram_scale = max(1.0, float(np.max(np.abs(gram))))
+    gram += np.eye(2, dtype=np.float64) * (1.0e-12 * gram_scale)
+    start = np.full(2, 0.5, dtype=np.float64)
+    constant = calpha * float(np.sqrt(max(float(gram.mean()), 0.0) + EPS)) + EPS
+
+    def objective(weights: np.ndarray) -> float:
+        linear = weights.reshape(1, -1) @ gram @ start.reshape(-1, 1)
+        quadratic = weights.reshape(1, -1) @ gram @ weights.reshape(-1, 1)
+        return float(
+            linear.item() + constant * np.sqrt(max(float(quadratic.item()), 0.0) + EPS)
+        )
+
+    result = minimize(
+        objective,
+        start,
+        bounds=((0.0, 1.0), (0.0, 1.0)),
+        constraints={"type": "eq", "fun": lambda weights: 1.0 - weights.sum()},
+        method="SLSQP",
+        options={"ftol": 1.0e-12, "maxiter": 100},
+    )
+    if result.success and np.all(np.isfinite(result.x)):
+        solution = result.x.copy()
+    else:
+        # With two tasks the same simplex is exactly x in [0, 1]. This avoids
+        # SLSQP's singular-LSQ failure without changing the CAGrad objective.
+        fallback = minimize_scalar(
+            lambda x: objective(np.array([x, 1.0 - x], dtype=np.float64)),
+            bounds=(0.0, 1.0),
+            method="bounded",
+            options={"xatol": 1.0e-12, "maxiter": 200},
+        )
+        if not fallback.success or not np.isfinite(fallback.x):
+            raise RuntimeError(
+                "CAGrad simplex solve failed: "
+                f"{result.message}; fallback failed: {fallback.message}"
+            )
+        solution = np.array([fallback.x, 1.0 - fallback.x], dtype=np.float64)
+
+    weights = torch.as_tensor(solution, device=gradients.device, dtype=gradients.dtype)
+    combined = (gradients * weights[:, None]).sum(dim=0)
+    lam = constant / (combined.norm().item() + EPS)
+    combined = (gradients.mean(dim=0) + lam * combined) / (1.0 + calpha**2)
+    return combined, solution
 
 
 class CAREWSMMTL001Loss(CAREWSMStageGMTLLoss):
@@ -105,6 +166,49 @@ class CAREWSMMTL001Loss(CAREWSMStageGMTLLoss):
             else:
                 objectives.append(logits[:, task].sum() * 0.0)
         return objectives, active
+
+    def _combine_gradients(
+        self,
+        grad_d: list[torch.Tensor],
+        grad_p: list[torch.Tensor],
+        objectives: list[torch.Tensor],
+    ) -> list[torch.Tensor]:
+        if self.method != "cagrad":
+            return super()._combine_gradients(grad_d, grad_p, objectives)
+
+        assert self._parameters is not None
+        shared_d = _flat(grad_d[index] for index in self._shared)
+        shared_p = _flat(grad_p[index] for index in self._shared)
+        pre_cosine = _cosine(shared_d, shared_p)
+        self._record(
+            pre_cosine=pre_cosine,
+            conflict=float(pre_cosine is not None and pre_cosine < 0.0),
+        )
+        shared, weights = _cagrad_two_stable(shared_d, shared_p, self.calpha)
+        self._record(
+            cagrad_weight_depression=float(weights[0]),
+            cagrad_weight_parkinson=float(weights[1]),
+            cagrad_adjustment=float(
+                (shared - 0.5 * (shared_d + shared_p)).norm().item()
+            ),
+        )
+
+        result = []
+        offset = 0
+        shared_indices = set(self._shared)
+        depression_indices = set(self._private_d)
+        for index, (depression, parkinson) in enumerate(
+            zip(grad_d, grad_p, strict=True)
+        ):
+            if index in shared_indices:
+                width = depression.numel()
+                result.append(shared[offset : offset + width].reshape_as(depression))
+                offset += width
+            elif index in depression_indices:
+                result.append(depression)
+            else:
+                result.append(parkinson)
+        return result
 
     @staticmethod
     def _observed(batch: Any) -> torch.Tensor:
