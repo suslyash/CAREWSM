@@ -1,0 +1,105 @@
+data:
+  name: carewsm_fusion
+  params:
+    care_root: /media/maxim/Databases/CARE
+    wsm_root: /media/maxim/Databases/WSM_NEW
+    manifest: reports/feature_audit/sample_feature_availability.csv
+    validity_manifest: logs/fusion/advanced/audit/availability.csv
+    fold: 1
+    modalities:
+    - video
+    - text
+    audio_source: audio_id2
+    video_source: video_4
+    text_source: text_id9
+    representation_key: shared_features
+    common_cohort: true
+    strict_test_split: true
+    extra_logit_modalities:
+    - audio
+    batch_size: 32
+    num_workers: 8
+    shuffle_train: true
+model:
+  name: carewsm_vt012_feature_anchored_m2
+  params:
+    anchor: audio
+loss:
+  name: carewsm_mtl001
+  params:
+    method: stch
+    depression_pos_weight: 1.759119861030689
+    parkinson_pos_weight: 2.358878504672897
+    tau: 0.1
+    progress_temperature: 0.25
+    progress_reference_depression: 0.5
+    progress_reference_parkinson: 0.5
+    controller_ema: 0.8
+    grad_ema: 0.9
+    weight_min: 0.2
+    weight_max: 0.8
+    pcgrad_seed: 5
+    calpha: 0.5
+    gradnorm_alpha: 1.5
+    gradnorm_weight_lr: 0.025
+    db_beta: 0.9
+    db_beta_sigma: 0.0
+metrics:
+- name: carewsm_masked_multitask_classification
+optimizer:
+  name: adamw_optimizer
+  params:
+    lr: 0.0001
+    weight_decay: 0.0
+seed: 5
+train:
+  params:
+    collect_cache: true
+    device: cuda
+    epochs: 50
+    grad_clip_norm: 1.0
+    log_every_steps: 100
+    mixed_precision: true
+experiment_info:
+  params:
+    experiment_name: fusion/mtl001
+    run_name: m3__s2__fold1
+    include_time: false
+callbacks:
+- name: carewsm_validation_monitor
+  params: {}
+- name: carewsm_stageg_mtl_callback
+  params: {}
+- name: av016_epoch0_callback
+  params:
+    log_path: logs
+    experiment_name: fusion/mtl001
+    run_name: m3__s2__fold1
+- name: checkpoint_callback
+  params:
+    filename_template: epoch={epoch}_{monitor}={value:.4f}.pt
+    log_path: logs
+    experiment_name: fusion/mtl001
+    run_name: m3__s2__fold1
+    mode: max
+    monitor: val_mean_corpora_tasks/macro_recall
+    save_last: true
+    save_top_k: 1
+- name: early_stopping_callback
+  params:
+    min_delta: 0.0
+    mode: max
+    monitor: val_mean_corpora_tasks/macro_recall
+    patience: 7
+- name: carewsm_summary_callback
+  params:
+    filename: summary.txt
+logging:
+- name: console_file_logger
+  params:
+    console_level: INFO
+    file_level: INFO
+    log_file: train.log
+    log_path: logs
+    experiment_name: fusion/mtl001
+    run_name: m3__s2__fold1

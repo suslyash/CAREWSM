@@ -27,7 +27,9 @@ class VT012FeatureAnchoredM2(nn.Module):
             }
         )
         self.attention = nn.MultiheadAttention(64, 4, batch_first=True)
-        self.queries = nn.Parameter(torch.zeros(2, 1, 64))
+        self.queries = nn.ParameterList(
+            [nn.Parameter(torch.zeros(1, 64)) for _ in range(2)]
+        )
         self.norm = nn.LayerNorm(64)
         self.delta_heads = nn.ModuleList([nn.Linear(64, 1) for _ in range(2)])
         self.gates = nn.ModuleList([nn.Linear(64, 1) for _ in range(2)])
