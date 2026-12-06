@@ -1,0 +1,21 @@
+{
+  "validation_winners": [
+    {
+      "configuration": "VT5",
+      "primary_val_overall_uar_mean": "0.8353368",
+      "primary_val_overall_uar_sd": "0.04420134571141472",
+      "epoch0_val_overall_uar_mean": "0.8284783895156931",
+      "epoch0_val_overall_uar_sd": "0.037682871597400414",
+      "folds": "5"
+    },
+    {
+      "configuration": "VT6",
+      "primary_val_overall_uar_mean": "0.8339184",
+      "primary_val_overall_uar_sd": "0.04328116252251087",
+      "epoch0_val_overall_uar_mean": "0.8284783895156931",
+      "epoch0_val_overall_uar_sd": "0.037682871597400414",
+      "folds": "5"
+    }
+  ],
+  "test_authorized": true
+}
