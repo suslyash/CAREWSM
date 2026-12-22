@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 from functools import lru_cache
 
-from care_scripts.turn_utils import extract_participant_turns
+from turn_utils import extract_participant_turns
 
 
 @lru_cache(maxsize=8)

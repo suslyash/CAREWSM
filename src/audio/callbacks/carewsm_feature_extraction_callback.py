@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import pickle
 from pathlib import Path
 from typing import Any
@@ -31,10 +32,16 @@ class CAREWSMFeatureExtractionCallback(BaseCallback):
 
     def on_epoch_end(self, trainer: Any, epoch: int, logs: dict[str, float]) -> None:
         del epoch, logs
+        digest = hashlib.sha256()
+        for name, value in sorted(trainer.model.state_dict().items()):
+            digest.update(name.encode())
+            digest.update(value.detach().cpu().numpy().tobytes())
+        checkpoint_id = digest.hexdigest()[:16]
+        artifact_id = f"{self.artifact_id}-{checkpoint_id}"
         report: dict[str, Any] = {
             "source": self.source,
             "fold": self.fold,
-            "artifact_id": self.artifact_id,
+            "artifact_id": artifact_id,
             "created": 0,
             "existing": 0,
             "failed": [],
@@ -71,7 +78,7 @@ class CAREWSMFeatureExtractionCallback(BaseCallback):
                 if path.exists():
                     with path.open("rb") as handle:
                         existing = pickle.load(handle)
-                    if existing.get("artifact_id") != self.artifact_id:
+                    if existing.get("artifact_id") != artifact_id:
                         raise ValueError(
                             f"Artifact identity mismatch for existing file: {path}"
                         )
@@ -87,7 +94,7 @@ class CAREWSMFeatureExtractionCallback(BaseCallback):
                     "pd_features": values[None, 2 * embedding_dim :].astype(np.float32),
                     "logits": prediction,
                     "probs": (1.0 / (1.0 + np.exp(-prediction))).astype(np.float32),
-                    "artifact_id": self.artifact_id,
+                    "artifact_id": artifact_id,
                 }
                 try:
                     path.parent.mkdir(parents=True, exist_ok=True)

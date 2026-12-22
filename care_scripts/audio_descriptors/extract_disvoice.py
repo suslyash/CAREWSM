@@ -1,10 +1,10 @@
+import sys
 import warnings
 
 if not hasattr(sys, "warn"):
     sys.warn = warnings.warn
 
 import os
-import sys
 import glob
 import librosa
 import tempfile
@@ -19,15 +19,6 @@ from audio_utils import get_turn_times, sample_output_dir
 import warnings
 
 warnings.filterwarnings("ignore")
-
-try:
-    from disvoice.articulation import Articulation
-    from disvoice.phonation import Phonation
-    from disvoice.prosody import Prosody
-except ImportError as exc:
-    raise ImportError(
-        "The DisVoice extractor requires an installed disvoice package."
-    ) from exc
 
 SAMPLING_RATE = 16000
 # -- after checking official DisVoice documentation
@@ -167,6 +158,15 @@ if __name__ == "__main__":
     parser.add_argument("--use-diarization", action="store_true")
     parser.add_argument("--is-static", type=lambda x: bool(strtobool(x)), default=True)
     args = parser.parse_args()
+
+    try:
+        from disvoice.articulation import Articulation
+        from disvoice.phonation import Phonation
+        from disvoice.prosody import Prosody
+    except ImportError as exc:
+        raise ImportError(
+            "The DisVoice extractor requires an installed disvoice package."
+        ) from exc
 
     # -- feature extractor build-up
     prosody = Prosody()
