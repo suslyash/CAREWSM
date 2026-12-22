@@ -22,24 +22,16 @@ class CAREWSMGatedResidualAttentionFusionModel(BaseModel):
         separate_task_queries: bool = False,
     ) -> None:
         super().__init__()
-        if not feature_dimensions or not feature_dimensions.keys() <= {
-            "audio",
-            "video",
-            "text",
-        }:
-            raise ValueError(
-                "Configure at least one audio, video, or text feature input"
-            )
-
-        if anchor_modality not in {"audio", "video", "text"}:
-            raise ValueError("The anchor modality must be audio, video, or text")
+        if not feature_dimensions:
+            raise ValueError("Configure at least one attention source")
 
         self.anchor_modality = anchor_modality
+        self.attention_sources = tuple(feature_dimensions)
         self.report_gate = report_gate
         self.report_raw_delta = report_raw_delta
         self.projections = nn.ModuleDict(
             {
-                modality: nn.Sequential(
+                modality.split("_", 1)[0]: nn.Sequential(
                     nn.LayerNorm(dimension), nn.Linear(dimension, 64), nn.GELU()
                 )
                 for modality, dimension in feature_dimensions.items()
@@ -63,8 +55,10 @@ class CAREWSMGatedResidualAttentionFusionModel(BaseModel):
     def forward(self, batch: Batch) -> ModelOutput:
         tokens = torch.stack(
             [
-                projection(batch.inputs[f"{modality}_features"][:, 0].float())
-                for modality, projection in self.projections.items()
+                self.projections[source.split("_", 1)[0]](
+                    batch.inputs[f"{source}_features"][:, 0].float()
+                )
+                for source in self.attention_sources
             ],
             dim=1,
         )

@@ -1,7 +1,5 @@
 """Canonical CARE and WSM folds for saved modality features and logits."""
 
-import csv
-import gzip
 from pathlib import Path
 from typing import Any
 
@@ -21,10 +19,9 @@ class CAREWSMFusionDataModule(DataModule):
         care_root: str,
         wsm_root: str,
         manifest: str,
-        validity_manifest: str,
+        cohort_manifest: str,
         fold: int,
-        sources: dict[str, str],
-        cohort_sources: list[str],
+        modalities: list[str],
         batch_size: int = 32,
         num_workers: int = 0,
         shuffle_train: bool = True,
@@ -32,25 +29,21 @@ class CAREWSMFusionDataModule(DataModule):
         if fold not in range(5):
             raise ValueError("fold must be in [0, 4]")
 
-        if not sources or not sources.keys() <= {"audio", "video", "text"}:
-            raise ValueError("Configure at least one audio, video, or text source")
+        if not modalities or len(set(modalities)) != len(modalities):
+            raise ValueError("Configure a nonempty list of distinct artifact source identifiers")
+
+        if any(not source.isidentifier() for source in modalities):
+            raise ValueError("Invalid artifact source identifier")
 
         self.fold = fold
         roots = {"CARE": Path(care_root), "WSM": Path(wsm_root)}
-        required_sources = set(cohort_sources)
-        if not set(sources.values()) <= required_sources:
-            raise ValueError(
-                "All configured inputs must belong to the audited cohort sources"
-            )
-
-        with gzip.open(
-            validity_manifest, mode="rt", newline="", encoding="utf-8"
-        ) as handle:
-            valid_sources = {
-                (row["corpus"], row["sample_id"], row["source"])
-                for row in csv.DictReader(handle)
-                if int(row["fold"]) == fold and row["status"] == "valid"
-            }
+        cohort = {
+            (row["corpus"], row["sample_id"])
+            for row in read_rows(Path(cohort_manifest))
+            if int(row["fold"]) == fold
+        }
+        if not cohort:
+            raise ValueError(f"No canonical cohort members for fold {fold}")
 
         target_rows = read_rows(Path(manifest))
         targets = {(row["corpus"], row["sample_id"]): row for row in target_rows}
@@ -96,10 +89,7 @@ class CAREWSMFusionDataModule(DataModule):
                                 f"Fold metadata mismatch for {corpus}/{sample_id}: {field}"
                             )
 
-                    if not all(
-                        (corpus, sample_id, name) in valid_sources
-                        for name in required_sources
-                    ):
+                    if (corpus, sample_id) not in cohort:
                         continue
 
                     profile_id = source["profile_id"]
@@ -147,12 +137,12 @@ class CAREWSMFusionDataModule(DataModule):
                     )
                     artifacts = {
                         name: directory / f"{name}_fold{fold}.pickle"
-                        for name in required_sources
+                        for name in modalities
                     }
                     for path in artifacts.values():
                         if not path.is_file():
                             raise FileNotFoundError(
-                                f"Audited feature artifact disappeared: {path}"
+                                f"Missing configured feature artifact: {path}"
                             )
 
                     populations[population].append(
@@ -165,17 +155,14 @@ class CAREWSMFusionDataModule(DataModule):
                             "subgroup": source["subgroup"],
                             "targets": labels,
                             "target_provenance": provenance,
-                            "artifact_paths": {
-                                modality: artifacts[name]
-                                for modality, name in sources.items()
-                            },
+                            "artifact_paths": artifacts,
                         }
                     )
 
         self.populations = populations
-        self.sources = sources
+        self.modalities = modalities
         datasets = {
-            name: CAREWSMFusionDataset(records, sources)
+            name: CAREWSMFusionDataset(records)
             for name, records in populations.items()
         }
         super().__init__(
@@ -193,7 +180,7 @@ class CAREWSMFusionDataModule(DataModule):
         """Expose the selected fold, source identities, and population sizes."""
         context.set("data.module", self)
         context.set("data.fold", self.fold)
-        context.set("data.sources", self.sources)
+        context.set("data.modalities", self.modalities)
         context.set(
             "data.provenance_status", "Unknown upstream fit and selection provenance"
         )

@@ -13,9 +13,8 @@ TARGETS = ("depression", "parkinson")
 class CAREWSMFusionDataset(Dataset[dict[str, Any]]):
     """Load both tensors from each explicitly configured modality source."""
 
-    def __init__(self, records: list[dict[str, Any]], sources: dict[str, str]) -> None:
+    def __init__(self, records: list[dict[str, Any]]) -> None:
         self.records = records
-        self.sources = sources
 
     def __len__(self) -> int:
         return len(self.records)
@@ -61,7 +60,6 @@ class CAREWSMFusionDataset(Dataset[dict[str, Any]]):
             "video_id": record["video_id"],
             "label_id": record["label_id"],
             "subgroup": record["subgroup"],
-            "sources": self.sources,
             "artifact_paths": {
                 key: str(path) for key, path in record["artifact_paths"].items()
             },

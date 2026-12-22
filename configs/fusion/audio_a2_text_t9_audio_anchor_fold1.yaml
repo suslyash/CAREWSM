@@ -4,28 +4,21 @@ data:
     care_root: /media/maxim/Databases/CARE
     wsm_root: /media/maxim/Databases/WSM_NEW
     manifest: configs/manifests/sample_feature_availability.csv
-    validity_manifest: configs/manifests/fusion_availability.csv.gz
     fold: 1
     batch_size: 32
     num_workers: 8
     shuffle_train: true
-    sources:
-      audio: audio_id2
-      text: text_id9
-    cohort_sources:
-    - audio_id1
+    cohort_manifest: configs/manifests/fusion_publication_cohort.csv
+    modalities:
     - audio_id2
-    - audio_id4
-    - video_4
     - text_id9
-    - text_id10
 model:
   name: carewsm_graf_model
   params:
     feature_dimensions:
-      audio: 64
-      text: 64
-    anchor_modality: audio
+      audio_id2: 64
+      text_id9: 64
+    anchor_modality: audio_id2
 loss:
   name: carewsm_weighted_multitask_bce_loss
   params:
