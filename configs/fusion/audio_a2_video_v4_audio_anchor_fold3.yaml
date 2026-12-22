@@ -48,7 +48,8 @@ callbacks:
 - name: snapshot_callback
   params:
     log_path: logs/fusion
-    include: [src]
+    include:
+    - src
     save_code_zip: true
     save_config: true
 - name: carewsm_validation_monitor_callback
@@ -70,13 +71,6 @@ callbacks:
 - name: carewsm_summary_callback
   params:
     filename: summary.csv
-- name: snapshot_callback
-  params:
-    log_path: logs/fusion
-    include:
-    - src
-    - configs/fusion
-    save_config: true
 logging:
 - name: console_file_logger
   params:

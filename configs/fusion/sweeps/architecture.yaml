@@ -1,0 +1,40 @@
+method: grid
+
+trials:
+
+  # A00: Audio anchor without residual correction
+  - model.params.residual_scale: 0.0
+    train.params.epochs: 1
+
+  # A01: Hidden dimension 16
+  - model.params.hidden_dim: 16
+
+  # A02: Hidden dimension 32
+  - model.params.hidden_dim: 32
+
+  # A03: Single attention head
+  - model.params.num_heads: 1
+
+  # A04: Two attention heads
+  - model.params.num_heads: 2
+
+  # A05: Dropout 0.1
+  - model.params.dropout: 0.1
+
+  # A06: Dropout 0.2
+  - model.params.dropout: 0.2
+
+  # A07: Dropout 0.3
+  - model.params.dropout: 0.3
+
+  # A08: Residual scale 0.25
+  - model.params.residual_scale: 0.25
+
+  # A09: Residual scale 0.5
+  - model.params.residual_scale: 0.5
+
+  # A10: Residual L2 penalty 0.01
+  - loss.params.residual_penalty: 0.01
+
+  # A11: Residual L2 penalty 0.1
+  - loss.params.residual_penalty: 0.1

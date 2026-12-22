@@ -14,32 +14,79 @@ from torch.nn import functional as F
 
 
 class CAREWSMWeightedMultitaskBCELoss(BaseLoss):
-    """Use the original per-fold positive weights for both tasks."""
+    """Weighted multitask BCE with optional residual regularization."""
 
     def __init__(
-        self, depression_pos_weight: float, parkinson_pos_weight: float
+        self,
+        depression_pos_weight: float,
+        parkinson_pos_weight: float,
+        residual_penalty: float = 0.0,
     ) -> None:
-        self.pos_weights = (depression_pos_weight, parkinson_pos_weight)
-        if any(not math.isfinite(weight) or weight <= 0 for weight in self.pos_weights):
+        self.pos_weights = (
+            depression_pos_weight,
+            parkinson_pos_weight,
+        )
+
+        if any(
+            not math.isfinite(weight) or weight <= 0
+            for weight in self.pos_weights
+        ):
             raise ValueError(
-                "Positive class weights must be finite and greater than zero"
+                "Positive class weights must be finite "
+                "and greater than zero"
             )
 
-    def __call__(self, output: ModelOutput, batch: Batch) -> torch.Tensor:
+        if (
+            not math.isfinite(residual_penalty)
+            or residual_penalty < 0
+        ):
+            raise ValueError(
+                "residual_penalty must be finite and non-negative"
+            )
+
+        self.residual_penalty = residual_penalty
+
+    def __call__(
+        self,
+        output: ModelOutput,
+        batch: Batch,
+    ) -> torch.Tensor:
+
         logits = output.preds
         observed = batch.masks["observed_targets"]
         weights = logits.new_tensor(self.pos_weights)
+
+        residual = None
+
+        if self.residual_penalty > 0.0:
+            base_logits = output.aux["base_logits"]
+
+            residual = (
+                logits.float() - base_logits.float()
+            )
+
         losses = []
+
         for task in range(2):
             mask = observed[:, task]
-            if mask.any():
-                losses.append(
-                    F.binary_cross_entropy_with_logits(
-                        logits[mask, task],
-                        batch.targets[mask, task].float(),
-                        pos_weight=weights[task],
-                    )
+
+            if not mask.any():
+                continue
+
+            task_loss = F.binary_cross_entropy_with_logits(
+                logits[mask, task],
+                batch.targets[mask, task].float(),
+                pos_weight=weights[task],
+            )
+
+            if residual is not None:
+                task_loss = (
+                    task_loss
+                    + self.residual_penalty
+                    * residual[mask, task].square().mean()
                 )
+
+            losses.append(task_loss)
 
         if not losses:
             return logits.sum() * 0.0
@@ -49,9 +96,19 @@ class CAREWSMWeightedMultitaskBCELoss(BaseLoss):
 
 @LOSSES.register("carewsm_weighted_multitask_bce_loss")
 def carewsm_weighted_multitask_bce_loss(
-    context: Any | None = None, **params: Any
+    context: Any | None = None,
+    **params: Any,
 ) -> CAREWSMWeightedMultitaskBCELoss:
-    """Build observed-label BCE using the configured TRAIN weights."""
+    """Build observed-label BCE using configured TRAIN weights."""
+
     weighted_tasks = params.pop("weighted_tasks", [])
-    weights = training_positive_weights(context, weighted_tasks)
-    return CAREWSMWeightedMultitaskBCELoss(**weights, **params)
+
+    weights = training_positive_weights(
+        context,
+        weighted_tasks,
+    )
+
+    return CAREWSMWeightedMultitaskBCELoss(
+        **weights,
+        **params,
+    )
