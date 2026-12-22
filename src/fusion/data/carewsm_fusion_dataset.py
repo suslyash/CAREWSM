@@ -63,7 +63,6 @@ class CAREWSMFusionDataset(Dataset[dict[str, Any]]):
             "artifact_paths": {
                 key: str(path) for key, path in record["artifact_paths"].items()
             },
-            "target_provenance": record["target_provenance"],
             "provenance_status": "Unknown upstream fit and selection provenance",
             "observed_targets": observed,
         }

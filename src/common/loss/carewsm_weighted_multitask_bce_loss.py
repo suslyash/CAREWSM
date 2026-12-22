@@ -4,6 +4,8 @@ import math
 from typing import Any
 
 import torch
+
+from common.carewsm_split_metadata import training_positive_weights
 from chimera_ml.core.batch import Batch
 from chimera_ml.core.registry import LOSSES
 from chimera_ml.core.types import ModelOutput
@@ -50,4 +52,6 @@ def carewsm_weighted_multitask_bce_loss(
     context: Any | None = None, **params: Any
 ) -> CAREWSMWeightedMultitaskBCELoss:
     """Build observed-label BCE using the configured TRAIN weights."""
-    return CAREWSMWeightedMultitaskBCELoss(**params)
+    weighted_tasks = params.pop("weighted_tasks", [])
+    weights = training_positive_weights(context, weighted_tasks)
+    return CAREWSMWeightedMultitaskBCELoss(**weights, **params)

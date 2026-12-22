@@ -161,9 +161,6 @@ def build_cache(args: argparse.Namespace) -> dict[str, Any]:
         )
 
     args.output.mkdir(parents=True, exist_ok=True)
-    manifest = {
-        (row["corpus"], row["sample_id"]): row for row in read_rows(args.manifest)
-    }
     contract = {
         "feature_family": FEATURE_FAMILY,
         "feature_dimension": FEATURE_DIMENSION,
@@ -196,15 +193,20 @@ def build_cache(args: argparse.Namespace) -> dict[str, Any]:
     jobs: list[tuple[str, str, dict[str, str]]] = []
     for corpus, root in (("CARE", args.care_root), ("WSM", args.wsm_root)):
         split_rows = [
-            read_rows(root / "splits" / "folds" / "fold_0_train.csv"),
-            read_rows(root / "splits" / "folds" / "fold_0_val.csv"),
-            read_rows(root / "splits" / "test.csv"),
+            read_rows(root / "splits" / "folds" / f"fold_{args.fold}_train.csv"),
+            read_rows(root / "splits" / "folds" / f"fold_{args.fold}_val.csv"),
         ]
+        if args.include_test:
+            split_rows.append(read_rows(root / "splits" / "test.csv"))
+
         for rows in split_rows:
             for row in rows:
-                source = manifest.get((corpus, row["sample_id"]))
-                if source is not None and source.get("egemaps_lld_status") == "VALID":
-                    jobs.append((corpus, str(root), row))
+                artifact = validator.artifact_path(root, row)
+                if not artifact.is_file() or artifact.stat().st_size == 0:
+                    print(f"Skipping missing or empty eGeMAPS artifact: {artifact}")
+                    continue
+
+                jobs.append((corpus, str(root), row))
 
     from mantis.architecture import MantisV2
     from mantis.trainer import MantisTrainer
@@ -258,11 +260,6 @@ def main() -> int:
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument(
-        "--manifest",
-        type=Path,
-        default=Path("reports/feature_audit/sample_feature_availability.csv"),
-    )
-    parser.add_argument(
         "--care-root", type=Path, default=Path("/media/maxim/Databases/CARE")
     )
     parser.add_argument(
@@ -274,6 +271,8 @@ def main() -> int:
         default=Path("/media/maxim/Databases/CARE/splits/features.json"),
     )
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+    parser.add_argument("--fold", type=int, choices=range(5), required=True)
+    parser.add_argument("--include-test", action="store_true")
     parser.add_argument("--workers", type=int, default=8)
     args = parser.parse_args()
     metadata = build_cache(args)

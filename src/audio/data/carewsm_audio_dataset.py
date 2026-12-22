@@ -77,7 +77,7 @@ class CAREWSMAudioDataset(Dataset[dict[str, Any]]):
             components.append(values.mean(axis=0, keepdims=True))
 
         features = torch.from_numpy(np.concatenate(components, axis=1))
-        labels = [record["depression"], record["parkinson"]]
+        labels = [record["targets"]["depression"], record["targets"]["parkinson"]]
         observed = torch.tensor(
             [label is not None for label in labels], dtype=torch.bool
         )

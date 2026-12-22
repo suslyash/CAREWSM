@@ -8,6 +8,8 @@ from typing import Any, Iterable
 
 import numpy as np
 import torch
+
+from common.carewsm_split_metadata import training_positive_weights
 from scipy.optimize import minimize, minimize_scalar
 from torch.nn import functional as F
 
@@ -145,9 +147,7 @@ class CAREWSMMultitaskBalancingLoss(BaseLoss):
             ):
                 self._private_p.append(index)
             else:
-                raise ValueError(
-                    f"Unclassified multitask parameter {name}."
-                )
+                raise ValueError(f"Unclassified multitask parameter {name}.")
 
         if not self._shared or not self._private_d or not self._private_p:
             raise ValueError(
@@ -579,4 +579,6 @@ def carewsm_multitask_balancing_loss(
     context: Any | None = None, **params: Any
 ) -> CAREWSMMultitaskBalancingLoss:
     """Build the configured task-balancing strategy."""
-    return CAREWSMMultitaskBalancingLoss(**params)
+    weighted_tasks = params.pop("weighted_tasks", [])
+    weights = training_positive_weights(context, weighted_tasks)
+    return CAREWSMMultitaskBalancingLoss(**weights, **params)

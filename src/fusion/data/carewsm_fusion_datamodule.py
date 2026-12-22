@@ -1,5 +1,7 @@
 """Canonical CARE and WSM folds for saved modality features and logits."""
 
+import logging
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -7,19 +9,17 @@ from chimera_ml.core.registry import DATAMODULES
 from chimera_ml.data.datamodule import DataModule
 
 from common.carewsm_collate import carewsm_collate
-from common.carewsm_split_metadata import parse_binary, read_rows
-from fusion.data.carewsm_fusion_dataset import CAREWSMFusionDataset, TARGETS
+from common.carewsm_split_metadata import canonical_samples, unavailable_artifacts
+from fusion.data.carewsm_fusion_dataset import CAREWSMFusionDataset
 
 
 class CAREWSMFusionDataModule(DataModule):
-    """Build the audited cohort independently of which tensors the model uses."""
+    """Select recordings using only the configured saved modality sources."""
 
     def __init__(
         self,
         care_root: str,
         wsm_root: str,
-        manifest: str,
-        cohort_manifest: str,
         fold: int,
         modalities: list[str],
         batch_size: int = 32,
@@ -38,128 +38,52 @@ class CAREWSMFusionDataModule(DataModule):
             raise ValueError("Invalid artifact source identifier")
 
         self.fold = fold
-        roots = {"CARE": Path(care_root), "WSM": Path(wsm_root)}
-        cohort = {
-            (row["corpus"], row["sample_id"])
-            for row in read_rows(Path(cohort_manifest))
-            if int(row["fold"]) == fold
-        }
-        if not cohort:
-            raise ValueError(f"No canonical cohort members for fold {fold}")
-
-        target_rows = read_rows(Path(manifest))
-        targets = {(row["corpus"], row["sample_id"]): row for row in target_rows}
-        if len(targets) != len(target_rows):
-            raise ValueError("Duplicate sample in the target manifest")
-
         populations = {
             name: []
             for name in ("train", "val_care", "val_wsm", "test_care", "test_wsm")
         }
-        for corpus, root in roots.items():
-            splits = root / "splits"
-            source_paths = [splits / "videos.csv"]
-            if corpus == "CARE":
-                source_paths = [
-                    splits / f"{part}.csv" for part in ("train", "dev", "test")
-                ]
+        excluded = Counter()
+        unavailable = Counter()
+        for corpus, root in (("CARE", Path(care_root)), ("WSM", Path(wsm_root))):
+            for population, record in canonical_samples(root, corpus, fold):
+                profile = record["profile_id"].removeprefix("PROFILE_")
+                video = record["video_id"].removeprefix("VIDEO_")
+                directory = (
+                    root
+                    / "extracted_unimodal"
+                    / record["label_id"]
+                    / record["subgroup"]
+                    / f"PROFILE_{profile}"
+                    / f"VIDEO_{video}"
+                )
+                paths = {
+                    source: directory / f"{source}_fold{fold}.pickle"
+                    for source in modalities
+                }
+                missing = unavailable_artifacts(paths)
+                if missing:
+                    excluded[(corpus, population)] += 1
+                    unavailable.update((corpus, population, name) for name in missing)
+                    continue
 
-            metadata = {
-                row["sample_id"]: row
-                for path in source_paths
-                for row in read_rows(path)
+                record["artifact_paths"] = paths
+                populations[population].append(record)
+
+        logger = logging.getLogger(__name__)
+        for (corpus, population), count in excluded.items():
+            missing_counts = {
+                name: total
+                for (dataset, split, name), total in unavailable.items()
+                if dataset == corpus and split == population
             }
-            split_paths = {
-                "train": splits / "folds" / f"fold_{fold}_train.csv",
-                f"val_{corpus.lower()}": splits / "folds" / f"fold_{fold}_val.csv",
-                f"test_{corpus.lower()}": splits / "test.csv",
-            }
-            profile_partitions = {}
-            for population, split_path in split_paths.items():
-                seen = set()
-                for row in read_rows(split_path):
-                    sample_id = row["sample_id"]
-                    if sample_id in seen:
-                        raise ValueError(f"Duplicate fold sample {corpus}/{sample_id}")
-
-                    seen.add(sample_id)
-                    source = metadata[sample_id]
-                    target = targets[(corpus, sample_id)]
-                    for field in ("profile_id", "video_id", "label_id", "subgroup"):
-                        if row.get(field) and row[field] != source[field]:
-                            raise ValueError(
-                                f"Fold metadata mismatch for {corpus}/{sample_id}: {field}"
-                            )
-
-                    if (corpus, sample_id) not in cohort:
-                        continue
-
-                    profile_id = source["profile_id"]
-                    video_id = source["video_id"]
-                    if (
-                        profile_partitions.setdefault(profile_id, population)
-                        != population
-                    ):
-                        raise ValueError(
-                            f"Profile overlap across canonical splits: {corpus}/{profile_id}"
-                        )
-
-                    if any(
-                        target[field] != source[field]
-                        for field in ("profile_id", "video_id")
-                    ):
-                        raise ValueError(
-                            f"Target manifest identity mismatch for {corpus}/{sample_id}"
-                        )
-
-                    if corpus == "CARE":
-                        labels = {task: parse_binary(target[task]) for task in TARGETS}
-                        for task, label in labels.items():
-                            if (target[f"{task}_observed"].lower() == "true") != (
-                                label is not None
-                            ):
-                                raise ValueError(
-                                    f"Target mask mismatch for {corpus}/{sample_id}: {task}"
-                                )
-
-                        provenance = "CARE feature-audit target manifest"
-                    else:
-                        labels = {
-                            task: parse_binary(source[f"y_{task}"]) for task in TARGETS
-                        }
-                        provenance = "WSM videos.csv y_* columns"
-
-                    directory = (
-                        root
-                        / "extracted_unimodal"
-                        / source["label_id"]
-                        / source["subgroup"]
-                        / f"PROFILE_{profile_id.removeprefix('PROFILE_')}"
-                        / f"VIDEO_{video_id.removeprefix('VIDEO_')}"
-                    )
-                    artifacts = {
-                        name: directory / f"{name}_fold{fold}.pickle"
-                        for name in modalities
-                    }
-                    for path in artifacts.values():
-                        if not path.is_file():
-                            raise FileNotFoundError(
-                                f"Missing configured feature artifact: {path}"
-                            )
-
-                    populations[population].append(
-                        {
-                            "corpus": corpus,
-                            "sample_id": sample_id,
-                            "profile_id": profile_id,
-                            "video_id": video_id,
-                            "label_id": source["label_id"],
-                            "subgroup": source["subgroup"],
-                            "targets": labels,
-                            "target_provenance": provenance,
-                            "artifact_paths": artifacts,
-                        }
-                    )
+            logger.warning(
+                "%s %s fold %d excluded %d samples with missing or empty artifacts: %s",
+                corpus,
+                population,
+                fold,
+                count,
+                missing_counts,
+            )
 
         self.populations = populations
         self.modalities = modalities

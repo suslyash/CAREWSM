@@ -12,7 +12,7 @@ python3.12 -m venv .venv
 .venv/bin/pip install -e .
 ```
 
-The configurations reference CARE at `/media/maxim/Databases/CARE` and WSM at `/media/maxim/Databases/WSM_NEW`. They use the corpora's fixed, participant-grouped folds, frozen TRAIN-derived class weights, and external feature files. Place the audited audio availability CSV at `configs/manifests/sample_feature_availability.csv` and the frozen fusion cohort CSV at `configs/manifests/fusion_publication_cohort.csv`. These local runtime inputs contain cohort metadata and are excluded from Git. Existing upstream fit and selection provenance is unresolved. Some configurations share historical TEST sets.
+The configurations reference CARE at `/media/maxim/Databases/CARE` and WSM at `/media/maxim/Databases/WSM_NEW`. Both loaders use canonical folds and only check artifacts requested by the configuration. Missing or empty files exclude a recording with per-corpus and per-split counts. Malformed files raise an error when read. CARE targets are one-vs-rest encodings of the dataset categories. WSM uses the two explicit observed-label columns and masks missing values. Positive class weights are calculated from the eligible TRAIN recordings for each configured weighted task. The new populations and metrics can differ from archived publication runs.
 
 ## Configurations
 
@@ -50,10 +50,7 @@ Audio and fusion each use a shared tracking database at `logs/<subsystem>/mlflow
 
 ## Feature preparation and export
 
-Use the historical per-source availability audit to materialize the private publication cohort once.
-
 ```bash
-.venv/bin/python scripts/fusion/prepare_publication_cohort.py logs_old/logs/fusion/advanced/audit/availability.csv configs/manifests/fusion_publication_cohort.csv
 scripts/audio/run_audio_feature_extraction.sh configs/audio_feature_extraction/deep_phonological_gated_fold0.yaml /path/to/selected_audio_checkpoint.pt
 PYTHONPATH=src .venv/bin/python scripts/audio/audit_audio_artifacts.py configs/audio_feature_extraction/deep_phonological_gated_fold0.yaml
 ```
@@ -76,4 +73,4 @@ model:
     anchor_modality: audio_id2
 ```
 
-The cohort CSV fixes sample membership independently of `modalities`. Each source has `<source>_features` and `<source>_logits` inputs. Batches carry `observed_targets`, `target_mask`, source presence masks, and source feature valid and padding masks. GRAF owns the attention and anchor selection. The migration command writes a distinct model-only checkpoint with source-keyed projections and separate task queries. The historical checkpoint and its optimizer state stay in the original file.
+Each source has `<source>_features` and `<source>_logits` inputs. Batches carry `observed_targets`, `target_mask`, source presence masks, and source feature valid and padding masks. GRAF owns the attention and anchor selection. The migration command writes a distinct model-only checkpoint with source-keyed projections and separate task queries. The historical checkpoint and its optimizer state stay in the original file.

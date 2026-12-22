@@ -34,7 +34,6 @@ data:
     batch_size: 64
     care_root: /media/maxim/Databases/CARE
     fold: 4
-    manifest: configs/manifests/sample_feature_availability.csv
     num_workers: 8
     registry: /media/maxim/Databases/CARE/splits/features.json
     shuffle_train: true
@@ -45,17 +44,9 @@ data:
     - trillsson4_1
     - wav2vec_xlsr300m
     - egemaps_func
-    cohort_feature_families:
-    - emotionmsp_embeds
-    - emotionmsp_trajectories
-    - trillsson4_1
-    - wav2vec_xlsr300m
-    - egemaps_func
-    - disvoice_phonation_static
-    - disvoice_articulation_static
 experiment_info:
   params:
-    experiment_name: deep_egemaps_gated
+    experiment_name: native_splits_deep_egemaps_gated
     run_name: deep_egemaps_gated_fold4
     include_time: false
 logging:
@@ -72,7 +63,8 @@ loss:
   name: carewsm_multitask_balancing_loss
   params:
     method: equal
-    parkinson_pos_weight: 2.3594771241830066
+    weighted_tasks:
+    - parkinson
 metrics:
 - name: carewsm_masked_multitask_classification_metric
 model:

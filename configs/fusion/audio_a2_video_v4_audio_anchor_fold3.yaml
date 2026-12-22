@@ -3,12 +3,10 @@ data:
   params:
     care_root: /media/maxim/Databases/CARE
     wsm_root: /media/maxim/Databases/WSM_NEW
-    manifest: configs/manifests/sample_feature_availability.csv
     fold: 3
     batch_size: 32
     num_workers: 8
     shuffle_train: true
-    cohort_manifest: configs/manifests/fusion_publication_cohort.csv
     modalities:
     - audio_id2
     - video_4
@@ -22,8 +20,9 @@ model:
 loss:
   name: carewsm_weighted_multitask_bce_loss
   params:
-    depression_pos_weight: 1.739749430523918
-    parkinson_pos_weight: 2.4134980988593155
+    weighted_tasks:
+    - depression
+    - parkinson
 metrics:
 - name: carewsm_masked_multitask_classification_metric
 optimizer:
@@ -42,7 +41,7 @@ train:
     mixed_precision: true
 experiment_info:
   params:
-    experiment_name: audio_a2_video_v4_audio_anchor
+    experiment_name: native_splits_audio_a2_video_v4_audio_anchor
     run_name: audio_a2_video_v4_audio_anchor_fold3
     include_time: false
 callbacks:
