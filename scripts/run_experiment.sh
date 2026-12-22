@@ -33,6 +33,8 @@ python="$root/.venv/bin/python"
 chimera="$root/.venv/bin/chimera-ml"
 
 if [[ $action == train ]]; then
+    # The SQLite client creates an empty default directory even when the experiment has its own artifact root.
+    trap 'rmdir -- "$root/mlruns" 2>/dev/null || true' EXIT
     "$python" - "$config" <<'PY'
 from pathlib import Path
 import sys
@@ -50,7 +52,8 @@ client = MlflowClient(tracking_uri=f"sqlite:///{database}")
 if client.get_experiment_by_name(name) is None:
     client.create_experiment(name, artifact_location=(artifacts / name).as_uri())
 PY
-    exec "$chimera" train -c "$config"
+    "$chimera" train -c "$config"
+    exit
 fi
 
 eval_config=$(mktemp --suffix=.yaml)
