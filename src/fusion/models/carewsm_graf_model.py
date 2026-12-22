@@ -17,34 +17,24 @@ class CAREWSMGatedResidualAttentionFusionModel(BaseModel):
         self,
         feature_dimensions: dict[str, int],
         anchor_modality: str,
-        report_gate: bool = True,
-        report_raw_delta: bool = False,
-        separate_task_queries: bool = False,
     ) -> None:
         super().__init__()
         if not feature_dimensions:
             raise ValueError("Configure at least one attention source")
 
         self.anchor_modality = anchor_modality
-        self.attention_sources = tuple(feature_dimensions)
-        self.report_gate = report_gate
-        self.report_raw_delta = report_raw_delta
         self.projections = nn.ModuleDict(
             {
-                modality.split("_", 1)[0]: nn.Sequential(
+                modality: nn.Sequential(
                     nn.LayerNorm(dimension), nn.Linear(dimension, 64), nn.GELU()
                 )
                 for modality, dimension in feature_dimensions.items()
             }
         )
         self.attention = nn.MultiheadAttention(64, 4, batch_first=True)
-        if separate_task_queries:
-            self.queries = nn.ParameterList(
-                [nn.Parameter(torch.zeros(1, 64)) for _ in range(2)]
-            )
-        else:
-            self.queries = nn.Parameter(torch.zeros(2, 1, 64))
-
+        self.queries = nn.ParameterList(
+            [nn.Parameter(torch.zeros(1, 64)) for _ in range(2)]
+        )
         self.norm = nn.LayerNorm(64)
         self.delta_heads = nn.ModuleList([nn.Linear(64, 1) for _ in range(2)])
         self.gates = nn.ModuleList([nn.Linear(64, 1) for _ in range(2)])
@@ -55,10 +45,8 @@ class CAREWSMGatedResidualAttentionFusionModel(BaseModel):
     def forward(self, batch: Batch) -> ModelOutput:
         tokens = torch.stack(
             [
-                self.projections[source.split("_", 1)[0]](
-                    batch.inputs[f"{source}_features"][:, 0].float()
-                )
-                for source in self.attention_sources
+                projection(batch.inputs[f"{source}_features"][:, 0].float())
+                for source, projection in self.projections.items()
             ],
             dim=1,
         )
@@ -75,14 +63,15 @@ class CAREWSMGatedResidualAttentionFusionModel(BaseModel):
         gate = torch.cat(gates, dim=1)
         correction = raw_delta * gate
         base_logits = batch.inputs[f"{self.anchor_modality}_logits"].float()
-        auxiliary = {
-            "base_logits": base_logits,
-            "delta": raw_delta if self.report_raw_delta else correction,
-        }
-        if self.report_gate:
-            auxiliary["gate"] = gate
+        return ModelOutput(
+            preds=base_logits + correction,
+            aux={
+                "base_logits": base_logits,
+                "delta": raw_delta,
+                "gate": gate,
+            },
+        )
 
-        return ModelOutput(preds=base_logits + correction, aux=auxiliary)
 
 
 @MODELS.register("carewsm_graf_model")

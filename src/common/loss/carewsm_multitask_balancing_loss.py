@@ -146,7 +146,7 @@ class CAREWSMMultitaskBalancingLoss(BaseLoss):
                 self._private_p.append(index)
             else:
                 raise ValueError(
-                    f"Unclassified multitask parameter {name}. Set separate_task_queries for GRAF."
+                    f"Unclassified multitask parameter {name}."
                 )
 
         if not self._shared or not self._private_d or not self._private_p:
