@@ -1,0 +1,17 @@
+trials:
+  - optimizer.params.lr: 0.00005
+
+  - optimizer.params.lr: 0.00002
+
+  - optimizer.params.lr: 0.00001
+
+  - optimizer.params.weight_decay: 0.01
+
+  - optimizer.params.weight_decay: 0.1
+
+  - data.params.batch_size: 64
+
+  - data.params.batch_size: 128
+
+  - optimizer.params.lr: 0.00005
+    optimizer.params.weight_decay: 0.1

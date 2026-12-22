@@ -2,7 +2,7 @@
 /.venv
 /logs/
 /logs_old/
-/logs_old_old/
+/mlruns/
 
 # Python/build artifacts
 **/__pycache__/
