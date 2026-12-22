@@ -1,6 +1,3 @@
-from textgrid import TextGrid
-
-
 def extract_participant_turns(rttm_path, max_gap=3.0, min_turn_duration=0.3):
     """
         Identify participant conversation turns, provided that
@@ -85,6 +82,8 @@ def transcript_substrings_from_textgrid(turn_times, textgrid_path):
     turn_transcripts : list of str
         One transcript per turn.
     """
+
+    from textgrid import TextGrid
 
     tg = TextGrid.fromFile(textgrid_path)
 
