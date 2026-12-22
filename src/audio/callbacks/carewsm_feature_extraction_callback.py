@@ -1,71 +1,73 @@
-"""Persist fold-specific recording representations from cached evaluation outputs."""
+"""Save recording-level audio embeddings and predictions."""
 
-from __future__ import annotations
-
-import json
-import hashlib
 import pickle
 from pathlib import Path
 from typing import Any
 
-import numpy as np
+import torch
 from chimera_ml.callbacks.base import BaseCallback
 from chimera_ml.core.registry import CALLBACKS
+from chimera_ml.training.builders import BuildContext
+
+from audio.data.carewsm_audio_datamodule import CAREWSMAudioDataModule
 
 
 class CAREWSMFeatureExtractionCallback(BaseCallback):
-    """Write new recording pickles without replacing existing extraction results."""
+    """Export cached audio embeddings for each recording."""
 
     def __init__(
         self,
-        source: str,
+        name: str,
         fold: int,
-        care_root: str,
-        wsm_root: str,
-        report_path: str,
+        care_root: Path,
+        wsm_root: Path,
     ) -> None:
-        self.source = source
+        self.name = name
         self.fold = fold
-        self.artifact_id = f"{source}_fold{fold}"
-        self.roots = {"CARE": Path(care_root), "WSM": Path(wsm_root)}
-        self.report_path = Path(report_path)
-
-    def on_epoch_end(self, trainer: Any, epoch: int, logs: dict[str, float]) -> None:
-        del epoch, logs
-        digest = hashlib.sha256()
-        for name, value in sorted(trainer.model.state_dict().items()):
-            digest.update(name.encode())
-            digest.update(value.detach().cpu().numpy().tobytes())
-        checkpoint_id = digest.hexdigest()[:16]
-        artifact_id = f"{self.artifact_id}-{checkpoint_id}"
-        report: dict[str, Any] = {
-            "source": self.source,
-            "fold": self.fold,
-            "artifact_id": artifact_id,
-            "created": 0,
-            "existing": 0,
-            "failed": [],
-            "loaders": {},
+        self.roots = {
+            "CARE": care_root,
+            "WSM": wsm_root,
         }
+
+    def on_epoch_end(
+        self,
+        trainer: Any,
+        epoch: int,
+        logs: dict[str, float],
+    ) -> None:
         for split, cached in trainer.cached_outputs.items():
-            counts = {"created": 0, "existing": 0, "failed": 0}
-            report["loaders"][split] = counts
-            if cached.features is None or cached.sample_meta is None:
-                raise ValueError(f"Missing extraction cache for {split}")
+            if not isinstance(cached.features, torch.Tensor):
+                raise ValueError(f"Missing feature tensor for {split}")
 
-            features = cached.features.detach().cpu().numpy()
-            logits = cached.preds.detach().cpu().numpy()
-            if features.ndim != 2 or features.shape[1] == 0 or features.shape[1] % 3:
-                raise ValueError("expected packed [batch, 3 * embedding_dim] features")
+            if not isinstance(cached.preds, torch.Tensor):
+                raise ValueError(f"Missing prediction tensor for {split}")
 
-            embedding_dim = features.shape[1] // 3
+            if cached.sample_meta is None:
+                raise ValueError(f"Missing sample metadata for {split}")
 
-            for values, prediction, meta in zip(
-                features, logits, cached.sample_meta, strict=True
+            features = cached.features.float()
+            logits = cached.preds.float()
+
+            if (
+                features.ndim != 2
+                or features.shape[1] == 0
+                or features.shape[1] % 3 != 0
             ):
-                prediction = prediction.astype(np.float32)
+                raise ValueError("Expected features [N, 3 * D]")
+
+            if logits.shape != (features.shape[0], 2):
+                raise ValueError("Expected logits [N, 2]")
+
+            if len(cached.sample_meta) != features.shape[0]:
+                raise ValueError("Features and metadata counts do not match")
+
+            shared, depression, parkinson = features.chunk(3, dim=-1)
+            probs = logits.sigmoid()
+
+            for index, meta in enumerate(cached.sample_meta):
                 profile = str(meta["profile_id"]).removeprefix("PROFILE_")
                 video = str(meta["video_id"]).removeprefix("VIDEO_")
+
                 path = (
                     self.roots[meta["corpus"]]
                     / "extracted_unimodal"
@@ -73,53 +75,46 @@ class CAREWSMFeatureExtractionCallback(BaseCallback):
                     / meta["subgroup"]
                     / f"PROFILE_{profile}"
                     / f"VIDEO_{video}"
-                    / f"{self.source}_fold{self.fold}.pickle"
+                    / f"{self.name}_fold{self.fold}.pickle"
                 )
-                if path.exists():
-                    with path.open("rb") as handle:
-                        existing = pickle.load(handle)
-                    if existing.get("artifact_id") != artifact_id:
-                        raise ValueError(
-                            f"Artifact identity mismatch for existing file: {path}"
-                        )
-                    counts["existing"] += 1
-                    report["existing"] += 1
-                    continue
 
                 payload = {
-                    "shared_features": values[None, :embedding_dim].astype(np.float32),
-                    "depression_features": values[
-                        None, embedding_dim : 2 * embedding_dim
-                    ].astype(np.float32),
-                    "pd_features": values[None, 2 * embedding_dim :].astype(np.float32),
-                    "logits": prediction,
-                    "probs": (1.0 / (1.0 + np.exp(-prediction))).astype(np.float32),
-                    "artifact_id": artifact_id,
+                    "shared_features": shared[index:index + 1].numpy(),
+                    "depression_features": depression[index:index + 1].numpy(),
+                    "pd_features": parkinson[index:index + 1].numpy(),
+                    "logits": logits[index].numpy(),
+                    "probs": probs[index].numpy(),
                 }
-                try:
-                    path.parent.mkdir(parents=True, exist_ok=True)
-                    with path.open("xb") as handle:
-                        pickle.dump(payload, handle, protocol=pickle.HIGHEST_PROTOCOL)
-                except FileExistsError:
-                    counts["existing"] += 1
-                    report["existing"] += 1
-                except (OSError, pickle.PickleError) as exc:
-                    counts["failed"] += 1
-                    report["failed"].append({"path": str(path), "error": str(exc)})
-                else:
-                    counts["created"] += 1
-                    report["created"] += 1
 
-        self.report_path.parent.mkdir(parents=True, exist_ok=True)
-        with self.report_path.open("w", encoding="utf-8") as handle:
-            json.dump(report, handle, indent=2, sort_keys=True)
+                path.parent.mkdir(parents=True, exist_ok=True)
 
-        if report["failed"]:
-            raise RuntimeError(f"Some audio exports failed. See {self.report_path}")
+                with path.open("wb") as handle:
+                    pickle.dump(
+                        payload,
+                        handle,
+                        protocol=pickle.HIGHEST_PROTOCOL,
+                    )
+
+            self._info(
+                trainer,
+                f"Extracted {len(cached.sample_meta)} recordings from {split}",
+            )
 
 
 @CALLBACKS.register("carewsm_feature_extraction_callback")
 def carewsm_feature_extraction_callback(
-    context: Any | None = None, **params: Any
+    name: str,
+    context: BuildContext,
 ) -> CAREWSMFeatureExtractionCallback:
-    return CAREWSMFeatureExtractionCallback(**params)
+    """Build the audio feature extraction callback."""
+    datamodule = context.get("data.module")
+
+    if not isinstance(datamodule, CAREWSMAudioDataModule):
+        raise ValueError("CAREWSMAudioDataModule is required")
+
+    return CAREWSMFeatureExtractionCallback(
+        name=name,
+        fold=datamodule.fold,
+        care_root=datamodule.care_root,
+        wsm_root=datamodule.wsm_root,
+    )

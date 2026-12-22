@@ -80,7 +80,11 @@ class CAREWSMGatedAudioModel(BaseModel):
         return ModelOutput(
             preds=logits,
             aux={
-                "features": features,
+                "features": torch.cat(
+                    [features, depression_features, parkinson_features],
+                    dim=-1,
+                ),
+                "shared_features": features,
                 "depression_features": depression_features,
                 "pd_features": parkinson_features,
                 "logits": logits,

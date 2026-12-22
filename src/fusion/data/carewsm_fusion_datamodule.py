@@ -92,8 +92,16 @@ class CAREWSMFusionDataModule(DataModule):
         }
         super().__init__(
             train_dataset=datasets["train"],
-            val_dataset={name: datasets[name] for name in ("val_care", "val_wsm")},
-            test_dataset={name: datasets[name] for name in ("test_care", "test_wsm")},
+            val_dataset={
+                name: datasets[name]
+                for name in (
+                    "val_care",
+                    "val_wsm",
+                    "test_care",
+                    "test_wsm",
+                )
+            },
+            test_dataset=None,
             batch_size=batch_size,
             num_workers=num_workers,
             pin_memory=False,
@@ -106,9 +114,6 @@ class CAREWSMFusionDataModule(DataModule):
         context.set("data.module", self)
         context.set("data.fold", self.fold)
         context.set("data.modalities", self.modalities)
-        context.set(
-            "data.provenance_status", "Unknown upstream fit and selection provenance"
-        )
         for name, records in self.populations.items():
             context.set(f"data.{name}_count", len(records))
 

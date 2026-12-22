@@ -63,7 +63,7 @@ callbacks:
     patience: 7
 - name: carewsm_summary_callback
   params:
-    filename: summary.txt
+    filename: summary.csv
 - name: snapshot_callback
   params:
     log_path: logs/fusion

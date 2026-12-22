@@ -1,6 +1,8 @@
 # Local runtime
 /.venv
 /logs/
+/logs_old/
+/logs_old_old/
 
 # Python/build artifacts
 **/__pycache__/

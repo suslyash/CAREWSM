@@ -53,17 +53,11 @@ class CAREWSMFusionDataset(Dataset[dict[str, Any]]):
             [float("nan") if label is None else label for label in labels],
             dtype=torch.float32,
         )
-        metadata = {
-            "corpus": record["corpus"],
-            "sample_id": record["sample_id"],
-            "profile_id": record["profile_id"],
-            "video_id": record["video_id"],
-            "label_id": record["label_id"],
-            "subgroup": record["subgroup"],
-            "artifact_paths": {
-                key: str(path) for key, path in record["artifact_paths"].items()
+
+        return {
+            "inputs": inputs,
+            "targets": targets,
+            "meta": {
+                "observed_targets": observed,
             },
-            "provenance_status": "Unknown upstream fit and selection provenance",
-            "observed_targets": observed,
         }
-        return {"inputs": inputs, "targets": targets, "meta": metadata}

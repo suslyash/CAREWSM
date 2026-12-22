@@ -1,11 +1,9 @@
 callbacks:
 - name: carewsm_feature_extraction_callback
   params:
-    source: audio_id1
-    fold: 4
-    care_root: /media/maxim/Databases/CARE
-    wsm_root: /media/maxim/Databases/WSM_NEW
-    report_path: logs/audio/extraction/deep_gated_fold4.json
+    name: audio_id11
+- name: carewsm_validation_monitor_callback
+  params: {}
 data:
   name: carewsm_audio_datamodule
   params:

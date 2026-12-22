@@ -2,20 +2,20 @@
 
 import json
 import logging
-from collections import Counter
 from pathlib import Path
 from typing import Any
 
 from chimera_ml.core.registry import DATAMODULES
 from chimera_ml.data.datamodule import DataModule
+from chimera_ml.training.builders import BuildContext
 
 from audio.data.carewsm_audio_dataset import CAREWSMAudioDataset
 from common.carewsm_collate import carewsm_collate
-from common.carewsm_split_metadata import canonical_samples, unavailable_artifacts
+from common.carewsm_split_metadata import canonical_samples
 
 
 class CAREWSMAudioDataModule(DataModule):
-    """Select recordings using only the configured native features."""
+    """Build canonical audio fold datasets."""
 
     def __init__(
         self,
@@ -29,7 +29,7 @@ class CAREWSMAudioDataModule(DataModule):
         shuffle_train: bool = True,
     ) -> None:
         if fold not in range(5):
-            raise ValueError("fold must be in [0, 4]")
+            raise ValueError("Fold must be in [0, 4]")
 
         if not feature_families or len(set(feature_families)) != len(feature_families):
             raise ValueError(
@@ -37,26 +37,47 @@ class CAREWSMAudioDataModule(DataModule):
             )
 
         self.fold = fold
+        self.care_root = Path(care_root)
+        self.wsm_root = Path(wsm_root)
         self.feature_families = feature_families
-        specs = json.loads(Path(registry).read_text(encoding="utf-8"))["sources"]
-        if any(
-            family not in specs or specs[family]["modality"] != "audio"
-            for family in feature_families
-        ):
-            raise ValueError(
-                "All configured feature families must be present in the audio registry"
-            )
+
+        specs = json.loads(
+            Path(registry).read_text(encoding="utf-8")
+        )["sources"]
+
+        for family in feature_families:
+            if family not in specs or specs[family]["modality"] != "audio":
+                raise ValueError(f"Unknown audio feature family: {family}")
+
+            if specs[family]["format"] not in ("csv", "npz"):
+                raise ValueError(f"Unsupported feature format for {family}")
+
+            if (
+                specs[family]["format"] == "npz"
+                and family != "emotionmsp_embeds"
+                and not specs[family].get("embedding_keys")
+            ):
+                raise ValueError(f"Missing embedding keys for {family}")
 
         populations = {
             name: []
-            for name in ("train", "val_care", "val_wsm", "test_care", "test_wsm")
+            for name in (
+                "train",
+                "val_care",
+                "val_wsm",
+                "test_care",
+                "test_wsm",
+            )
         }
-        excluded = Counter()
-        unavailable = Counter()
-        for corpus, root in (("CARE", Path(care_root)), ("WSM", Path(wsm_root))):
+
+        for corpus, root in (
+            ("CARE", self.care_root),
+            ("WSM", self.wsm_root),
+        ):
             for population, record in canonical_samples(root, corpus, fold):
                 profile = record["profile_id"].removeprefix("PROFILE_")
                 video = record["video_id"].removeprefix("VIDEO_")
+
                 directory = (
                     root
                     / "extracted"
@@ -65,44 +86,52 @@ class CAREWSMAudioDataModule(DataModule):
                     / f"PROFILE_{profile}"
                     / f"VIDEO_{video}"
                 )
-                paths = {
+
+                record["feature_paths"] = {
                     family: directory / specs[family]["file"]
                     for family in feature_families
                 }
-                missing = unavailable_artifacts(paths)
-                if missing:
-                    excluded[(corpus, population)] += 1
-                    unavailable.update((corpus, population, name) for name in missing)
-                    continue
-
-                record["feature_paths"] = paths
                 populations[population].append(record)
 
         logger = logging.getLogger(__name__)
-        for (corpus, population), count in excluded.items():
-            missing_counts = {
-                name: total
-                for (dataset, split, name), total in unavailable.items()
-                if dataset == corpus and split == population
-            }
-            logger.warning(
-                "%s %s fold %d excluded %d samples with missing or empty artifacts: %s",
-                corpus,
-                population,
+        datasets = {}
+
+        for name, records in populations.items():
+            logger.info(
+                "Loading %s dataset for fold %d",
+                name,
                 fold,
-                count,
-                missing_counts,
             )
 
-        self.populations = populations
-        datasets = {
-            name: CAREWSMAudioDataset(records, feature_families, specs)
-            for name, records in populations.items()
+            dataset = CAREWSMAudioDataset(
+                records=records,
+                feature_families=feature_families,
+                feature_specs=specs,
+            )
+
+            if len(dataset) == 0:
+                raise ValueError(
+                    f"No valid recordings in {name} for fold {fold}"
+                )
+
+            datasets[name] = dataset
+
+        self.populations = {
+            name: dataset.records
+            for name, dataset in datasets.items()
         }
+
         super().__init__(
             train_dataset=datasets["train"],
-            val_dataset={name: datasets[name] for name in ("val_care", "val_wsm")},
-            test_dataset={name: datasets[name] for name in ("test_care", "test_wsm")},
+            val_dataset={
+                name: datasets[name]
+                for name in (
+                    "val_care",
+                    "val_wsm",
+                    "test_care",
+                    "test_wsm",
+                )
+            },
             batch_size=batch_size,
             num_workers=num_workers,
             pin_memory=False,
@@ -110,19 +139,21 @@ class CAREWSMAudioDataModule(DataModule):
             collate_fn=carewsm_collate,
         )
 
-    def describe_context(self, context: Any) -> None:
+    def describe_context(self, context: BuildContext) -> None:
         """Expose fold, feature selection, and population sizes."""
         context.set("data.module", self)
         context.set("data.fold", self.fold)
         context.set("data.feature_families", self.feature_families)
         context.set("data.pooling", "independent_mean")
+
         for name, records in self.populations.items():
             context.set(f"data.{name}_count", len(records))
 
 
 @DATAMODULES.register("carewsm_audio_datamodule")
 def carewsm_audio_datamodule(
-    context: Any | None = None, **params: Any
+    context: BuildContext | None = None,
+    **params: Any,
 ) -> CAREWSMAudioDataModule:
     """Build the native audio fold loaders."""
     return CAREWSMAudioDataModule(**params)

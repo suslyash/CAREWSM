@@ -27,7 +27,7 @@ def format_number(value: Any) -> str:
 class CAREWSMSummaryCallback(BaseCallback):
     """Write Chimera's completed epoch logs to one wide summary row."""
 
-    def __init__(self, filename: str = "summary.txt") -> None:
+    def __init__(self, filename: str = "summary.csv") -> None:
         self.filename = filename
         self._path: Path | None = None
         self._rows: dict[int, dict[str, Any]] = {}
@@ -83,7 +83,7 @@ class CAREWSMSummaryCallback(BaseCallback):
 @CALLBACKS.register("carewsm_summary_callback")
 def carewsm_summary_callback(
     context: Any | None = None,
-    filename: str = "summary.txt",
+    filename: str = "summary.csv",
     **params: Any,
 ) -> CAREWSMSummaryCallback:
     """Build the per-epoch summary writer."""

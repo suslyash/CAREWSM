@@ -48,11 +48,6 @@ experiment_info:
 callbacks:
 - name: carewsm_validation_monitor_callback
   params: {}
-- name: carewsm_initial_validation_callback
-  params:
-    log_path: logs/fusion
-    experiment_name: video_v4_text_t10_audio_a2_anchor
-    run_name: video_v4_text_t10_audio_a2_anchor_fold3
 - name: checkpoint_callback
   params:
     filename_template: epoch={epoch}_{monitor}={value:.4f}.pt
@@ -69,7 +64,7 @@ callbacks:
     patience: 7
 - name: carewsm_summary_callback
   params:
-    filename: summary.txt
+    filename: summary.csv
 logging:
 - name: console_file_logger
   params:

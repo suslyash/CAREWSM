@@ -17,7 +17,7 @@ callbacks:
     patience: 7
 - name: carewsm_summary_callback
   params:
-    filename: summary.txt
+    filename: summary.csv
 - name: carewsm_multitask_balancing_callback
   params: {}
 - name: snapshot_callback

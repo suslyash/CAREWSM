@@ -1,0 +1,1125 @@
+
+================================================================================
+audio_id1 -> audio_id11
+================================================================================
+
+FOLD 0
+
+CARE validation:
+  depression:
+    Old samples: 327
+    New samples: 352
+    Common samples: 327
+    Old all UAR:    0.832757
+    Old common UAR: 0.832757
+    New common UAR: 0.832757
+    New all UAR:    0.834149
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.1392 pp
+  parkinson:
+    Old samples: 327
+    New samples: 352
+    Common samples: 327
+    Old all UAR:    0.837817
+    Old common UAR: 0.837817
+    New common UAR: 0.837817
+    New all UAR:    0.845172
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.7355 pp
+
+WSM validation:
+  depression:
+    Old samples: 867
+    New samples: 877
+    Common samples: 867
+    Old all UAR:    0.782877
+    Old common UAR: 0.782877
+    New common UAR: 0.782877
+    New all UAR:    0.777567
+    Implementation delta: +0.0000 pp
+    Population delta:     -0.5310 pp
+  parkinson:
+    Old samples: 549
+    New samples: 552
+    Common samples: 549
+    Old all UAR:    0.898031
+    Old common UAR: 0.898031
+    New common UAR: 0.898031
+    New all UAR:    0.898698
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0667 pp
+
+Artifact counts:
+  matched: 10273
+  old_only: 0
+  new_only: 188
+  neither: 3
+
+Feature comparison:
+  shared_features: exact=10161/10273, close=10161/10273, invalid=0, MAE=9.24358099e-07, max_error=9.90390778e-04
+  depression_features: exact=10161/10273, close=10161/10273, invalid=0, MAE=3.29558941e-06, max_error=3.90625000e-03
+  pd_features: exact=10161/10273, close=10161/10273, invalid=0, MAE=3.31656507e-06, max_error=3.90625000e-03
+  logits: exact=10195/10273, close=10195/10273, invalid=0, MAE=9.10581197e-06, max_error=3.90625000e-03
+  probs: exact=0/10273, close=4021/10273, invalid=0, MAE=8.55504906e-05, max_error=7.75635242e-04
+
+Changed predictions:
+  depression: 0/10273
+  parkinson: 0/10273
+
+Overall validation UAR:
+  old_all: 0.837871
+  old_common: 0.837871
+  new_common: 0.837871
+  new_all: 0.838897
+  Old population delta: +0.0000 pp
+  Implementation delta: +0.0000 pp
+  New population delta: +0.1026 pp
+  Total delta:          +0.1026 pp
+
+FOLD 1
+
+CARE validation:
+  depression:
+    Old samples: 330
+    New samples: 345
+    Common samples: 330
+    Old all UAR:    0.909750
+    Old common UAR: 0.909750
+    New common UAR: 0.909750
+    New all UAR:    0.889612
+    Implementation delta: +0.0000 pp
+    Population delta:     -2.0138 pp
+  parkinson:
+    Old samples: 330
+    New samples: 345
+    Common samples: 330
+    Old all UAR:    0.859767
+    Old common UAR: 0.859767
+    New common UAR: 0.859767
+    New all UAR:    0.860357
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0590 pp
+
+WSM validation:
+  depression:
+    Old samples: 841
+    New samples: 852
+    Common samples: 841
+    Old all UAR:    0.712948
+    Old common UAR: 0.712948
+    New common UAR: 0.712948
+    New all UAR:    0.710093
+    Implementation delta: +0.0000 pp
+    Population delta:     -0.2854 pp
+  parkinson:
+    Old samples: 547
+    New samples: 555
+    Common samples: 547
+    Old all UAR:    0.897045
+    Old common UAR: 0.897045
+    New common UAR: 0.897045
+    New all UAR:    0.887997
+    Implementation delta: +0.0000 pp
+    Population delta:     -0.9048 pp
+
+Artifact counts:
+  matched: 10273
+  old_only: 0
+  new_only: 188
+  neither: 3
+
+Feature comparison:
+  shared_features: exact=10162/10273, close=10162/10273, invalid=0, MAE=1.00800234e-06, max_error=1.46484375e-03
+  depression_features: exact=10162/10273, close=10162/10273, invalid=0, MAE=2.63430388e-06, max_error=2.92968750e-03
+  pd_features: exact=10162/10273, close=10162/10273, invalid=0, MAE=2.68967990e-06, max_error=3.90625000e-03
+  logits: exact=10206/10273, close=10206/10273, invalid=0, MAE=4.24674246e-06, max_error=1.95312500e-03
+  probs: exact=0/10273, close=2007/10273, invalid=0, MAE=9.36477213e-05, max_error=7.46071339e-04
+
+Changed predictions:
+  depression: 0/10273
+  parkinson: 0/10273
+
+Overall validation UAR:
+  old_all: 0.844877
+  old_common: 0.844877
+  new_common: 0.844877
+  new_all: 0.837015
+  Old population delta: +0.0000 pp
+  Implementation delta: +0.0000 pp
+  New population delta: -0.7863 pp
+  Total delta:          -0.7863 pp
+
+FOLD 2
+
+CARE validation:
+  depression:
+    Old samples: 318
+    New samples: 335
+    Common samples: 318
+    Old all UAR:    0.778852
+    Old common UAR: 0.778852
+    New common UAR: 0.778852
+    New all UAR:    0.794726
+    Implementation delta: +0.0000 pp
+    Population delta:     +1.5874 pp
+  parkinson:
+    Old samples: 318
+    New samples: 335
+    Common samples: 318
+    Old all UAR:    0.855288
+    Old common UAR: 0.855288
+    New common UAR: 0.855288
+    New all UAR:    0.856165
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0877 pp
+
+WSM validation:
+  depression:
+    Old samples: 837
+    New samples: 847
+    Common samples: 837
+    Old all UAR:    0.688346
+    Old common UAR: 0.688346
+    New common UAR: 0.688346
+    New all UAR:    0.684888
+    Implementation delta: +0.0000 pp
+    Population delta:     -0.3459 pp
+  parkinson:
+    Old samples: 544
+    New samples: 552
+    Common samples: 544
+    Old all UAR:    0.895024
+    Old common UAR: 0.895024
+    New common UAR: 0.895024
+    New all UAR:    0.881474
+    Implementation delta: +0.0000 pp
+    Population delta:     -1.3550 pp
+
+Artifact counts:
+  matched: 10273
+  old_only: 0
+  new_only: 188
+  neither: 3
+
+Feature comparison:
+  shared_features: exact=10196/10273, close=10196/10273, invalid=0, MAE=6.19203770e-07, max_error=1.34277344e-03
+  depression_features: exact=10196/10273, close=10196/10273, invalid=0, MAE=2.46642521e-06, max_error=3.90625000e-03
+  pd_features: exact=10196/10273, close=10196/10273, invalid=0, MAE=2.55118046e-06, max_error=3.90625000e-03
+  logits: exact=10225/10273, close=10225/10273, invalid=0, MAE=9.18527709e-06, max_error=3.90625000e-03
+  probs: exact=0/10273, close=4687/10273, invalid=0, MAE=8.58333942e-05, max_error=8.83519650e-04
+
+Changed predictions:
+  depression: 0/10273
+  parkinson: 0/10273
+
+Overall validation UAR:
+  old_all: 0.804378
+  old_common: 0.804378
+  new_common: 0.804378
+  new_all: 0.804313
+  Old population delta: +0.0000 pp
+  Implementation delta: +0.0000 pp
+  New population delta: -0.0064 pp
+  Total delta:          -0.0064 pp
+
+FOLD 3
+
+CARE validation:
+  depression:
+    Old samples: 314
+    New samples: 331
+    Common samples: 314
+    Old all UAR:    0.823861
+    Old common UAR: 0.823861
+    New common UAR: 0.823861
+    New all UAR:    0.822265
+    Implementation delta: +0.0000 pp
+    Population delta:     -0.1596 pp
+  parkinson:
+    Old samples: 314
+    New samples: 331
+    Common samples: 314
+    Old all UAR:    0.666223
+    Old common UAR: 0.666223
+    New common UAR: 0.666223
+    New all UAR:    0.667433
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.1210 pp
+
+WSM validation:
+  depression:
+    Old samples: 844
+    New samples: 852
+    Common samples: 844
+    Old all UAR:    0.747193
+    Old common UAR: 0.747193
+    New common UAR: 0.747193
+    New all UAR:    0.741016
+    Implementation delta: +0.0000 pp
+    Population delta:     -0.6178 pp
+  parkinson:
+    Old samples: 567
+    New samples: 576
+    Common samples: 567
+    Old all UAR:    0.914537
+    Old common UAR: 0.914537
+    New common UAR: 0.914537
+    New all UAR:    0.905751
+    Implementation delta: +0.0000 pp
+    Population delta:     -0.8786 pp
+
+Artifact counts:
+  matched: 10273
+  old_only: 0
+  new_only: 188
+  neither: 3
+
+Feature comparison:
+  shared_features: exact=10202/10273, close=10202/10273, invalid=0, MAE=5.58692371e-07, max_error=1.08337402e-03
+  depression_features: exact=10202/10273, close=10202/10273, invalid=0, MAE=2.61339150e-06, max_error=3.90625000e-03
+  pd_features: exact=10202/10273, close=10202/10273, invalid=0, MAE=2.49383110e-06, max_error=3.90625000e-03
+  logits: exact=10219/10273, close=10219/10273, invalid=0, MAE=1.00957840e-05, max_error=7.81250000e-03
+  probs: exact=0/10273, close=4594/10273, invalid=0, MAE=8.51576342e-05, max_error=1.92642212e-03
+
+Changed predictions:
+  depression: 0/10273
+  parkinson: 0/10273
+
+Overall validation UAR:
+  old_all: 0.787954
+  old_common: 0.787954
+  new_common: 0.787954
+  new_all: 0.784116
+  Old population delta: +0.0000 pp
+  Implementation delta: +0.0000 pp
+  New population delta: -0.3838 pp
+  Total delta:          -0.3838 pp
+
+FOLD 4
+
+CARE validation:
+  depression:
+    Old samples: 337
+    New samples: 350
+    Common samples: 337
+    Old all UAR:    0.911789
+    Old common UAR: 0.911789
+    New common UAR: 0.911789
+    New all UAR:    0.904274
+    Implementation delta: +0.0000 pp
+    Population delta:     -0.7515 pp
+  parkinson:
+    Old samples: 337
+    New samples: 350
+    Common samples: 337
+    Old all UAR:    0.930984
+    Old common UAR: 0.930984
+    New common UAR: 0.930984
+    New all UAR:    0.931031
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0047 pp
+
+WSM validation:
+  depression:
+    Old samples: 848
+    New samples: 853
+    Common samples: 848
+    Old all UAR:    0.796601
+    Old common UAR: 0.796601
+    New common UAR: 0.796601
+    New all UAR:    0.793707
+    Implementation delta: +0.0000 pp
+    Population delta:     -0.2894 pp
+  parkinson:
+    Old samples: 543
+    New samples: 550
+    Common samples: 543
+    Old all UAR:    0.910930
+    Old common UAR: 0.910930
+    New common UAR: 0.910930
+    New all UAR:    0.904803
+    Implementation delta: +0.0000 pp
+    Population delta:     -0.6128 pp
+
+Artifact counts:
+  matched: 10273
+  old_only: 0
+  new_only: 188
+  neither: 3
+
+Feature comparison:
+  shared_features: exact=10160/10273, close=10160/10273, invalid=0, MAE=8.75808025e-07, max_error=1.03759766e-03
+  depression_features: exact=10160/10273, close=10160/10273, invalid=0, MAE=3.58918992e-06, max_error=3.90625000e-03
+  pd_features: exact=10160/10273, close=10160/10273, invalid=0, MAE=3.76858896e-06, max_error=3.90625000e-03
+  logits: exact=10195/10273, close=10195/10273, invalid=0, MAE=1.42896116e-05, max_error=7.81250000e-03
+  probs: exact=0/10273, close=4956/10273, invalid=0, MAE=7.68824342e-05, max_error=1.94978714e-03
+
+Changed predictions:
+  depression: 0/10273
+  parkinson: 0/10273
+
+Overall validation UAR:
+  old_all: 0.887576
+  old_common: 0.887576
+  new_common: 0.887576
+  new_all: 0.883454
+  Old population delta: +0.0000 pp
+  Implementation delta: +0.0000 pp
+  New population delta: -0.4122 pp
+  Total delta:          -0.4122 pp
+
+Mean validation UAR across five folds:
+  old_all: 0.832531
+  old_common: 0.832531
+  new_common: 0.832531
+  new_all: 0.829559
+
+================================================================================
+audio_id2 -> audio_id21
+================================================================================
+
+FOLD 0
+
+CARE validation:
+  depression:
+    Old samples: 327
+    New samples: 333
+    Common samples: 327
+    Old all UAR:    0.816611
+    Old common UAR: 0.816611
+    New common UAR: 0.816611
+    New all UAR:    0.817398
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0787 pp
+  parkinson:
+    Old samples: 327
+    New samples: 333
+    Common samples: 327
+    Old all UAR:    0.797310
+    Old common UAR: 0.797310
+    New common UAR: 0.797310
+    New all UAR:    0.798636
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.1327 pp
+
+WSM validation:
+  depression:
+    Old samples: 867
+    New samples: 867
+    Common samples: 867
+    Old all UAR:    0.781057
+    Old common UAR: 0.781057
+    New common UAR: 0.781057
+    New all UAR:    0.781057
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+  parkinson:
+    Old samples: 549
+    New samples: 549
+    Common samples: 549
+    Old all UAR:    0.904449
+    Old common UAR: 0.904449
+    New common UAR: 0.904449
+    New all UAR:    0.904449
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+
+Artifact counts:
+  matched: 10273
+  old_only: 0
+  new_only: 9
+  neither: 182
+
+Feature comparison:
+  shared_features: exact=10167/10273, close=10167/10273, invalid=0, MAE=8.64394995e-07, max_error=1.46484375e-03
+  depression_features: exact=10167/10273, close=10167/10273, invalid=0, MAE=3.04254001e-06, max_error=3.90625000e-03
+  pd_features: exact=10167/10273, close=10167/10273, invalid=0, MAE=3.17490232e-06, max_error=3.90625000e-03
+  logits: exact=10191/10273, close=10191/10273, invalid=0, MAE=1.15848268e-05, max_error=3.90625000e-03
+  probs: exact=0/10273, close=4050/10273, invalid=0, MAE=9.30588816e-05, max_error=8.45193863e-04
+
+Changed predictions:
+  depression: 0/10273
+  parkinson: 0/10273
+
+Overall validation UAR:
+  old_all: 0.824857
+  old_common: 0.824857
+  new_common: 0.824857
+  new_all: 0.825385
+  Old population delta: +0.0000 pp
+  Implementation delta: +0.0000 pp
+  New population delta: +0.0528 pp
+  Total delta:          +0.0528 pp
+
+FOLD 1
+
+CARE validation:
+  depression:
+    Old samples: 330
+    New samples: 331
+    Common samples: 330
+    Old all UAR:    0.900750
+    Old common UAR: 0.900750
+    New common UAR: 0.900750
+    New all UAR:    0.901021
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0271 pp
+  parkinson:
+    Old samples: 330
+    New samples: 331
+    Common samples: 330
+    Old all UAR:    0.917922
+    Old common UAR: 0.917922
+    New common UAR: 0.917922
+    New all UAR:    0.917940
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0018 pp
+
+WSM validation:
+  depression:
+    Old samples: 841
+    New samples: 842
+    Common samples: 841
+    Old all UAR:    0.737122
+    Old common UAR: 0.737122
+    New common UAR: 0.737122
+    New all UAR:    0.736334
+    Implementation delta: +0.0000 pp
+    Population delta:     -0.0788 pp
+  parkinson:
+    Old samples: 547
+    New samples: 547
+    Common samples: 547
+    Old all UAR:    0.874421
+    Old common UAR: 0.874421
+    New common UAR: 0.874421
+    New all UAR:    0.874421
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+
+Artifact counts:
+  matched: 10273
+  old_only: 0
+  new_only: 9
+  neither: 182
+
+Feature comparison:
+  shared_features: exact=10181/10273, close=10181/10273, invalid=0, MAE=8.10703383e-07, max_error=1.12915039e-03
+  depression_features: exact=10181/10273, close=10181/10273, invalid=0, MAE=2.47091438e-06, max_error=3.90625000e-03
+  pd_features: exact=10181/10273, close=10181/10273, invalid=0, MAE=2.60695420e-06, max_error=3.90625000e-03
+  logits: exact=10202/10273, close=10202/10273, invalid=0, MAE=6.86222189e-06, max_error=3.90625000e-03
+  probs: exact=0/10273, close=3253/10273, invalid=0, MAE=9.42819994e-05, max_error=6.72221184e-04
+
+Changed predictions:
+  depression: 0/10273
+  parkinson: 0/10273
+
+Overall validation UAR:
+  old_all: 0.857554
+  old_common: 0.857554
+  new_common: 0.857554
+  new_all: 0.857429
+  Old population delta: +0.0000 pp
+  Implementation delta: +0.0000 pp
+  New population delta: -0.0125 pp
+  Total delta:          -0.0125 pp
+
+FOLD 2
+
+CARE validation:
+  depression:
+    Old samples: 318
+    New samples: 318
+    Common samples: 318
+    Old all UAR:    0.776654
+    Old common UAR: 0.776654
+    New common UAR: 0.776654
+    New all UAR:    0.776654
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+  parkinson:
+    Old samples: 318
+    New samples: 318
+    Common samples: 318
+    Old all UAR:    0.841351
+    Old common UAR: 0.841351
+    New common UAR: 0.841351
+    New all UAR:    0.841351
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+
+WSM validation:
+  depression:
+    Old samples: 837
+    New samples: 837
+    Common samples: 837
+    Old all UAR:    0.707831
+    Old common UAR: 0.707831
+    New common UAR: 0.707831
+    New all UAR:    0.707831
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+  parkinson:
+    Old samples: 544
+    New samples: 544
+    Common samples: 544
+    Old all UAR:    0.870975
+    Old common UAR: 0.870975
+    New common UAR: 0.870975
+    New all UAR:    0.870975
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+
+Artifact counts:
+  matched: 10273
+  old_only: 0
+  new_only: 9
+  neither: 182
+
+Feature comparison:
+  shared_features: exact=10211/10273, close=10211/10273, invalid=0, MAE=5.41956215e-07, max_error=1.44958496e-03
+  depression_features: exact=10211/10273, close=10211/10273, invalid=0, MAE=1.70845030e-06, max_error=3.90625000e-03
+  pd_features: exact=10211/10273, close=10211/10273, invalid=0, MAE=1.77767531e-06, max_error=3.90625000e-03
+  logits: exact=10226/10273, close=10226/10273, invalid=0, MAE=5.12587181e-06, max_error=3.90625000e-03
+  probs: exact=0/10273, close=3607/10273, invalid=0, MAE=9.57586792e-05, max_error=7.05182552e-04
+
+Changed predictions:
+  depression: 0/10273
+  parkinson: 0/10273
+
+Overall validation UAR:
+  old_all: 0.799203
+  old_common: 0.799203
+  new_common: 0.799203
+  new_all: 0.799203
+  Old population delta: +0.0000 pp
+  Implementation delta: +0.0000 pp
+  New population delta: +0.0000 pp
+  Total delta:          +0.0000 pp
+
+FOLD 3
+
+CARE validation:
+  depression:
+    Old samples: 314
+    New samples: 314
+    Common samples: 314
+    Old all UAR:    0.879865
+    Old common UAR: 0.879865
+    New common UAR: 0.879865
+    New all UAR:    0.879865
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+  parkinson:
+    Old samples: 314
+    New samples: 314
+    Common samples: 314
+    Old all UAR:    0.593418
+    Old common UAR: 0.593418
+    New common UAR: 0.593418
+    New all UAR:    0.593418
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+
+WSM validation:
+  depression:
+    Old samples: 844
+    New samples: 844
+    Common samples: 844
+    Old all UAR:    0.739282
+    Old common UAR: 0.739282
+    New common UAR: 0.739282
+    New all UAR:    0.739282
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+  parkinson:
+    Old samples: 567
+    New samples: 567
+    Common samples: 567
+    Old all UAR:    0.926509
+    Old common UAR: 0.926509
+    New common UAR: 0.926509
+    New all UAR:    0.926509
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+
+Artifact counts:
+  matched: 10273
+  old_only: 0
+  new_only: 9
+  neither: 182
+
+Feature comparison:
+  shared_features: exact=10235/10273, close=10235/10273, invalid=0, MAE=3.02624536e-07, max_error=1.09863281e-03
+  depression_features: exact=10235/10273, close=10235/10273, invalid=0, MAE=1.20457278e-06, max_error=3.90625000e-03
+  pd_features: exact=10235/10273, close=10235/10273, invalid=0, MAE=1.22840468e-06, max_error=3.90625000e-03
+  logits: exact=10240/10273, close=10240/10273, invalid=0, MAE=5.16894636e-06, max_error=3.90625000e-03
+  probs: exact=0/10273, close=4283/10273, invalid=0, MAE=8.97686910e-05, max_error=6.72221184e-04
+
+Changed predictions:
+  depression: 0/10273
+  parkinson: 0/10273
+
+Overall validation UAR:
+  old_all: 0.784768
+  old_common: 0.784768
+  new_common: 0.784768
+  new_all: 0.784768
+  Old population delta: +0.0000 pp
+  Implementation delta: +0.0000 pp
+  New population delta: +0.0000 pp
+  Total delta:          +0.0000 pp
+
+FOLD 4
+
+CARE validation:
+  depression:
+    Old samples: 337
+    New samples: 337
+    Common samples: 337
+    Old all UAR:    0.879340
+    Old common UAR: 0.879340
+    New common UAR: 0.879340
+    New all UAR:    0.879340
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+  parkinson:
+    Old samples: 337
+    New samples: 337
+    Common samples: 337
+    Old all UAR:    0.922879
+    Old common UAR: 0.922879
+    New common UAR: 0.922879
+    New all UAR:    0.922879
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+
+WSM validation:
+  depression:
+    Old samples: 848
+    New samples: 848
+    Common samples: 848
+    Old all UAR:    0.796043
+    Old common UAR: 0.796043
+    New common UAR: 0.796043
+    New all UAR:    0.796043
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+  parkinson:
+    Old samples: 543
+    New samples: 543
+    Common samples: 543
+    Old all UAR:    0.890954
+    Old common UAR: 0.890954
+    New common UAR: 0.890954
+    New all UAR:    0.890954
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+
+Artifact counts:
+  matched: 10273
+  old_only: 0
+  new_only: 9
+  neither: 182
+
+Feature comparison:
+  shared_features: exact=10178/10273, close=10178/10273, invalid=0, MAE=7.80709139e-07, max_error=1.34277344e-03
+  depression_features: exact=10178/10273, close=10178/10273, invalid=0, MAE=2.60173342e-06, max_error=3.90625000e-03
+  pd_features: exact=10178/10273, close=10178/10273, invalid=0, MAE=2.76168366e-06, max_error=3.90625000e-03
+  logits: exact=10220/10273, close=10220/10273, invalid=0, MAE=6.48940421e-06, max_error=3.90625000e-03
+  probs: exact=0/10273, close=4641/10273, invalid=0, MAE=7.88470362e-05, max_error=8.47756863e-04
+
+Changed predictions:
+  depression: 0/10273
+  parkinson: 0/10273
+
+Overall validation UAR:
+  old_all: 0.872304
+  old_common: 0.872304
+  new_common: 0.872304
+  new_all: 0.872304
+  Old population delta: +0.0000 pp
+  Implementation delta: +0.0000 pp
+  New population delta: +0.0000 pp
+  Total delta:          +0.0000 pp
+
+Mean validation UAR across five folds:
+  old_all: 0.827737
+  old_common: 0.827737
+  new_common: 0.827737
+  new_all: 0.827818
+
+================================================================================
+audio_id4 -> audio_id41
+================================================================================
+
+FOLD 0
+
+CARE validation:
+  depression:
+    Old samples: 327
+    New samples: 327
+    Common samples: 327
+    Old all UAR:    0.816858
+    Old common UAR: 0.816858
+    New common UAR: 0.816858
+    New all UAR:    0.816858
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+  parkinson:
+    Old samples: 327
+    New samples: 327
+    Common samples: 327
+    Old all UAR:    0.782468
+    Old common UAR: 0.782468
+    New common UAR: 0.782468
+    New all UAR:    0.782468
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+
+WSM validation:
+  depression:
+    Old samples: 867
+    New samples: 867
+    Common samples: 867
+    Old all UAR:    0.773350
+    Old common UAR: 0.773350
+    New common UAR: 0.773350
+    New all UAR:    0.773350
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+  parkinson:
+    Old samples: 549
+    New samples: 549
+    Common samples: 549
+    Old all UAR:    0.921039
+    Old common UAR: 0.921039
+    New common UAR: 0.921039
+    New all UAR:    0.921039
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+
+Artifact counts:
+  matched: 10273
+  old_only: 0
+  new_only: 0
+  neither: 191
+
+Feature comparison:
+  shared_features: exact=10175/10273, close=10175/10273, invalid=0, MAE=8.51284769e-07, max_error=1.52587891e-03
+  depression_features: exact=10175/10273, close=10175/10273, invalid=0, MAE=3.09103352e-06, max_error=3.90625000e-03
+  pd_features: exact=10175/10273, close=10175/10273, invalid=0, MAE=3.18398754e-06, max_error=3.90625000e-03
+  logits: exact=10204/10273, close=10204/10273, invalid=0, MAE=1.14578311e-05, max_error=7.81250000e-03
+  probs: exact=0/10273, close=4643/10273, invalid=0, MAE=8.52682581e-05, max_error=1.41781569e-03
+
+Changed predictions:
+  depression: 0/10273
+  parkinson: 0/10273
+
+Overall validation UAR:
+  old_all: 0.823429
+  old_common: 0.823429
+  new_common: 0.823429
+  new_all: 0.823429
+  Old population delta: +0.0000 pp
+  Implementation delta: +0.0000 pp
+  New population delta: +0.0000 pp
+  Total delta:          +0.0000 pp
+
+FOLD 1
+
+CARE validation:
+  depression:
+    Old samples: 330
+    New samples: 330
+    Common samples: 330
+    Old all UAR:    0.908250
+    Old common UAR: 0.908250
+    New common UAR: 0.908250
+    New all UAR:    0.908250
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+  parkinson:
+    Old samples: 330
+    New samples: 330
+    Common samples: 330
+    Old all UAR:    0.912768
+    Old common UAR: 0.912768
+    New common UAR: 0.912768
+    New all UAR:    0.912768
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+
+WSM validation:
+  depression:
+    Old samples: 841
+    New samples: 841
+    Common samples: 841
+    Old all UAR:    0.760471
+    Old common UAR: 0.760471
+    New common UAR: 0.760471
+    New all UAR:    0.760471
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+  parkinson:
+    Old samples: 547
+    New samples: 547
+    Common samples: 547
+    Old all UAR:    0.884928
+    Old common UAR: 0.884928
+    New common UAR: 0.884928
+    New all UAR:    0.884928
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+
+Artifact counts:
+  matched: 10273
+  old_only: 0
+  new_only: 0
+  neither: 191
+
+Feature comparison:
+  shared_features: exact=10182/10273, close=10182/10273, invalid=0, MAE=9.07702174e-07, max_error=1.70898438e-03
+  depression_features: exact=10182/10273, close=10182/10273, invalid=0, MAE=1.94084932e-06, max_error=3.90625000e-03
+  pd_features: exact=10182/10273, close=10182/10273, invalid=0, MAE=2.16544837e-06, max_error=2.92968750e-03
+  logits: exact=10212/10273, close=10212/10273, invalid=0, MAE=3.47047217e-06, max_error=1.95312500e-03
+  probs: exact=0/10273, close=1795/10273, invalid=0, MAE=1.01669326e-04, max_error=6.71386719e-04
+
+Changed predictions:
+  depression: 0/10273
+  parkinson: 0/10273
+
+Overall validation UAR:
+  old_all: 0.866604
+  old_common: 0.866604
+  new_common: 0.866604
+  new_all: 0.866604
+  Old population delta: +0.0000 pp
+  Implementation delta: +0.0000 pp
+  New population delta: +0.0000 pp
+  Total delta:          +0.0000 pp
+
+FOLD 2
+
+CARE validation:
+  depression:
+    Old samples: 318
+    New samples: 318
+    Common samples: 318
+    Old all UAR:    0.704836
+    Old common UAR: 0.704836
+    New common UAR: 0.704836
+    New all UAR:    0.704836
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+  parkinson:
+    Old samples: 318
+    New samples: 318
+    Common samples: 318
+    Old all UAR:    0.826515
+    Old common UAR: 0.826515
+    New common UAR: 0.826515
+    New all UAR:    0.826515
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+
+WSM validation:
+  depression:
+    Old samples: 837
+    New samples: 837
+    Common samples: 837
+    Old all UAR:    0.706285
+    Old common UAR: 0.706285
+    New common UAR: 0.706285
+    New all UAR:    0.706285
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+  parkinson:
+    Old samples: 544
+    New samples: 544
+    Common samples: 544
+    Old all UAR:    0.852968
+    Old common UAR: 0.852968
+    New common UAR: 0.852968
+    New all UAR:    0.852968
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+
+Artifact counts:
+  matched: 10273
+  old_only: 0
+  new_only: 0
+  neither: 191
+
+Feature comparison:
+  shared_features: exact=10219/10273, close=10219/10273, invalid=0, MAE=5.10291338e-07, max_error=1.58691406e-03
+  depression_features: exact=10219/10273, close=10219/10273, invalid=0, MAE=1.37587141e-06, max_error=3.90625000e-03
+  pd_features: exact=10219/10273, close=10219/10273, invalid=0, MAE=1.45679122e-06, max_error=3.90625000e-03
+  logits: exact=10232/10273, close=10232/10273, invalid=0, MAE=3.62197577e-06, max_error=3.90625000e-03
+  probs: exact=0/10273, close=3284/10273, invalid=0, MAE=9.50084613e-05, max_error=6.99877739e-04
+
+Changed predictions:
+  depression: 0/10273
+  parkinson: 0/10273
+
+Overall validation UAR:
+  old_all: 0.772651
+  old_common: 0.772651
+  new_common: 0.772651
+  new_all: 0.772651
+  Old population delta: +0.0000 pp
+  Implementation delta: +0.0000 pp
+  New population delta: +0.0000 pp
+  Total delta:          +0.0000 pp
+
+FOLD 3
+
+CARE validation:
+  depression:
+    Old samples: 314
+    New samples: 314
+    Common samples: 314
+    Old all UAR:    0.858304
+    Old common UAR: 0.858304
+    New common UAR: 0.858304
+    New all UAR:    0.858304
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+  parkinson:
+    Old samples: 314
+    New samples: 314
+    Common samples: 314
+    Old all UAR:    0.648825
+    Old common UAR: 0.648825
+    New common UAR: 0.648825
+    New all UAR:    0.648825
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+
+WSM validation:
+  depression:
+    Old samples: 844
+    New samples: 844
+    Common samples: 844
+    Old all UAR:    0.740294
+    Old common UAR: 0.740294
+    New common UAR: 0.740294
+    New all UAR:    0.740294
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+  parkinson:
+    Old samples: 567
+    New samples: 567
+    Common samples: 567
+    Old all UAR:    0.929015
+    Old common UAR: 0.929015
+    New common UAR: 0.929015
+    New all UAR:    0.929015
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+
+Artifact counts:
+  matched: 10273
+  old_only: 0
+  new_only: 0
+  neither: 191
+
+Feature comparison:
+  shared_features: exact=10235/10273, close=10235/10273, invalid=0, MAE=3.42440412e-07, max_error=1.15966797e-03
+  depression_features: exact=10235/10273, close=10235/10273, invalid=0, MAE=1.34882633e-06, max_error=3.90625000e-03
+  pd_features: exact=10235/10273, close=10235/10273, invalid=0, MAE=1.33189499e-06, max_error=3.90625000e-03
+  logits: exact=10242/10273, close=10242/10273, invalid=0, MAE=5.93092035e-06, max_error=7.81250000e-03
+  probs: exact=0/10273, close=4419/10273, invalid=0, MAE=9.17543196e-05, max_error=1.09982491e-03
+
+Changed predictions:
+  depression: 0/10273
+  parkinson: 0/10273
+
+Overall validation UAR:
+  old_all: 0.794109
+  old_common: 0.794109
+  new_common: 0.794109
+  new_all: 0.794109
+  Old population delta: +0.0000 pp
+  Implementation delta: +0.0000 pp
+  New population delta: +0.0000 pp
+  Total delta:          +0.0000 pp
+
+FOLD 4
+
+CARE validation:
+  depression:
+    Old samples: 337
+    New samples: 337
+    Common samples: 337
+    Old all UAR:    0.848422
+    Old common UAR: 0.848422
+    New common UAR: 0.848422
+    New all UAR:    0.848422
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+  parkinson:
+    Old samples: 337
+    New samples: 337
+    Common samples: 337
+    Old all UAR:    0.917929
+    Old common UAR: 0.917929
+    New common UAR: 0.917929
+    New all UAR:    0.917929
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+
+WSM validation:
+  depression:
+    Old samples: 848
+    New samples: 848
+    Common samples: 848
+    Old all UAR:    0.806359
+    Old common UAR: 0.806359
+    New common UAR: 0.806359
+    New all UAR:    0.806359
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+  parkinson:
+    Old samples: 543
+    New samples: 543
+    Common samples: 543
+    Old all UAR:    0.910251
+    Old common UAR: 0.910251
+    New common UAR: 0.910251
+    New all UAR:    0.910251
+    Implementation delta: +0.0000 pp
+    Population delta:     +0.0000 pp
+
+Artifact counts:
+  matched: 10273
+  old_only: 0
+  new_only: 0
+  neither: 191
+
+Feature comparison:
+  shared_features: exact=10178/10273, close=10178/10273, invalid=0, MAE=8.40846304e-07, max_error=1.46484375e-03
+  depression_features: exact=10178/10273, close=10178/10273, invalid=0, MAE=3.02789695e-06, max_error=3.90625000e-03
+  pd_features: exact=10178/10273, close=10178/10273, invalid=0, MAE=3.05575912e-06, max_error=3.90625000e-03
+  logits: exact=10209/10273, close=10209/10273, invalid=0, MAE=1.00437975e-05, max_error=4.88281250e-03
+  probs: exact=0/10273, close=4573/10273, invalid=0, MAE=7.96397751e-05, max_error=1.23253465e-03
+
+Changed predictions:
+  depression: 0/10273
+  parkinson: 0/10273
+
+Overall validation UAR:
+  old_all: 0.870740
+  old_common: 0.870740
+  new_common: 0.870740
+  new_all: 0.870740
+  Old population delta: +0.0000 pp
+  Implementation delta: +0.0000 pp
+  New population delta: +0.0000 pp
+  Total delta:          +0.0000 pp
+
+Mean validation UAR across five folds:
+  old_all: 0.825507
+  old_common: 0.825507
+  new_common: 0.825507
+  new_all: 0.825507

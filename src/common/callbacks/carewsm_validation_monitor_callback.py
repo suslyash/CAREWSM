@@ -1,6 +1,4 @@
-"""Corpus-specific combined metric monitor."""
-
-from __future__ import annotations
+"""Aggregate classification metrics across corpora and tasks."""
 
 import math
 from typing import Any
@@ -8,7 +6,8 @@ from typing import Any
 from chimera_ml.callbacks.base import BaseCallback
 from chimera_ml.core.registry import CALLBACKS
 
-_METRICS = (
+
+METRICS = (
     "macro_f1",
     "weighted_f1",
     "macro_recall",
@@ -16,82 +15,66 @@ _METRICS = (
     "patient_recall",
     "healthy_recall",
 )
-_TASKS = ("depression", "parkinson")
-_CORPORA = ("care", "wsm")
+
+TASKS = ("depression", "parkinson")
+CORPORA = ("care", "wsm")
 
 
 class CAREWSMValidationMonitorCallback(BaseCallback):
-    """Add equal-weight corpus/task aggregates to epoch logs and MLflow."""
+    """Aggregate and log corpus and task metrics."""
 
-    components = (
-        "val_care/depression/macro_recall",
-        "val_care/parkinson/macro_recall",
-        "val_wsm/depression/macro_recall",
-        "val_wsm/parkinson/macro_recall",
-    )
+    def on_epoch_end(
+        self,
+        trainer: Any,
+        epoch: int,
+        logs: dict[str, float],
+    ) -> None:
+        for key in list(logs):
+            if key.startswith("val_test_"):
+                normalized_key = key.removeprefix("val_")
+                logs[normalized_key] = logs.pop(key)
 
-    def on_epoch_end(self, trainer: Any, epoch: int, logs: dict[str, float]) -> None:
-        validation_values = [logs.get(name) for name in self.components]
-        invalid = [
-            name
-            for name, value in zip(self.components, validation_values)
-            if value is None or not math.isfinite(float(value))
-        ]
-        if invalid:
-            raise ValueError(
-                "val_mean_corpora_tasks/macro_recall is unavailable; required "
-                f"validation components are missing or invalid: {', '.join(invalid)}"
-            )
+        derived = {}
 
-        derived: dict[str, float] = {}
         for split in ("val", "test"):
-            for task in _TASKS:
-                for metric in _METRICS:
-                    values = [
-                        logs.get(f"{split}_{corpus}/{task}/{metric}")
-                        for corpus in _CORPORA
-                    ]
-                    key = f"{split}_mean_corpora/{task}/{metric}"
-                    derived[key] = self.mean(values)
+            for metric in METRICS:
+                task_values = []
 
-        for metric in _METRICS:
-            validation_values = [
-                logs.get(f"{corpus}/{task}/{metric}")
-                for corpus in ("val_care", "val_wsm")
-                for task in _TASKS
-            ]
-            validation_key = f"val_mean_corpora_tasks/{metric}"
-            derived[validation_key] = self.mean(validation_values)
-            test_values = [
-                logs.get(f"test_{corpus}/{task}/{metric}")
-                for corpus in _CORPORA
-                for task in _TASKS
-            ]
-            derived[f"test_mean_corpora_tasks/{metric}"] = self.mean(test_values)
+                for task in TASKS:
+                    values = [
+                        logs[f"{split}_{corpus}/{task}/{metric}"]
+                        for corpus in CORPORA
+                    ]
+                    value = sum(values) / len(values)
+                    derived[f"{split}_mean/{task}/{metric}"] = value
+                    task_values.append(value)
+
+                derived[f"{split}_mean/{metric}"] = (
+                    sum(task_values) / len(task_values)
+                )
+
+        if not math.isfinite(derived["val_mean/macro_recall"]):
+            raise ValueError("Validation mean macro recall is not finite")
 
         logs.update(derived)
-        logs["dev_mean_macro_recall"] = derived["val_mean_corpora_tasks/macro_recall"]
 
-        mlflow_logger = getattr(trainer, "mlflow_logger", None)
-        if mlflow_logger is not None:
-            mlflow_logger.log_metrics(
-                {key: value for key, value in derived.items() if math.isfinite(value)},
+        if trainer.mlflow_logger is not None:
+            trainer.mlflow_logger.log_metrics(
+                {
+                    key: value
+                    for key, value in derived.items()
+                    if math.isfinite(value)
+                },
                 step=epoch,
             )
 
-        values = []
-        for key, value in derived.items():
-            formatted = f"{key}={value:.6f}" if math.isfinite(value) else f"{key}=nan"
-            values.append(formatted)
-
-        self._info(trainer, f"[carewsm_combined epoch {epoch}] " + " | ".join(values))
-
-    @staticmethod
-    def mean(values: list[float | None]) -> float:
-        if any(value is None or not math.isfinite(float(value)) for value in values):
-            return float("nan")
-
-        return sum(float(value) for value in values) / len(values)
+        self._info(
+            trainer,
+            " | ".join(
+                f"{key}={value:.4f}"
+                for key, value in derived.items()
+            ),
+        )
 
 
 @CALLBACKS.register("carewsm_validation_monitor_callback")
@@ -99,5 +82,5 @@ def carewsm_validation_monitor_callback(
     context: Any | None = None,
     **params: Any,
 ) -> CAREWSMValidationMonitorCallback:
-    """Build the validation-only model selection monitor."""
+    """Build the corpus and task metric aggregator."""
     return CAREWSMValidationMonitorCallback()
