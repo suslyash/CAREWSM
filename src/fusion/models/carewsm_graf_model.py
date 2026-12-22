@@ -43,6 +43,15 @@ class CAREWSMGatedResidualAttentionFusionModel(BaseModel):
             nn.init.zeros_(head.bias)
 
     def forward(self, batch: Batch) -> ModelOutput:
+        # GRAF is defined over one pooled token per configured source.  Reject
+        # temporal input explicitly instead of silently dropping frames.
+        for source in self.projections:
+            features = batch.inputs[f"{source}_features"]
+            if features.ndim != 3 or features.shape[1] != 1:
+                raise ValueError(
+                    f"GRAF requires singleton {source}_features [batch, 1, channels]"
+                )
+
         tokens = torch.stack(
             [
                 projection(batch.inputs[f"{source}_features"][:, 0].float())

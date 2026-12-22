@@ -25,6 +25,7 @@ class CAREWSMFeatureExtractionCallback(BaseCallback):
     ) -> None:
         self.source = source
         self.fold = fold
+        self.artifact_id = f"{source}_fold{fold}"
         self.roots = {"CARE": Path(care_root), "WSM": Path(wsm_root)}
         self.report_path = Path(report_path)
 
@@ -33,6 +34,7 @@ class CAREWSMFeatureExtractionCallback(BaseCallback):
         report: dict[str, Any] = {
             "source": self.source,
             "fold": self.fold,
+            "artifact_id": self.artifact_id,
             "created": 0,
             "existing": 0,
             "failed": [],
@@ -46,8 +48,10 @@ class CAREWSMFeatureExtractionCallback(BaseCallback):
 
             features = cached.features.detach().cpu().numpy()
             logits = cached.preds.detach().cpu().numpy()
-            if features.ndim != 2 or features.shape[1] != 192:
-                raise ValueError("expected packed [batch, 192] extraction features")
+            if features.ndim != 2 or features.shape[1] == 0 or features.shape[1] % 3:
+                raise ValueError("expected packed [batch, 3 * embedding_dim] features")
+
+            embedding_dim = features.shape[1] // 3
 
             for values, prediction, meta in zip(
                 features, logits, cached.sample_meta, strict=True
@@ -65,16 +69,25 @@ class CAREWSMFeatureExtractionCallback(BaseCallback):
                     / f"{self.source}_fold{self.fold}.pickle"
                 )
                 if path.exists():
+                    with path.open("rb") as handle:
+                        existing = pickle.load(handle)
+                    if existing.get("artifact_id") != self.artifact_id:
+                        raise ValueError(
+                            f"Artifact identity mismatch for existing file: {path}"
+                        )
                     counts["existing"] += 1
                     report["existing"] += 1
                     continue
 
                 payload = {
-                    "shared_features": values[None, :64].astype(np.float32),
-                    "depression_features": values[None, 64:128].astype(np.float32),
-                    "pd_features": values[None, 128:].astype(np.float32),
+                    "shared_features": values[None, :embedding_dim].astype(np.float32),
+                    "depression_features": values[
+                        None, embedding_dim : 2 * embedding_dim
+                    ].astype(np.float32),
+                    "pd_features": values[None, 2 * embedding_dim :].astype(np.float32),
                     "logits": prediction,
                     "probs": (1.0 / (1.0 + np.exp(-prediction))).astype(np.float32),
+                    "artifact_id": self.artifact_id,
                 }
                 try:
                     path.parent.mkdir(parents=True, exist_ok=True)

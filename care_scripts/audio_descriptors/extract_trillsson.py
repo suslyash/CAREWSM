@@ -44,9 +44,8 @@ def process_audio(wav_path):
 
         try:
             input = tf.expand_dims(turn, 0)
-            feats = model(input)["embedding"]  # <-- (T, 1024)
+            feats = model(input)["embedding"]
 
-            # -- pooling over time (1024,)
             mean = tf.reduce_mean(feats, axis=0)
             std = tf.math.reduce_std(feats, axis=0)
 

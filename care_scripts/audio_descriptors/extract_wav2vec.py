@@ -41,9 +41,8 @@ def process_audio(wav_path):
 
             try:
                 with torch.no_grad():
-                    feats = model.extract_features(turn)[0][-1]  # <-- (T, 1024)
+                    feats = model.extract_features(turn)[0][-1]
 
-                    # -- pooling over time (1024,)
                     mean = feats.mean(dim=1).squeeze(0)
                     std = feats.std(dim=1, unbiased=False).squeeze(0)
 

@@ -1,4 +1,3 @@
-import sys
 import warnings
 
 if not hasattr(sys, "warn"):
@@ -21,11 +20,14 @@ import warnings
 
 warnings.filterwarnings("ignore")
 
-PATH_TO_DISVOICE_REPO = "./Disoice/"  # change accordingly to your setup!
-sys.path.insert(1, PATH_TO_DISVOICE_REPO)
-from disvoice.prosody import Prosody
-from disvoice.phonation import Phonation
-from disvoice.articulation import Articulation
+try:
+    from disvoice.articulation import Articulation
+    from disvoice.phonation import Phonation
+    from disvoice.prosody import Prosody
+except ImportError as exc:
+    raise ImportError(
+        "The DisVoice extractor requires an installed disvoice package."
+    ) from exc
 
 SAMPLING_RATE = 16000
 # -- after checking official DisVoice documentation

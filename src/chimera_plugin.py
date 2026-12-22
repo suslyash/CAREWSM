@@ -8,7 +8,6 @@ def register() -> None:
     for module in (
         "audio.callbacks.carewsm_feature_extraction_callback",
         "audio.data.carewsm_audio_datamodule",
-        "audio.callbacks.carewsm_feature_extraction_callback",
         "audio.models.carewsm_gated_audio_model",
         "fusion.data.carewsm_fusion_datamodule",
         "fusion.models.carewsm_graf_model",

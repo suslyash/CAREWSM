@@ -72,7 +72,9 @@ def canonical_samples(
                 if category not in {"CONTROL", "DEPRESSION", "PARKINSON"}:
                     raise ValueError(f"Unexpected CARE category: {category!r}")
 
-                # CARE supplies one categorical label, rather than independent diagnoses.
+                # CARE's official categories define disease-vs-rest tasks.  CONTROL
+                # is therefore negative for both diseases; no clinical category is
+                # treated as unobserved, unlike an empty WSM label field.
                 targets = {
                     "depression": float(category == "DEPRESSION"),
                     "parkinson": float(category == "PARKINSON"),

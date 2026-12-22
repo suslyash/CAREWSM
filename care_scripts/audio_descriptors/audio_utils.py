@@ -2,12 +2,10 @@
 
 import csv
 import os
-import sys
 from pathlib import Path
 from functools import lru_cache
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from turn_utils import extract_participant_turns
+from care_scripts.turn_utils import extract_participant_turns
 
 
 @lru_cache(maxsize=8)
