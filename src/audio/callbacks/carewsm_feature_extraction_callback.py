@@ -35,21 +35,20 @@ class CAREWSMFeatureExtractionCallback(BaseCallback):
             "fold": self.fold,
             "created": 0,
             "existing": 0,
-            "skipped": 0,
             "failed": [],
             "loaders": {},
         }
         for split, cached in trainer.cached_outputs.items():
-            counts = {"created": 0, "existing": 0, "skipped": 0, "failed": 0}
+            counts = {"created": 0, "existing": 0, "failed": 0}
             report["loaders"][split] = counts
             if cached.features is None or cached.sample_meta is None:
-                counts["skipped"] += 1
-                report["skipped"] += 1
-                continue
+                raise ValueError(f"Missing extraction cache for {split}")
+
             features = cached.features.detach().cpu().numpy()
             logits = cached.preds.detach().cpu().numpy()
-            if features.shape[1] != 192:
+            if features.ndim != 2 or features.shape[1] != 192:
                 raise ValueError("expected packed [batch, 192] extraction features")
+
             for values, prediction, meta in zip(
                 features, logits, cached.sample_meta, strict=True
             ):
@@ -69,6 +68,7 @@ class CAREWSMFeatureExtractionCallback(BaseCallback):
                     counts["existing"] += 1
                     report["existing"] += 1
                     continue
+
                 payload = {
                     "shared_features": values[None, :64].astype(np.float32),
                     "depression_features": values[None, 64:128].astype(np.float32),
@@ -89,9 +89,13 @@ class CAREWSMFeatureExtractionCallback(BaseCallback):
                 else:
                     counts["created"] += 1
                     report["created"] += 1
+
         self.report_path.parent.mkdir(parents=True, exist_ok=True)
         with self.report_path.open("w", encoding="utf-8") as handle:
             json.dump(report, handle, indent=2, sort_keys=True)
+
+        if report["failed"]:
+            raise RuntimeError(f"Some audio exports failed. See {self.report_path}")
 
 
 @CALLBACKS.register("carewsm_feature_extraction_callback")

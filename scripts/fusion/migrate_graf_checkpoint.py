@@ -7,7 +7,6 @@ import torch
 from chimera_ml.core.config import ExperimentConfig
 from chimera_ml.training.builders import build_model
 
-
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
@@ -23,7 +22,9 @@ if __name__ == "__main__":
     for source in section["params"]["feature_dimensions"]:
         family = source.split("_", 1)[0]
         if family in sources:
-            raise ValueError(f"Historical weights have no unique projection for {family!r}")
+            raise ValueError(
+                f"Historical weights have no unique projection for {family!r}"
+            )
 
         sources[family] = source
 

@@ -30,7 +30,9 @@ class CAREWSMFusionDataModule(DataModule):
             raise ValueError("fold must be in [0, 4]")
 
         if not modalities or len(set(modalities)) != len(modalities):
-            raise ValueError("Configure a nonempty list of distinct artifact source identifiers")
+            raise ValueError(
+                "Configure a nonempty list of distinct artifact source identifiers"
+            )
 
         if any(not source.isidentifier() for source in modalities):
             raise ValueError("Invalid artifact source identifier")
@@ -162,8 +164,7 @@ class CAREWSMFusionDataModule(DataModule):
         self.populations = populations
         self.modalities = modalities
         datasets = {
-            name: CAREWSMFusionDataset(records)
-            for name, records in populations.items()
+            name: CAREWSMFusionDataset(records) for name, records in populations.items()
         }
         super().__init__(
             train_dataset=datasets["train"],

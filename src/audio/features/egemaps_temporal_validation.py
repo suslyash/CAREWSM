@@ -3,12 +3,9 @@
 
 from __future__ import annotations
 
-import argparse
 import csv
 import json
 import math
-import sys
-import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
@@ -85,7 +82,10 @@ def registry_channels(registry_path: Path) -> list[str]:
         for channel in names
     ]
     if len(registered) != 25 or set(registered) != set(ARTIFACT_CHANNEL_ORDER):
-        raise ValueError("eGeMAPS registry channel set does not match the artifact contract")
+        raise ValueError(
+            "eGeMAPS registry channel set does not match the artifact contract"
+        )
+
     return list(ARTIFACT_CHANNEL_ORDER)
 
 
@@ -108,6 +108,7 @@ def finite_float(value: str | None) -> float | None:
         parsed = float(value)  # type: ignore[arg-type]
     except (TypeError, ValueError):
         return None
+
     return parsed if math.isfinite(parsed) else None
 
 
@@ -125,6 +126,7 @@ def interval_union_duration(
     for interval_start, interval_end in clipped:
         if interval_end <= interval_start:
             continue
+
         if current_start is None:
             current_start, current_end = interval_start, interval_end
         elif interval_start <= current_end + TIMESTAMP_TOLERANCE:
@@ -132,8 +134,10 @@ def interval_union_duration(
         else:
             total += current_end - current_start
             current_start, current_end = interval_start, interval_end
+
     if current_start is not None and current_end is not None:
         total += current_end - current_start
+
     return total
 
 
@@ -160,13 +164,13 @@ def candidate_windows(
             {
                 "valid_observation_fraction": min(
                     1.0,
-                    interval_union_duration(intervals, start, end)
-                    / WINDOW_SECONDS,
+                    interval_union_duration(intervals, start, end) / WINDOW_SECONDS,
                 ),
                 "expected_frame_density": observed_frames / expected_frames,
             }
         )
         index += 1
+
     return windows
 
 
@@ -224,6 +228,7 @@ def inspect_artifact(
         rows = read_csv(path)
     except (OSError, UnicodeError):
         return empty_diagnostics("UNREADABLE")
+
     result["rows"] = len(rows)
     result["original_rows"] = len(rows)
     if not rows:
@@ -242,20 +247,29 @@ def inspect_artifact(
             if value is None:
                 timestamp_valid = False
                 break
+
             parsed[name] = value
-        feature_valid = all(finite_float(row.get(name)) is not None for name in channels)
+
+        feature_valid = all(
+            finite_float(row.get(name)) is not None for name in channels
+        )
         if not timestamp_valid:
             result["invalid_timestamp_rows"] += 1
+
         if not feature_valid:
             result["nonfinite_feature_rows"] += 1
+
         if not timestamp_valid or not feature_valid:
             continue
+
         if parsed["frame_end_sec"] <= parsed["frame_start_sec"]:
             result["invalid_timestamp_rows"] += 1
             continue
+
         if parsed["turn_end_sec"] <= parsed["turn_start_sec"]:
             result["invalid_timestamp_rows"] += 1
             continue
+
         grouped[row["turn_id"]].append(parsed)
 
     result["turns"] = len(grouped)
@@ -270,16 +284,21 @@ def inspect_artifact(
         )
         if inconsistent:
             result["inconsistent_turn_boundaries"] += 1
+
         turn_start = frames_sorted[0]["turn_start_sec"]
         turn_end = frames_sorted[0]["turn_end_sec"]
 
         for previous, current in zip(frames, frames[1:]):
-            if current["frame_start_sec"] < previous["frame_start_sec"] - TIMESTAMP_TOLERANCE:
+            if (
+                current["frame_start_sec"]
+                < previous["frame_start_sec"] - TIMESTAMP_TOLERANCE
+            ):
                 result["out_of_order_rows"] += 1
 
         for frame in frames_sorted:
             duration = frame["frame_end_sec"] - frame["frame_start_sec"]
             result["frame_duration_counts"][f"{duration:.6f}"] += 1
+
         for previous, current in zip(frames_sorted, frames_sorted[1:]):
             duration = previous["frame_end_sec"] - previous["frame_start_sec"]
             delta = current["frame_start_sec"] - previous["frame_start_sec"]
@@ -287,14 +306,17 @@ def inspect_artifact(
             if delta <= TIMESTAMP_TOLERANCE:
                 result["duplicate_timestamp_rows"] += 1
                 continue
+
             expected_steps = round(delta / nominal_hop)
             residual = abs(delta - expected_steps * nominal_hop)
             if expected_steps < 1 or residual > TIMESTAMP_TOLERANCE:
                 result["irregular_cadence_count"] += 1
             elif expected_steps > 1:
                 result["missing_expected_frame_starts"] += expected_steps - 1
+
             if delta > duration + TIMESTAMP_TOLERANCE:
                 result["interval_gap_count"] += 1
+
             if (
                 current["frame_start_sec"]
                 < previous["frame_end_sec"] - TIMESTAMP_TOLERANCE
@@ -332,12 +354,12 @@ def inspect_artifact(
                     and excess <= MAX_TERMINAL_EXCESS
                 ):
                     allowed_indices = boundary_indices
+
             if not allowed_indices:
                 result["policy_rejected_boundary_count"] += len(boundary_indices)
 
         exclusions.update(
-            frames_sorted[index]["row_order"]
-            for index in allowed_indices
+            frames_sorted[index]["row_order"] for index in allowed_indices
         )
         retained = [
             frame
@@ -385,10 +407,14 @@ def inspect_artifact(
                 window["valid_observation_fraction"] >= QUALITY_THRESHOLDS[1]
                 for window in windows
             )
-            for key, selected in (("_before_exclusion", original_windows), ("", windows)):
+            for key, selected in (
+                ("_before_exclusion", original_windows),
+                ("", windows),
+            ):
                 densities = [window["expected_frame_density"] for window in selected]
                 if not densities:
                     continue
+
                 if key == "":
                     result["density_sum"] += sum(densities)
                     result["density_count"] += len(densities)
@@ -399,6 +425,7 @@ def inspect_artifact(
                     result["density_count_before_exclusion"] += len(densities)
                     minimum_key = "density_min_before_exclusion"
                     maximum_key = "density_max_before_exclusion"
+
                 result[minimum_key] = (
                     min(densities)
                     if result[minimum_key] is None
@@ -424,16 +451,19 @@ def inspect_artifact(
         if exclusions:
             result["out_of_turn_rows"] = result["original_out_of_turn_rows"]
             exclusions.clear()
+
         result["status"] = "INVALID_TEMPORAL_DATA"
+
     result["excluded_frame_count"] = len(exclusions)
     result["excluded_terminal_frame_count"] = len(exclusions)
     if exclusions:
-        result["exclusion_reasons"][
-            "excluded_terminal_out_of_turn_1sample"
-        ] = len(exclusions)
-    result["retained_rows"] = sum(
-        len(frames) for frames in grouped.values()
-    ) - len(exclusions)
+        result["exclusion_reasons"]["excluded_terminal_out_of_turn_1sample"] = len(
+            exclusions
+        )
+
+    result["retained_rows"] = sum(len(frames) for frames in grouped.values()) - len(
+        exclusions
+    )
     return result
 
 
@@ -444,16 +474,20 @@ def derive_nominal_hop(paths: set[Path]) -> tuple[float | None, Counter[str]]:
             rows = read_first_rows(path)
         except (OSError, UnicodeError):
             continue
+
         for previous, current in zip(rows, rows[1:]):
             start_a = finite_float(previous.get("frame_start_sec"))
             start_b = finite_float(current.get("frame_start_sec"))
             if start_a is not None and start_b is not None and start_b > start_a:
                 hops[f"{start_b - start_a:.6f}"] += 1
+
     if not hops:
         return None, hops
+
     nominal_key, nominal_count = hops.most_common(1)[0]
     if nominal_count / sum(hops.values()) < 0.99:
         return None, hops
+
     return float(nominal_key), hops
 
 
@@ -461,7 +495,9 @@ def merge_counter(target: Counter[str], source: Counter[str]) -> None:
     target.update(source)
 
 
-def density_stats(total: float, count: int, minimum: float | None, maximum: float | None) -> dict[str, float | None]:
+def density_stats(
+    total: float, count: int, minimum: float | None, maximum: float | None
+) -> dict[str, float | None]:
     return {
         "mean": total / count if count else None,
         "min": minimum,

@@ -4,13 +4,19 @@ import argparse
 import csv
 from pathlib import Path
 
-
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("availability", type=Path)
     parser.add_argument("cohort", type=Path)
     args = parser.parse_args()
-    published_sources = {"audio_id1", "audio_id2", "audio_id4", "video_4", "text_id9", "text_id10"}
+    published_sources = {
+        "audio_id1",
+        "audio_id2",
+        "audio_id4",
+        "video_4",
+        "text_id9",
+        "text_id10",
+    }
     available = {}
     with args.availability.open(newline="", encoding="utf-8") as handle:
         for row in csv.DictReader(handle):

@@ -73,7 +73,6 @@ class CAREWSMGatedResidualAttentionFusionModel(BaseModel):
         )
 
 
-
 @MODELS.register("carewsm_graf_model")
 def carewsm_graf_model(
     context: Any | None = None, **params: Any

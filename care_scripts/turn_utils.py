@@ -1,5 +1,6 @@
 from textgrid import TextGrid
 
+
 def extract_participant_turns(rttm_path, max_gap=3.0, min_turn_duration=0.3):
     """
         Identify participant conversation turns, provided that
@@ -20,9 +21,9 @@ def extract_participant_turns(rttm_path, max_gap=3.0, min_turn_duration=0.3):
             end = start + duration
             speaker = parts[7]
 
-            segments.append( (speaker, start, end) )
+            segments.append((speaker, start, end))
 
-    segments.sort(key=lambda x: x[1]) # just in case
+    segments.sort(key=lambda x: x[1])  # just in case
 
     # -- identifying participant turns
     turn_times = []
@@ -36,9 +37,7 @@ def extract_participant_turns(rttm_path, max_gap=3.0, min_turn_duration=0.3):
         if speaker == "INTERVIEWER":
 
             if current_start is not None:
-                turn_times.append(
-                    (current_start, current_end)
-                )
+                turn_times.append((current_start, current_end))
 
                 current_start = None
                 current_end = None
@@ -55,25 +54,20 @@ def extract_participant_turns(rttm_path, max_gap=3.0, min_turn_duration=0.3):
             if gap <= max_gap:
                 current_end = end
             else:
-                turn_times.append(
-                    (current_start, current_end)
-                )
+                turn_times.append((current_start, current_end))
 
                 current_start = start
                 current_end = end
 
     if current_start is not None:
-        turn_times.append(
-            (current_start, current_end)
-        )
+        turn_times.append((current_start, current_end))
 
     turn_times = [
-        (start, end)
-        for start, end in turn_times
-        if (end - start) >= min_turn_duration
+        (start, end) for start, end in turn_times if (end - start) >= min_turn_duration
     ]
 
     return turn_times
+
 
 def transcript_substrings_from_textgrid(turn_times, textgrid_path):
     """
@@ -108,10 +102,7 @@ def transcript_substrings_from_textgrid(turn_times, textgrid_path):
         if not word:
             continue
 
-        words.append({
-            "mid": (interval.minTime + interval.maxTime) / 2,
-            "word": word
-        })
+        words.append({"mid": (interval.minTime + interval.maxTime) / 2, "word": word})
 
     # Assign words to turns
     word_idx = 0
@@ -123,27 +114,25 @@ def transcript_substrings_from_textgrid(turn_times, textgrid_path):
         current_words = []
 
         # Skip words before the current turn
-        while (
-            word_idx < n_words
-            and words[word_idx]["mid"] < turn_start
-        ):
+        while word_idx < n_words and words[word_idx]["mid"] < turn_start:
             word_idx += 1
+
         start_word_idx = word_idx
 
         # Collect words inside the turn
-        while (
-            word_idx < n_words
-            and words[word_idx]["mid"] <= turn_end
-        ):
+        while word_idx < n_words and words[word_idx]["mid"] <= turn_end:
             current_words.append(words[word_idx]["word"])
             word_idx += 1
+
         end_word_idx = word_idx
 
         turn_transcripts.append(
             (
                 turn_id,
-                turn_start, turn_end,
-                start_word_idx, end_word_idx,
+                turn_start,
+                turn_end,
+                start_word_idx,
+                end_word_idx,
                 " ".join(current_words).strip(),
             )
         )
