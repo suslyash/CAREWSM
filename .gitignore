@@ -1,24 +1,11 @@
-# Runtime and experiment artefacts
-/.venv/
-/.venv-diarizen/
-/.venv-audio/
-/third_party/
-
-/external/
+# Local runtime
+/.venv
 /logs/
-/mlruns/
-/wav2vec2_checkpoints/
+/configs/manifests/
 
-# Python/build artefacts
+# Python/build artifacts
 **/__pycache__/
 *.py[cod]
 *.egg-info/
-/.pytest_cache/
 /build/
 /dist/
-
-# Local tooling output
-/.ipynb_checkpoints/
-*.db
-
-# Source, configuration, scripts, documentation and agent rules are tracked.

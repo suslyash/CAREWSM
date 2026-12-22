@@ -1,1 +1,0 @@
-"""Trimodal CAREWSM data components."""

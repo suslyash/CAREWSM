@@ -1,0 +1,90 @@
+data:
+  name: carewsm_fusion_datamodule
+  params:
+    care_root: /media/maxim/Databases/CARE
+    wsm_root: /media/maxim/Databases/WSM_NEW
+    manifest: configs/manifests/sample_feature_availability.csv
+    validity_manifest: configs/manifests/fusion_availability.csv.gz
+    fold: 1
+    batch_size: 32
+    num_workers: 8
+    shuffle_train: true
+    sources:
+      video: video_4
+      text: text_id9
+      audio: audio_id2
+    cohort_sources:
+    - audio_id1
+    - audio_id2
+    - audio_id4
+    - video_4
+    - text_id9
+    - text_id10
+model:
+  name: carewsm_graf_model
+  params:
+    feature_dimensions:
+      video: 128
+      text: 64
+    anchor_modality: audio
+loss:
+  name: carewsm_weighted_multitask_bce_loss
+  params:
+    depression_pos_weight: 1.759119861030689
+    parkinson_pos_weight: 2.358878504672897
+metrics:
+- name: carewsm_masked_multitask_classification_metric
+optimizer:
+  name: adamw_optimizer
+  params:
+    lr: 0.0001
+    weight_decay: 0.0
+seed: 5
+train:
+  params:
+    collect_cache: true
+    device: cuda
+    epochs: 50
+    grad_clip_norm: 1.0
+    log_every_steps: 100
+    mixed_precision: true
+experiment_info:
+  params:
+    experiment_name: video_v4_text_t9_audio_a2_anchor
+    run_name: video_v4_text_t9_audio_a2_anchor_fold1
+    include_time: false
+callbacks:
+- name: carewsm_validation_monitor_callback
+  params: {}
+- name: carewsm_initial_validation_callback
+  params:
+    log_path: logs/fusion
+    experiment_name: video_v4_text_t9_audio_a2_anchor
+    run_name: video_v4_text_t9_audio_a2_anchor_fold1
+- name: checkpoint_callback
+  params:
+    filename_template: epoch={epoch}_{monitor}={value:.4f}.pt
+    log_path: logs/fusion
+    mode: max
+    monitor: val_mean_corpora_tasks/macro_recall
+    save_last: true
+    save_top_k: 1
+- name: early_stopping_callback
+  params:
+    min_delta: 0.0
+    mode: max
+    monitor: val_mean_corpora_tasks/macro_recall
+    patience: 7
+- name: carewsm_summary_callback
+  params:
+    filename: summary.txt
+logging:
+- name: console_file_logger
+  params:
+    log_path: logs/fusion
+    console_level: INFO
+    file_level: INFO
+    log_file: train.log
+- name: mlflow_logger
+  params:
+    tracking_uri: sqlite:///logs/fusion/mlflow.db

@@ -5,13 +5,16 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "carewsm"
 version = "0.1.0"
-description = "CAREWSM research and engineering project"
+description = "Joint audio and multimodal disease classification for CARE and WSM"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.13"
 dependencies = [
-  "chimera-ml>=0.3.0,<0.4.0",
-  "mlflow>=2.22,<3",
-  "SQLAlchemy>=2.0,<2.1",
+  "chimera-ml==0.3.0",
+  "mlflow==2.22.5",
+  "numpy>=1.26,<3",
+  "pyyaml>=6,<7",
+  "scipy>=1.11,<2",
+  "torch==2.11.0",
 ]
 
 [project.entry-points."chimera_ml.plugins"]
@@ -23,4 +26,4 @@ py-modules = ["chimera_plugin"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
-exclude = ["legacy", "legacy.*"]
+include = ["audio", "audio.*", "common", "common.*", "fusion", "fusion.*"]

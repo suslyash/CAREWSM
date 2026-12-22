@@ -1,57 +1,47 @@
 # CAREWSM
 
-CAREWSM is a research project for joint Depression and Parkinson recognition across CARE and WSM. The historical audio-only programme is preserved; the owner-authorized successor direction is AUDIO + VIDEO + TEXT.
+CAREWSM predicts Depression and Parkinson labels jointly from CARE and WSM recordings. The publication configurations use gated native audio features or Gated Residual Attention Fusion (GRAF) over saved unimodal embeddings and logits.
 
-The latest owner-authorized task is AV-010: advanced fusion implementation and a fixed 355-fold-run exploratory comparison. Training is reserved for the owner’s tmux session; this implementation handoff has not launched training. See [the study instructions](reports/av_advanced_fusion/README.md). Upstream provenance remains unresolved; no new extraction or upstream retraining is authorized.
+## Installation
 
-## Corpora
+Use Python 3.12. The publication runtime uses PyTorch 2.11.0 with CUDA 12.8, Chimera-ML 0.3.0 and MLflow 2.22.5.
 
-CARE: `/media/maxim/Databases/CARE/`
+```bash
+python3.12 -m venv .venv
+.venv/bin/pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+.venv/bin/pip install -e .
+```
 
-WSM: `/media/maxim/Databases/WSM_NEW/`
+The configurations reference CARE at `/media/maxim/Databases/CARE` and WSM at `/media/maxim/Databases/WSM_NEW`. They use the corpora's fixed, participant-grouped folds, frozen TRAIN-derived class weights, and external feature files. Place the audited audio availability CSV at `configs/manifests/sample_feature_availability.csv` and the gzip-compressed fusion availability CSV at `configs/manifests/fusion_availability.csv.gz`. These local runtime inputs contain cohort metadata and are excluded from Git. Existing upstream fit and selection provenance is unresolved. Some configurations share historical TEST sets.
 
-Both corpora are expected to use fixed `train/dev/test` partitions and five CV folds inside TRAIN, grouped by participant/profile. Codex must verify the live metadata before the training stack is frozen.
+## Configurations
 
-## Current research programme
+Each configuration has five YAML files suffixed `_fold0.yaml` through `_fold4.yaml`.
 
-1. Audit the 11 extracted audio feature families and create deterministic validity/filtering metadata.
-2. Build a clean Chimera-ML audio stack under `src/audio/`.
-3. Build leak-free Mantis window embeddings for each usable feature block.
-4. Train from the start on the **joint CARE + WSM training set** for every CV fold.
-5. Benchmark single feature families and structured combinations under the same joint protocol.
-6. Compare three recent temporal architectures.
-7. Compare multitask loss/balancing strategies and single-task baselines.
-8. Tune only the winning joint configuration with Optuna.
-9. For every CV fold/configuration, log validation metrics for model selection and evaluate TEST on both CARE and WSM only for statistics; TEST numbers must not influence configuration selection.
-10. Defer direct-transfer, external-test and target-adaptation studies until the main joint CARE+WSM audio model is established.
+| Directory | Configuration prefix | Inputs |
+| --- | --- | --- |
+| `configs/audio/` | `deep_gated` | Deep audio features |
+| `configs/audio/` | `deep_phonological_gated` | Deep and phonological features |
+| `configs/audio/` | `deep_egemaps_gated` | Deep and eGeMAPS features |
+| `configs/audio/` | `deep_egemaps_phonological_articulatory_gated` | Deep, eGeMAPS, phonological and articulatory features |
+| `configs/fusion/` | `audio_a2_video_v4_audio_anchor` | A2 and V4, anchored on A2 logits |
+| `configs/fusion/` | `audio_a2_text_t9_audio_anchor` | A2 and T9, anchored on A2 logits |
+| `configs/fusion/` | `video_v4_text_t9_video_anchor` | V4 and T9, anchored on V4 logits |
+| `configs/fusion/` | `audio_a2_video_v4_text_t10_audio_anchor` | A2, V4 and T10, anchored on A2 logits |
+| `configs/fusion/` | `video_v4_text_t9_audio_a2_anchor` | V4 and T9, anchored on A2 logits |
+| `configs/fusion/` | `video_v4_text_t10_audio_a2_anchor` | V4 and T10, anchored on A2 logits |
 
-## Audio methodology
+Audio pools each family independently before gating. GRAF projects the configured feature tokens, applies two disease-specific attention queries, and adds a gated residual to the configured anchor's logits. The Dataset supplies `<modality>_features` shaped `[batch, time, channels]` and, for saved fusion sources, `<modality>_logits` shaped `[batch, 2]`. Logits and observed-target masks use Depression, then Parkinson order.
 
-The intended classifier has:
+Chimera can build the multitask balancing loss with `method` set to `equal`, `stch`, `progress`, `ra_stch`, `gradnorm`, `pcgrad`, `cagrad` or `dbmtl`. When configuring GRAF with this loss, set `model.params.separate_task_queries: true` and include `carewsm_multitask_balancing_callback` to bind parameter groups and update validation-driven controllers.
 
-`shared/common feature representation -> task-specific feature layer -> binary head`
+## Execution
 
-for Depression and Parkinson independently.
+```bash
+scripts/run_experiment.sh train configs/audio/deep_gated_fold0.yaml
+scripts/run_experiment.sh eval configs/fusion/video_v4_text_t9_video_anchor_fold0.yaml /path/to/selected.pt
+```
 
-Missing disease labels are masked and are never treated as negative labels.
+The launcher calls Chimera-ML from the repository root. Training uses joint TRAIN, separate CARE and WSM validation loaders, and the original validation mean Macro Recall monitor for checkpoint selection. Evaluation uses the configured loaders, including separate CARE and WSM TEST populations.
 
-The primary training protocol mixes CARE and WSM immediately. For fold `k`, the training set is the union of CARE fold-`k` TRAIN and WSM fold-`k` TRAIN; the validation set is the corresponding union of CARE and WSM fold-`k` VAL.
-
-Mantis is a frozen time-series representation layer, not the final disease classifier. For every video and usable feature block, the intended derived representation is a time-ordered sequence of Mantis embeddings from 1.0-second windows with 0.5-second hop. Exact family-specific window construction is frozen only after the feature audit.
-
-## Active documentation
-
-Read in order:
-
-1. `docs/README.md`
-2. `docs/PROJECT_REQUIREMENTS.md`
-3. `docs/METHOD.md`
-4. `docs/EXPERIMENT_PROTOCOL.md`
-5. `docs/MODEL_SHORTLIST.md`
-6. `docs/PLAN.md`
-7. `docs/PROGRESS_EN.md`
-8. `docs/NEXT_TASK_EN.md`
-9. `docs/MANAGER_CONTRACT.md`
-10. `AGENTS.md`
-
-Codex executes one manager-authored atomic task on `codex/<task>`, pushes normally, and stops. The manager independently reviews the branch and evidence, then owns PR creation/merge.
+Audio and fusion each use a shared tracking database at `logs/<subsystem>/mlflow.db` and an artifact store at `logs/<subsystem>/artifacts/`. From the repository root, use `.venv/bin/mlflow ui --backend-store-uri sqlite:///logs/fusion/mlflow.db` or replace `fusion` with `audio`. Migrated publication runs preserve their historical config, metrics, and checkpoint identity alongside the checkpoint. The MLflow metric `publication/test_overall_uar` records the archived checkpoint result for comparisons across series.
