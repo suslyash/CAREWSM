@@ -68,14 +68,21 @@ class CAREWSMGatedAudioModel(BaseModel):
             gates.append(gate_values)
 
         features = self.dropout(fused)
+        depression_features = self.heads["depression"][:-1](features)
+        parkinson_features = self.heads["parkinson"][:-1](features)
         logits = torch.cat(
-            (self.heads["depression"](features), self.heads["parkinson"](features)),
+            (
+                self.heads["depression"][-1](depression_features),
+                self.heads["parkinson"][-1](parkinson_features),
+            ),
             dim=-1,
         )
         return ModelOutput(
             preds=logits,
             aux={
                 "features": features,
+                "depression_features": depression_features,
+                "pd_features": parkinson_features,
                 "logits": logits,
                 "family_gates": gates,
             },
