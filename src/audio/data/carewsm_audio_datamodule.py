@@ -27,6 +27,7 @@ class CAREWSMAudioDataModule(DataModule):
         batch_size: int = 32,
         num_workers: int = 0,
         shuffle_train: bool = True,
+        split_train_by_corpus: bool = False,
     ) -> None:
         if fold not in range(5):
             raise ValueError("Fold must be in [0, 4]")
@@ -93,10 +94,29 @@ class CAREWSMAudioDataModule(DataModule):
                 }
                 populations[population].append(record)
 
+        if split_train_by_corpus:
+            train_records = populations.pop("train")
+
+            populations["train_care"] = [
+                record for record in train_records
+                if record["corpus"] == "CARE"
+            ]
+            populations["train_wsm"] = [
+                record for record in train_records
+                if record["corpus"] == "WSM"
+            ]
+
         logger = logging.getLogger(__name__)
         datasets = {}
 
         for name, records in populations.items():
+            records.sort(
+                key=lambda record: (
+                    record["corpus"],
+                    record["sample_id"],
+                )
+            )
+
             logger.info(
                 "Loading %s dataset for fold %d",
                 name,
@@ -121,8 +141,21 @@ class CAREWSMAudioDataModule(DataModule):
             for name, dataset in datasets.items()
         }
 
+        if split_train_by_corpus:
+            train_dataset = {
+                "train_care": datasets["train_care"],
+                "train_wsm": datasets["train_wsm"],
+            }
+
+            self.populations["train"] = (
+                self.populations["train_care"]
+                + self.populations["train_wsm"]
+            )
+        else:
+            train_dataset = datasets["train"]
+
         super().__init__(
-            train_dataset=datasets["train"],
+            train_dataset=train_dataset,
             val_dataset={
                 name: datasets[name]
                 for name in (

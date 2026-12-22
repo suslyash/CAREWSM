@@ -62,7 +62,7 @@ class CAREWSMFeatureExtractionCallback(BaseCallback):
                 raise ValueError("Features and metadata counts do not match")
 
             shared, depression, parkinson = features.chunk(3, dim=-1)
-            probs = logits.sigmoid()
+            probs = (1.0 / (1.0 + torch.exp(-logits.half()))).float()
 
             for index, meta in enumerate(cached.sample_meta):
                 profile = str(meta["profile_id"]).removeprefix("PROFILE_")

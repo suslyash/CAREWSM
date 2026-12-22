@@ -8,6 +8,7 @@ data:
   name: carewsm_audio_datamodule
   params:
     batch_size: 64
+    split_train_by_corpus: true
     care_root: /media/maxim/Databases/CARE
     fold: 4
     num_workers: 8
