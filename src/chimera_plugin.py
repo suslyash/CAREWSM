@@ -12,6 +12,7 @@ def register() -> None:
         "fusion.data.carewsm_fusion_datamodule",
         "fusion.models.carewsm_graf_model",
         "fusion.models.carewsm_prototype_augmented_graf_model",
+        "fusion.models.carewsm_prototype_residual_fusion_model",
         "common.loss.carewsm_multitask_balancing_loss",
         "common.loss.carewsm_weighted_multitask_bce_loss",
         "common.metrics.carewsm_masked_multitask_classification_metric",

@@ -8,7 +8,7 @@ import torch
 from torch.nn import functional as F
 from torch.utils.data import Dataset
 
-from common.carewsm_split_metadata import TARGETS
+from common.carewsm_split_metadata import CORPORA, TARGETS
 from fusion.data.carewsm_fusion_prototypes import (
     CAREWSMFusionPrototypes,
     prototype_record_vector,
@@ -33,10 +33,11 @@ class CAREWSMFusionDataset(Dataset[dict[str, Any]]):
 
     def __getitem__(self, index: int) -> dict[str, Any]:
         record = self.records[index]
-        inputs = {}
+        corpus = record["corpus"]
+        inputs = {"corpus_id": torch.tensor(CORPORA.index(corpus), dtype=torch.long)}
         participant = None
         if self.leave_one_participant_out and self.prototypes is not None:
-            participant = (record["corpus"], record["participant_id"])
+            participant = (corpus, record["participant_id"])
 
         for modality, path in record["artifact_paths"].items():
             with path.open("rb") as handle:
@@ -62,13 +63,13 @@ class CAREWSMFusionDataset(Dataset[dict[str, Any]]):
             inputs[f"{modality}_features"] = feature_tensor
             inputs[f"{modality}_logits"] = torch.from_numpy(logits)
 
-            if self.prototypes is not None:
+            if self.prototypes is not None and modality in self.prototypes.modalities:
                 vector = prototype_record_vector(feature_tensor, str(path))
                 scores = []
                 for task in TARGETS:
                     similarities = []
                     for label in (1.0, 0.0):
-                        group = (modality, task, label)
+                        group = self.prototypes.group(modality, task, label, corpus)
                         prototype = self.prototypes.full[group]
                         if participant is not None:
                             prototype = self.prototypes.leave_one_out[group].get(

@@ -1,13 +1,17 @@
 """Fit participant-balanced disease prototypes on eligible TRAIN recordings."""
 
+from itertools import product
 from typing import TYPE_CHECKING
 
 import torch
 
-from common.carewsm_split_metadata import TARGETS
+from common.carewsm_split_metadata import CORPORA, TARGETS
 
 if TYPE_CHECKING:
     from fusion.data.carewsm_fusion_dataset import CAREWSMFusionDataset
+
+
+type PrototypeGroup = tuple[str, str, float] | tuple[str, str, str, float]
 
 
 def normalize_prototype_vector(vector: torch.Tensor, description: str) -> torch.Tensor:
@@ -31,15 +35,24 @@ class CAREWSMFusionPrototypes:
     """Store full TRAIN prototypes and replacements for contributing participants."""
 
     def __init__(
-        self, train_dataset: "CAREWSMFusionDataset", modalities: list[str]
+        self,
+        train_dataset: "CAREWSMFusionDataset",
+        modalities: list[str],
+        scope: str = "global",
     ) -> None:
+        if scope not in ("global", "corpus"):
+            raise ValueError("Prototype scope must be 'global' or 'corpus'")
+
+        self.scope = scope
+        self.modalities = tuple(modalities)
         participant_records: dict[
-            tuple[str, str, float],
+            PrototypeGroup,
             dict[tuple[str, str], tuple[torch.Tensor, int]],
         ] = {}
         dimensions: dict[str, int] = {}
         for index, record in enumerate(train_dataset.records):
-            participant = (record["corpus"], record["participant_id"])
+            corpus = record["corpus"]
+            participant = (corpus, record["participant_id"])
             inputs = train_dataset[index]["inputs"]
             for modality in modalities:
                 description = f"{modality} {record['corpus']}/{record['sample_id']}"
@@ -56,7 +69,7 @@ class CAREWSMFusionPrototypes:
                     if label is None:
                         continue
 
-                    group = (modality, task, label)
+                    group = self.group(modality, task, label, corpus)
                     records = participant_records.setdefault(group, {})
                     if participant in records:
                         record_sum, record_count = records[participant]
@@ -64,54 +77,64 @@ class CAREWSMFusionPrototypes:
                     else:
                         records[participant] = (vector, 1)
 
-        self.full: dict[tuple[str, str, float], torch.Tensor] = {}
+        self.full: dict[PrototypeGroup, torch.Tensor] = {}
         self.leave_one_out: dict[
-            tuple[str, str, float], dict[tuple[str, str], torch.Tensor]
+            PrototypeGroup, dict[tuple[str, str], torch.Tensor]
         ] = {}
-        for modality in modalities:
-            for task in TARGETS:
-                for label in (0.0, 1.0):
-                    group = (modality, task, label)
-                    description = (
-                        f"{modality} {task} class {int(label)} TRAIN prototype"
-                    )
-                    records = participant_records.get(group, {})
-                    participant_count = len(records)
-                    if participant_count == 0:
-                        raise ValueError(
-                            f"Cannot build {description}: no observed participants"
-                        )
+        corpora = CORPORA if scope == "corpus" else (None,)
+        for corpus, modality, task, label in product(
+            corpora, modalities, TARGETS, (0.0, 1.0)
+        ):
+            group = self.group(modality, task, label, corpus)
+            description = f"{modality} {task} class {int(label)} TRAIN prototype"
+            if corpus is not None:
+                description = f"{corpus} {description}"
 
-                    if participant_count == 1:
-                        participant = next(iter(records))
-                        raise ValueError(
-                            f"Cannot build {description} without {participant[0]}/"
-                            f"{participant[1]}: no remaining participants"
-                        )
+            records = participant_records.get(group, {})
+            participant_count = len(records)
+            if participant_count == 0:
+                raise ValueError(
+                    f"Cannot build {description}: no observed participants"
+                )
 
-                    contributions = {}
-                    for participant, (record_sum, record_count) in records.items():
-                        mean = record_sum / record_count
-                        contributions[participant] = normalize_prototype_vector(
-                            mean,
-                            f"{description}, participant {participant[0]}/{participant[1]}",
-                        )
+            if participant_count == 1:
+                participant = next(iter(records))
+                raise ValueError(
+                    f"Cannot build {description} without {participant[0]}/"
+                    f"{participant[1]}: no remaining participants"
+                )
 
-                    participant_sum = torch.stack(list(contributions.values())).sum(
-                        dim=0
-                    )
-                    self.full[group] = normalize_prototype_vector(
-                        participant_sum / participant_count, description
-                    )
+            contributions = {}
+            for participant, (record_sum, record_count) in records.items():
+                mean = record_sum / record_count
+                contributions[participant] = normalize_prototype_vector(
+                    mean,
+                    f"{description}, participant {participant[0]}/{participant[1]}",
+                )
 
-                    replacements = {}
-                    for participant, contribution in contributions.items():
-                        mean = (participant_sum - contribution) / (
-                            participant_count - 1
-                        )
-                        replacements[participant] = normalize_prototype_vector(
-                            mean,
-                            f"{description} without {participant[0]}/{participant[1]}",
-                        )
+            participant_sum = torch.stack(list(contributions.values())).sum(dim=0)
+            self.full[group] = normalize_prototype_vector(
+                participant_sum / participant_count, description
+            )
 
-                    self.leave_one_out[group] = replacements
+            replacements = {}
+            for participant, contribution in contributions.items():
+                mean = (participant_sum - contribution) / (participant_count - 1)
+                replacements[participant] = normalize_prototype_vector(
+                    mean,
+                    f"{description} without {participant[0]}/{participant[1]}",
+                )
+
+            self.leave_one_out[group] = replacements
+
+    def group(
+        self, modality: str, task: str, label: float, corpus: str | None
+    ) -> PrototypeGroup:
+        """Return the class key in the configured scope."""
+        if self.scope == "corpus":
+            if corpus not in CORPORA:
+                raise ValueError(f"Unknown corpus for prototype lookup: {corpus!r}")
+
+            return (corpus, modality, task, label)
+
+        return (modality, task, label)

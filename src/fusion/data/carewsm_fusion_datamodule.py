@@ -27,6 +27,8 @@ class CAREWSMFusionDataModule(DataModule):
         num_workers: int = 0,
         shuffle_train: bool = True,
         prototype_features: bool = False,
+        prototype_scope: str = "global",
+        prototype_modalities: list[str] | None = None,
     ) -> None:
         if fold not in range(5):
             raise ValueError("fold must be in [0, 4]")
@@ -38,6 +40,20 @@ class CAREWSMFusionDataModule(DataModule):
 
         if any(not source.isidentifier() for source in modalities):
             raise ValueError("Invalid artifact source identifier")
+
+        if prototype_scope not in ("global", "corpus"):
+            raise ValueError("prototype_scope must be 'global' or 'corpus'")
+
+        if prototype_modalities is None:
+            prototype_modalities = modalities
+        elif (
+            not prototype_modalities
+            or len(set(prototype_modalities)) != len(prototype_modalities)
+            or not set(prototype_modalities).issubset(modalities)
+        ):
+            raise ValueError(
+                "prototype_modalities must be a nonempty subset of modalities"
+            )
 
         self.fold = fold
         populations = {
@@ -92,7 +108,9 @@ class CAREWSMFusionDataModule(DataModule):
         prototypes = None
         if prototype_features:
             train_dataset = CAREWSMFusionDataset(populations["train"])
-            prototypes = CAREWSMFusionPrototypes(train_dataset, modalities)
+            prototypes = CAREWSMFusionPrototypes(
+                train_dataset, prototype_modalities, scope=prototype_scope
+            )
 
         datasets = {
             name: CAREWSMFusionDataset(

@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 TARGETS = ("depression", "parkinson")
+CORPORA = ("CARE", "WSM")
 
 
 def read_rows(path: Path) -> list[dict[str, str]]:
