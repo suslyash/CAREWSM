@@ -6,6 +6,8 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
+TARGETS = ("depression", "parkinson")
+
 
 def read_rows(path: Path) -> list[dict[str, str]]:
     """Read CSV rows in source order."""
@@ -82,13 +84,14 @@ def canonical_samples(
             else:
                 targets = {
                     task: parse_binary(source[f"y_{task}"])
-                    for task in ("depression", "parkinson")
+                    for task in TARGETS
                 }
 
             yield population, {
                 "corpus": corpus,
                 "sample_id": sample_id,
                 "profile_id": profile_id,
+                "participant_id": participant_id,
                 "video_id": source["video_id"],
                 "label_id": source["label_id"],
                 "subgroup": source["subgroup"],
@@ -124,7 +127,7 @@ def training_positive_weights(
         raise ValueError("Class weighting requires the configured training DataModule")
 
     weights = {}
-    for task in ("depression", "parkinson"):
+    for task in TARGETS:
         weight = 1.0
         if task in weighted_tasks:
             labels = [record["targets"][task] for record in data.populations["train"]]

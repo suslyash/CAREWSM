@@ -11,6 +11,7 @@ from chimera_ml.data.datamodule import DataModule
 from common.carewsm_collate import carewsm_collate
 from common.carewsm_split_metadata import canonical_samples, unavailable_artifacts
 from fusion.data.carewsm_fusion_dataset import CAREWSMFusionDataset
+from fusion.data.carewsm_fusion_prototypes import CAREWSMFusionPrototypes
 
 
 class CAREWSMFusionDataModule(DataModule):
@@ -25,6 +26,7 @@ class CAREWSMFusionDataModule(DataModule):
         batch_size: int = 32,
         num_workers: int = 0,
         shuffle_train: bool = True,
+        prototype_features: bool = False,
     ) -> None:
         if fold not in range(5):
             raise ValueError("fold must be in [0, 4]")
@@ -87,8 +89,16 @@ class CAREWSMFusionDataModule(DataModule):
 
         self.populations = populations
         self.modalities = modalities
+        prototypes = None
+        if prototype_features:
+            train_dataset = CAREWSMFusionDataset(populations["train"])
+            prototypes = CAREWSMFusionPrototypes(train_dataset, modalities)
+
         datasets = {
-            name: CAREWSMFusionDataset(records) for name, records in populations.items()
+            name: CAREWSMFusionDataset(
+                records, prototypes, leave_one_participant_out=name == "train"
+            )
+            for name, records in populations.items()
         }
         super().__init__(
             train_dataset=datasets["train"],

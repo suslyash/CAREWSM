@@ -5,16 +5,28 @@ from typing import Any
 
 import numpy as np
 import torch
+from torch.nn import functional as F
 from torch.utils.data import Dataset
 
-TARGETS = ("depression", "parkinson")
+from common.carewsm_split_metadata import TARGETS
+from fusion.data.carewsm_fusion_prototypes import (
+    CAREWSMFusionPrototypes,
+    prototype_record_vector,
+)
 
 
 class CAREWSMFusionDataset(Dataset[dict[str, Any]]):
-    """Load both tensors from each explicitly configured modality source."""
+    """Load saved modality tensors and optional disease prototype scores."""
 
-    def __init__(self, records: list[dict[str, Any]]) -> None:
+    def __init__(
+        self,
+        records: list[dict[str, Any]],
+        prototypes: CAREWSMFusionPrototypes | None = None,
+        leave_one_participant_out: bool = False,
+    ) -> None:
         self.records = records
+        self.prototypes = prototypes
+        self.leave_one_participant_out = leave_one_participant_out
 
     def __len__(self) -> int:
         return len(self.records)
@@ -22,6 +34,10 @@ class CAREWSMFusionDataset(Dataset[dict[str, Any]]):
     def __getitem__(self, index: int) -> dict[str, Any]:
         record = self.records[index]
         inputs = {}
+        participant = None
+        if self.leave_one_participant_out and self.prototypes is not None:
+            participant = (record["corpus"], record["participant_id"])
+
         for modality, path in record["artifact_paths"].items():
             with path.open("rb") as handle:
                 artifact = pickle.load(handle)
@@ -42,8 +58,36 @@ class CAREWSMFusionDataset(Dataset[dict[str, Any]]):
                     f"Expected finite Depression/Parkinson logits [2] in {path}"
                 )
 
-            inputs[f"{modality}_features"] = torch.from_numpy(features)
+            feature_tensor = torch.from_numpy(features)
+            inputs[f"{modality}_features"] = feature_tensor
             inputs[f"{modality}_logits"] = torch.from_numpy(logits)
+
+            if self.prototypes is not None:
+                vector = prototype_record_vector(feature_tensor, str(path))
+                scores = []
+                for task in TARGETS:
+                    similarities = []
+                    for label in (1.0, 0.0):
+                        group = (modality, task, label)
+                        prototype = self.prototypes.full[group]
+                        if participant is not None:
+                            prototype = self.prototypes.leave_one_out[group].get(
+                                participant, prototype
+                            )
+
+                        if vector.shape != prototype.shape:
+                            raise ValueError(
+                                f"Expected {prototype.numel()} shared feature channels "
+                                f"in {path}"
+                            )
+
+                        similarities.append(
+                            F.cosine_similarity(vector, prototype, dim=-1)
+                        )
+
+                    scores.append(similarities[0] - similarities[1])
+
+                inputs[f"{modality}_prototype_scores"] = torch.stack(scores)
 
         labels = [record["targets"][task] for task in TARGETS]
         observed = torch.tensor(
