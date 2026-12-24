@@ -1,6 +1,7 @@
 """Dataset for saved CAREWSM modality features and logits."""
 
 import pickle
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -9,64 +10,78 @@ from torch.nn import functional as F
 from torch.utils.data import Dataset
 
 from common.carewsm_split_metadata import CORPORA, TARGETS
-from fusion.data.carewsm_fusion_prototypes import (
-    CAREWSMFusionPrototypes,
-    prototype_record_vector,
-)
+from fusion.data.carewsm_fusion_prototypes import CAREWSMFusionPrototypes
 
 
 class CAREWSMFusionDataset(Dataset[dict[str, Any]]):
-    """Load saved modality tensors and optional disease prototype scores."""
+    """Load saved modality tensors and optional prototype scores and loss weights."""
 
     def __init__(
         self,
         records: list[dict[str, Any]],
         prototypes: CAREWSMFusionPrototypes | None = None,
         leave_one_participant_out: bool = False,
+        participant_weights: torch.Tensor | None = None,
     ) -> None:
         self.records = records
         self.prototypes = prototypes
         self.leave_one_participant_out = leave_one_participant_out
+        self.participant_weights = participant_weights
 
     def __len__(self) -> int:
         return len(self.records)
+
+    @staticmethod
+    def load_artifact(path: Path) -> tuple[dict[str, Any], torch.Tensor, torch.Tensor]:
+        """Read an artifact once and validate its shared embedding and logits."""
+        with path.open("rb") as handle:
+            artifact = pickle.load(handle)
+
+        for key in ("shared_features", "logits"):
+            if key not in artifact:
+                raise ValueError(f"Missing required artifact field {key} in {path}")
+
+        features = np.asarray(artifact["shared_features"])
+        logits = np.asarray(artifact["logits"], dtype=np.float32)
+        if (
+            features.ndim != 2
+            or features.shape[0] == 0
+            or features.shape[1] == 0
+            or not np.issubdtype(features.dtype, np.floating)
+            or not np.isfinite(features).all()
+        ):
+            raise ValueError(f"Expected finite shared features [T, D] in {path}")
+
+        if logits.shape != (2,) or not np.isfinite(logits).all():
+            raise ValueError(
+                f"Expected finite Depression/Parkinson logits [2] in {path}"
+            )
+
+        return artifact, torch.from_numpy(features), torch.from_numpy(logits)
 
     def __getitem__(self, index: int) -> dict[str, Any]:
         record = self.records[index]
         corpus = record["corpus"]
         inputs = {"corpus_id": torch.tensor(CORPORA.index(corpus), dtype=torch.long)}
+        if self.participant_weights is not None:
+            inputs["participant_weights"] = self.participant_weights[index]
+
         participant = None
         if self.leave_one_participant_out and self.prototypes is not None:
             participant = (corpus, record["participant_id"])
 
         for modality, path in record["artifact_paths"].items():
-            with path.open("rb") as handle:
-                artifact = pickle.load(handle)
-
-            features = np.asarray(artifact["shared_features"])
-            logits = np.asarray(artifact["logits"], dtype=np.float32)
-            if (
-                features.ndim != 2
-                or features.shape[0] == 0
-                or features.shape[1] == 0
-                or not np.issubdtype(features.dtype, np.floating)
-                or not np.isfinite(features).all()
-            ):
-                raise ValueError(f"Expected finite shared features [T, D] in {path}")
-
-            if logits.shape != (2,) or not np.isfinite(logits).all():
-                raise ValueError(
-                    f"Expected finite Depression/Parkinson logits [2] in {path}"
-                )
-
-            feature_tensor = torch.from_numpy(features)
-            inputs[f"{modality}_features"] = feature_tensor
-            inputs[f"{modality}_logits"] = torch.from_numpy(logits)
+            artifact, shared, logits = self.load_artifact(path)
+            inputs[f"{modality}_features"] = shared
+            inputs[f"{modality}_logits"] = logits
 
             if self.prototypes is not None and modality in self.prototypes.modalities:
-                vector = prototype_record_vector(feature_tensor, str(path))
+                vectors = self.prototypes.record_vectors(
+                    modality, artifact, shared, path
+                )
                 scores = []
                 for task in TARGETS:
+                    vector = vectors[task]
                     similarities = []
                     for label in (1.0, 0.0):
                         group = self.prototypes.group(modality, task, label, corpus)
@@ -78,7 +93,7 @@ class CAREWSMFusionDataset(Dataset[dict[str, Any]]):
 
                         if vector.shape != prototype.shape:
                             raise ValueError(
-                                f"Expected {prototype.numel()} shared feature channels "
+                                f"Expected {prototype.numel()} {modality} {task} feature channels "
                                 f"in {path}"
                             )
 

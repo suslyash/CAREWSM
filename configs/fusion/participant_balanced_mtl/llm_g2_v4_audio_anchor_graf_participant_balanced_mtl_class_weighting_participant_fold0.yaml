@@ -1,0 +1,89 @@
+data:
+  name: carewsm_fusion_datamodule
+  params:
+    care_root: /media/maxim/Databases/CARE
+    wsm_root: /media/maxim/Databases/WSM_NEW
+    fold: 0
+    batch_size: 32
+    num_workers: 8
+    shuffle_train: true
+    modalities:
+    - audio_id21
+    - text_llm_gemma31_audio_text_roberta_base
+    - video_4
+    participant_balancing: true
+model:
+  name: carewsm_graf_model
+  params:
+    feature_dimensions:
+      text_llm_gemma31_audio_text_roberta_base: 32
+      video_4: 128
+    anchor_modality: audio_id21
+    hidden_dim: 64
+    num_heads: 4
+loss:
+  name: carewsm_participant_balanced_multitask_bce_loss
+  params:
+    weighted_tasks:
+    - depression
+    - parkinson
+    residual_penalty: 0.01
+    class_weighting: participant
+metrics:
+- name: carewsm_masked_multitask_classification_metric
+optimizer:
+  name: adamw_optimizer
+  params:
+    lr: 2.0e-05
+    weight_decay: 0.0
+seed: 5
+train:
+  params:
+    collect_cache: true
+    device: cuda
+    epochs: 50
+    grad_clip_norm: 1.0
+    log_every_steps: 100
+    mixed_precision: true
+experiment_info:
+  params:
+    experiment_name: llm_g2_v4_audio_anchor_graf_participant_balanced_mtl_class_weighting_participant
+    run_name: llm_g2_v4_audio_anchor_graf_participant_balanced_mtl_class_weighting_participant_fold0
+    include_time: false
+callbacks:
+- name: snapshot_callback
+  params:
+    log_path: logs/fusion
+    include:
+    - src
+    save_code_zip: true
+    save_config: true
+- name: carewsm_validation_monitor_callback
+  params: {}
+- name: checkpoint_callback
+  params:
+    filename_template: epoch={epoch}_{monitor}={value:.4f}.pt
+    log_path: logs/fusion
+    mode: max
+    monitor: val_mean/macro_recall
+    save_last: true
+    save_top_k: 1
+- name: early_stopping_callback
+  params:
+    min_delta: 0.0
+    mode: max
+    monitor: val_mean/macro_recall
+    patience: 7
+- name: carewsm_summary_callback
+  params:
+    filename: summary.csv
+logging:
+- name: console_file_logger
+  params:
+    log_path: logs/fusion
+    console_level: INFO
+    file_level: INFO
+    log_file: train.log
+- name: mlflow_logger
+  params:
+    tracking_uri: sqlite:///logs/fusion/mlflow.db

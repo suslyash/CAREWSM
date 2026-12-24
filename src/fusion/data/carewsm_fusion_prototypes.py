@@ -1,8 +1,10 @@
 """Fit participant-balanced disease prototypes on eligible TRAIN recordings."""
 
 from itertools import product
-from typing import TYPE_CHECKING
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
 
+import numpy as np
 import torch
 
 from common.carewsm_split_metadata import CORPORA, TARGETS
@@ -12,6 +14,10 @@ if TYPE_CHECKING:
 
 
 type PrototypeGroup = tuple[str, str, float] | tuple[str, str, str, float]
+TASK_FEATURE_KEYS = {
+    "depression": "depression_features",
+    "parkinson": "pd_features",
+}
 
 
 def normalize_prototype_vector(vector: torch.Tensor, description: str) -> torch.Tensor:
@@ -26,7 +32,7 @@ def normalize_prototype_vector(vector: torch.Tensor, description: str) -> torch.
 def prototype_record_vector(features: torch.Tensor, description: str) -> torch.Tensor:
     """Read the single saved embedding for a recording as a float32 unit vector."""
     if features.ndim != 2 or features.shape[0] != 1:
-        raise ValueError(f"Expected shared features [1, channels] for {description}")
+        raise ValueError(f"Expected features [1, channels] for {description}")
 
     return normalize_prototype_vector(features[0].float(), description)
 
@@ -39,32 +45,61 @@ class CAREWSMFusionPrototypes:
         train_dataset: "CAREWSMFusionDataset",
         modalities: list[str],
         scope: str = "global",
+        feature_keys: dict[str, dict[str, str]] | None = None,
     ) -> None:
         if scope not in ("global", "corpus"):
             raise ValueError("Prototype scope must be 'global' or 'corpus'")
 
         self.scope = scope
         self.modalities = tuple(modalities)
+        if feature_keys is not None and not isinstance(feature_keys, dict):
+            raise ValueError(
+                "Prototype feature keys must map modalities to disease keys"
+            )
+
+        configured_keys = feature_keys if feature_keys is not None else {}
+        unknown = set(configured_keys).difference(modalities)
+        if unknown:
+            raise ValueError(
+                f"Feature keys configured for non-prototype modalities: {sorted(unknown)}"
+            )
+
+        self.feature_keys: dict[str, dict[str, str]] = {}
+        for modality in modalities:
+            keys = configured_keys.get(
+                modality, dict.fromkeys(TARGETS, "shared_features")
+            )
+            if not isinstance(keys, dict) or keys.keys() != set(TARGETS):
+                raise ValueError(f"Specify both disease feature keys for {modality}")
+
+            for task, key in keys.items():
+                if key not in ("shared_features", TASK_FEATURE_KEYS[task]):
+                    raise ValueError(
+                        f"Invalid prototype feature key for {modality} {task}: {key!r}"
+                    )
+
+            self.feature_keys[modality] = dict(keys)
+
         participant_records: dict[
             PrototypeGroup,
             dict[tuple[str, str], tuple[torch.Tensor, int]],
         ] = {}
-        dimensions: dict[str, int] = {}
-        for index, record in enumerate(train_dataset.records):
+        dimensions: dict[tuple[str, str], int] = {}
+        for record in train_dataset.records:
             corpus = record["corpus"]
             participant = (corpus, record["participant_id"])
-            inputs = train_dataset[index]["inputs"]
             for modality in modalities:
-                description = f"{modality} {record['corpus']}/{record['sample_id']}"
-                vector = prototype_record_vector(
-                    inputs[f"{modality}_features"], description
-                )
-                if dimensions.setdefault(modality, vector.numel()) != vector.numel():
-                    raise ValueError(
-                        f"Inconsistent TRAIN feature width for {description}"
-                    )
-
+                path = record["artifact_paths"][modality]
+                artifact, shared, _ = train_dataset.load_artifact(path)
+                vectors = self.record_vectors(modality, artifact, shared, path)
                 for task in TARGETS:
+                    vector = vectors[task]
+                    space = (modality, task)
+                    if dimensions.setdefault(space, vector.numel()) != vector.numel():
+                        raise ValueError(
+                            f"Inconsistent TRAIN feature width for {modality} {task} in {path}"
+                        )
+
                     label = record["targets"][task]
                     if label is None:
                         continue
@@ -126,6 +161,43 @@ class CAREWSMFusionPrototypes:
                 )
 
             self.leave_one_out[group] = replacements
+
+    def record_vectors(
+        self, modality: str, artifact: dict[str, Any], shared: torch.Tensor, path: Path
+    ) -> dict[str, torch.Tensor]:
+        """Read and normalize the two configured spaces for a recording."""
+        vectors_by_key: dict[str, torch.Tensor] = {}
+        vectors_by_task: dict[str, torch.Tensor] = {}
+        for task, key in self.feature_keys[modality].items():
+            if key not in vectors_by_key:
+                features = shared
+                if key != "shared_features":
+                    if key not in artifact:
+                        raise ValueError(
+                            f"Missing prototype feature {key} for {modality} {task} in {path}"
+                        )
+
+                    array = np.asarray(artifact[key])
+                    if (
+                        array.ndim != 2
+                        or array.shape[0] != 1
+                        or array.shape[1] == 0
+                        or not np.issubdtype(array.dtype, np.floating)
+                        or not np.isfinite(array).all()
+                    ):
+                        raise ValueError(
+                            f"Expected finite floating {key} [1, channels] in {path}"
+                        )
+
+                    features = torch.from_numpy(array)
+
+                vectors_by_key[key] = prototype_record_vector(
+                    features, f"{key} in {path}"
+                )
+
+            vectors_by_task[task] = vectors_by_key[key]
+
+        return vectors_by_task
 
     def group(
         self, modality: str, task: str, label: float, corpus: str | None

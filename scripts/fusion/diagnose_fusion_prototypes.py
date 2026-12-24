@@ -52,10 +52,91 @@ if __name__ == "__main__":
     parser.add_argument(
         "--output-dir", type=Path, default=Path("logs/fusion/prototype_diagnostics")
     )
-    output_dir = parser.parse_args().output_dir
+    parser.add_argument(
+        "--compare-val-features",
+        type=Path,
+        help="Fold 0 YAML of a task-specific series to compare against shared VAL scores.",
+    )
+    args = parser.parse_args()
+    output_dir = args.output_dir
     output_dir.mkdir(parents=True, exist_ok=True)
     logger = logging.getLogger("fusion.data.carewsm_fusion_datamodule")
     logger.setLevel(logging.ERROR)
+
+    if args.compare_val_features is not None:
+        fold_zero = args.compare_val_features
+        if not fold_zero.name.endswith("_fold0.yaml"):
+            parser.error("--compare-val-features requires a _fold0.yaml path")
+
+        prefix = fold_zero.stem.removesuffix("_fold0")
+        rows = []
+        for fold in range(5):
+            path = fold_zero.with_name(f"{prefix}_fold{fold}.yaml")
+            params = yaml.safe_load(path.read_text())["data"]["params"]
+            if params["fold"] != fold or not params.get("prototype_features"):
+                raise ValueError(f"{path} must enable prototypes for fold {fold}")
+
+            if "prototype_feature_keys" not in params:
+                raise ValueError(f"{path} must configure task-specific feature keys")
+
+            specific = CAREWSMFusionDataModule(**params)
+            shared_params = dict(params)
+            del shared_params["prototype_feature_keys"]
+            shared = CAREWSMFusionDataModule(**shared_params)
+            for corpus in CORPORA:
+                split = f"val_{corpus.lower()}"
+                shared_data = shared.val_dataset[split]
+                specific_data = specific.val_dataset[split]
+                if shared_data.records != specific_data.records:
+                    raise ValueError(f"Different populations for fold {fold} {split}")
+
+                shared_samples = list(shared_data)
+                specific_samples = list(specific_data)
+                targets = torch.stack([sample["targets"] for sample in shared_samples])
+                observed = torch.stack(
+                    [sample["meta"]["observed_targets"] for sample in shared_samples]
+                )
+                for modality in specific_data.prototypes.modalities:
+                    score_key = f"{modality}_prototype_scores"
+                    shared_scores = torch.stack(
+                        [sample["inputs"][score_key] for sample in shared_samples]
+                    )
+                    specific_scores = torch.stack(
+                        [sample["inputs"][score_key] for sample in specific_samples]
+                    )
+                    for task_index, task in enumerate(TARGETS):
+                        mask = observed[:, task_index]
+                        labels = targets[mask, task_index]
+                        shared_auc = roc_auc_score(
+                            labels, shared_scores[mask, task_index]
+                        )
+                        specific_auc = roc_auc_score(
+                            labels, specific_scores[mask, task_index]
+                        )
+                        rows.append(
+                            {
+                                "fold": fold,
+                                "corpus": corpus,
+                                "modality": modality,
+                                "task": task,
+                                "feature_key": specific_data.prototypes.feature_keys[
+                                    modality
+                                ][task],
+                                "observed_records": labels.numel(),
+                                "shared_roc_auc": shared_auc,
+                                "task_specific_roc_auc": specific_auc,
+                                "roc_auc_difference": specific_auc - shared_auc,
+                            }
+                        )
+
+            print(
+                f"Fold {fold}: compared shared and task-specific VAL scores", flush=True
+            )
+
+        destination = output_dir / "val_feature_roc_auc.csv"
+        pd.DataFrame(rows).to_csv(destination, index=False)
+        print(f"Saved VAL feature comparison to {destination}")
+        raise SystemExit(0)
 
     scores_by_group: list[pd.DataFrame] = []
     configured_sources: dict[str, tuple[str, ...]] = {}

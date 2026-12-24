@@ -5,11 +5,16 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+import torch
 from chimera_ml.core.registry import DATAMODULES
 from chimera_ml.data.datamodule import DataModule
 
 from common.carewsm_collate import carewsm_collate
-from common.carewsm_split_metadata import canonical_samples, unavailable_artifacts
+from common.carewsm_split_metadata import (
+    TARGETS,
+    canonical_samples,
+    unavailable_artifacts,
+)
 from fusion.data.carewsm_fusion_dataset import CAREWSMFusionDataset
 from fusion.data.carewsm_fusion_prototypes import CAREWSMFusionPrototypes
 
@@ -29,6 +34,8 @@ class CAREWSMFusionDataModule(DataModule):
         prototype_features: bool = False,
         prototype_scope: str = "global",
         prototype_modalities: list[str] | None = None,
+        participant_balancing: bool = False,
+        prototype_feature_keys: dict[str, dict[str, str]] | None = None,
     ) -> None:
         if fold not in range(5):
             raise ValueError("fold must be in [0, 4]")
@@ -43,6 +50,9 @@ class CAREWSMFusionDataModule(DataModule):
 
         if prototype_scope not in ("global", "corpus"):
             raise ValueError("prototype_scope must be 'global' or 'corpus'")
+
+        if prototype_feature_keys is not None and not prototype_features:
+            raise ValueError("prototype_feature_keys requires prototype_features: true")
 
         if prototype_modalities is None:
             prototype_modalities = modalities
@@ -109,15 +119,71 @@ class CAREWSMFusionDataModule(DataModule):
         if prototype_features:
             train_dataset = CAREWSMFusionDataset(populations["train"])
             prototypes = CAREWSMFusionPrototypes(
-                train_dataset, prototype_modalities, scope=prototype_scope
+                train_dataset,
+                prototype_modalities,
+                scope=prototype_scope,
+                feature_keys=prototype_feature_keys,
             )
 
-        datasets = {
-            name: CAREWSMFusionDataset(
-                records, prototypes, leave_one_participant_out=name == "train"
+        self.participant_class_counts: (
+            dict[tuple[str, str], dict[str, Counter[float]]] | None
+        ) = None
+        train_weights = None
+        if participant_balancing:
+            train_records = populations["train"]
+            counts: dict[tuple[str, str], dict[str, Counter[float]]] = {}
+            for record in train_records:
+                for task in TARGETS:
+                    label = record["targets"][task]
+                    if label is None:
+                        continue
+
+                    participants = counts.setdefault((record["corpus"], task), {})
+                    participant_labels = participants.setdefault(
+                        record["participant_id"], Counter()
+                    )
+                    participant_labels[label] += 1
+
+            participant_group_means: dict[tuple[str, str], float] = {}
+            for group, participants in counts.items():
+                observed = sum(labels.total() for labels in participants.values())
+                participant_group_means[group] = observed / len(participants)
+
+            self.participant_class_counts = counts
+            # Missing labels are excluded by the existing observed-target mask.
+            train_weights = torch.ones(
+                (len(train_records), len(TARGETS)), dtype=torch.float64
             )
-            for name, records in populations.items()
-        }
+            for index, record in enumerate(train_records):
+                for task_index, task in enumerate(TARGETS):
+                    if record["targets"][task] is None:
+                        continue
+
+                    group = (record["corpus"], task)
+                    count = counts[group][record["participant_id"]].total()
+                    train_weights[index, task_index] = (
+                        participant_group_means[group] / count
+                    )
+
+        datasets = {}
+        for name, records in populations.items():
+            weights = None
+            if train_weights is not None:
+                if name == "train":
+                    weights = train_weights
+                else:
+                    # Evaluation keeps the TRAIN group and class weights only.
+                    weights = torch.ones(
+                        (len(records), len(TARGETS)), dtype=torch.float64
+                    )
+
+            datasets[name] = CAREWSMFusionDataset(
+                records,
+                prototypes,
+                leave_one_participant_out=name == "train",
+                participant_weights=weights,
+            )
+
         super().__init__(
             train_dataset=datasets["train"],
             val_dataset={
