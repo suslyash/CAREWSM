@@ -6,7 +6,6 @@ from typing import Any
 
 import numpy as np
 import torch
-from torch.nn import functional as F
 from torch.utils.data import Dataset
 
 from common.carewsm_split_metadata import CORPORA, TARGETS
@@ -91,14 +90,10 @@ class CAREWSMFusionDataset(Dataset[dict[str, Any]]):
                                 participant, prototype
                             )
 
-                        if vector.shape != prototype.shape:
-                            raise ValueError(
-                                f"Expected {prototype.numel()} {modality} {task} feature channels "
-                                f"in {path}"
-                            )
-
                         similarities.append(
-                            F.cosine_similarity(vector, prototype, dim=-1)
+                            self.prototypes.similarity(
+                                vector, prototype, f"{modality} {task} in {path}"
+                            )
                         )
 
                     scores.append(similarities[0] - similarities[1])

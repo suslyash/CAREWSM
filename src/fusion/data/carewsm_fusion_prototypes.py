@@ -2,10 +2,12 @@
 
 from itertools import product
 from pathlib import Path
+from time import perf_counter
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
 import torch
+from torch.nn import functional as F
 
 from common.carewsm_split_metadata import CORPORA, TARGETS
 
@@ -14,6 +16,8 @@ if TYPE_CHECKING:
 
 
 type PrototypeGroup = tuple[str, str, float] | tuple[str, str, str, float]
+type PrototypeContributions = dict[tuple[str, str], torch.Tensor]
+type PrototypeGroups = dict[PrototypeGroup, tuple[PrototypeContributions, str]]
 TASK_FEATURE_KEYS = {
     "depression": "depression_features",
     "parkinson": "pd_features",
@@ -116,6 +120,7 @@ class CAREWSMFusionPrototypes:
         self.leave_one_out: dict[
             PrototypeGroup, dict[tuple[str, str], torch.Tensor]
         ] = {}
+        groups: PrototypeGroups = {}
         corpora = CORPORA if scope == "corpus" else (None,)
         for corpus, modality, task, label in product(
             corpora, modalities, TARGETS, (0.0, 1.0)
@@ -147,20 +152,52 @@ class CAREWSMFusionPrototypes:
                     f"{description}, participant {participant[0]}/{participant[1]}",
                 )
 
-            participant_sum = torch.stack(list(contributions.values())).sum(dim=0)
-            self.full[group] = normalize_prototype_vector(
-                participant_sum / participant_count, description
+            groups[group] = contributions, description
+
+        self.fit_groups(groups)
+
+    def fit_groups(self, groups: PrototypeGroups) -> None:
+        """Fit each class from the shared participant-vector pipeline."""
+        for group, (contributions, description) in groups.items():
+            self.fit_group(group, contributions, description)
+
+    def fit_group(
+        self,
+        group: PrototypeGroup,
+        contributions: dict[tuple[str, str], torch.Tensor],
+        description: str,
+    ) -> tuple[float, float]:
+        """Fit one class prototype and its leave-one-participant-out replacements."""
+        start = perf_counter()
+        participant_count = len(contributions)
+        participant_sum = torch.stack(list(contributions.values())).sum(dim=0)
+        self.full[group] = normalize_prototype_vector(
+            participant_sum / participant_count, description
+        )
+
+        full_seconds = perf_counter() - start
+        start = perf_counter()
+        replacements = {}
+        for participant, contribution in contributions.items():
+            mean = (participant_sum - contribution) / (participant_count - 1)
+            replacements[participant] = normalize_prototype_vector(
+                mean,
+                f"{description} without {participant[0]}/{participant[1]}",
             )
 
-            replacements = {}
-            for participant, contribution in contributions.items():
-                mean = (participant_sum - contribution) / (participant_count - 1)
-                replacements[participant] = normalize_prototype_vector(
-                    mean,
-                    f"{description} without {participant[0]}/{participant[1]}",
-                )
+        self.leave_one_out[group] = replacements
+        return full_seconds, perf_counter() - start
 
-            self.leave_one_out[group] = replacements
+    def similarity(
+        self, vector: torch.Tensor, prototype: torch.Tensor, description: str
+    ) -> torch.Tensor:
+        """Compare a recording with a single prototype."""
+        if vector.shape != prototype.shape:
+            raise ValueError(
+                f"Expected {prototype.numel()} feature channels for {description}"
+            )
+
+        return F.cosine_similarity(vector, prototype, dim=-1)
 
     def record_vectors(
         self, modality: str, artifact: dict[str, Any], shared: torch.Tensor, path: Path

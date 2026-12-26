@@ -16,7 +16,12 @@ from common.carewsm_split_metadata import (
     unavailable_artifacts,
 )
 from fusion.data.carewsm_fusion_dataset import CAREWSMFusionDataset
+from fusion.data.carewsm_fusion_multi_prototypes import CAREWSMFusionMultiPrototypes
 from fusion.data.carewsm_fusion_prototypes import CAREWSMFusionPrototypes
+from fusion.data.carewsm_fusion_robust_prototypes import CAREWSMFusionRobustPrototypes
+from fusion.data.carewsm_fusion_shrinkage_prototypes import (
+    CAREWSMFusionShrinkagePrototypes,
+)
 
 
 class CAREWSMFusionDataModule(DataModule):
@@ -36,6 +41,15 @@ class CAREWSMFusionDataModule(DataModule):
         prototype_modalities: list[str] | None = None,
         participant_balancing: bool = False,
         prototype_feature_keys: dict[str, dict[str, str]] | None = None,
+        num_prototypes: int | None = None,
+        prototype_reduction: str = "max",
+        prototype_temperature: float = 0.1,
+        prototype_shrinkage: str | None = None,
+        prototype_shrinkage_lambda: float | None = None,
+        prototype_shrinkage_tau: float | None = None,
+        prototype_estimator: str | None = None,
+        prototype_trim_fraction: float | None = None,
+        prototype_huber_multiplier: float | None = None,
     ) -> None:
         if fold not in range(5):
             raise ValueError("fold must be in [0, 4]")
@@ -53,6 +67,55 @@ class CAREWSMFusionDataModule(DataModule):
 
         if prototype_feature_keys is not None and not prototype_features:
             raise ValueError("prototype_feature_keys requires prototype_features: true")
+
+        if prototype_estimator is None and (
+            prototype_trim_fraction is not None
+            or prototype_huber_multiplier is not None
+        ):
+            raise ValueError("Robust estimator settings require prototype_estimator")
+
+        if prototype_estimator is not None and (
+            not prototype_features
+            or prototype_scope != "corpus"
+            or prototype_feature_keys is not None
+            or num_prototypes is not None
+            or prototype_shrinkage is not None
+        ):
+            raise ValueError(
+                "Robust estimation requires corpus-scoped shared single prototypes"
+            )
+
+        if prototype_shrinkage is None and (
+            prototype_shrinkage_lambda is not None
+            or prototype_shrinkage_tau is not None
+        ):
+            raise ValueError("Shrinkage coefficients require prototype_shrinkage")
+
+        if prototype_shrinkage is not None and (
+            not prototype_features
+            or prototype_scope != "corpus"
+            or prototype_feature_keys is not None
+            or num_prototypes is not None
+        ):
+            raise ValueError(
+                "Shrinkage requires corpus-scoped shared single prototypes"
+            )
+
+        if num_prototypes is None and (
+            prototype_reduction != "max" or prototype_temperature != 0.1
+        ):
+            raise ValueError(
+                "Prototype reduction and temperature require num_prototypes"
+            )
+
+        if num_prototypes is not None and (
+            not prototype_features
+            or prototype_scope != "corpus"
+            or prototype_feature_keys is not None
+        ):
+            raise ValueError(
+                "Multi-prototype fitting requires corpus-scoped shared prototype features"
+            )
 
         if prototype_modalities is None:
             prototype_modalities = modalities
@@ -118,12 +181,37 @@ class CAREWSMFusionDataModule(DataModule):
         prototypes = None
         if prototype_features:
             train_dataset = CAREWSMFusionDataset(populations["train"])
-            prototypes = CAREWSMFusionPrototypes(
-                train_dataset,
-                prototype_modalities,
-                scope=prototype_scope,
-                feature_keys=prototype_feature_keys,
-            )
+            if prototype_estimator is not None:
+                prototypes = CAREWSMFusionRobustPrototypes(
+                    train_dataset,
+                    prototype_modalities,
+                    prototype_estimator,
+                    trim_fraction=prototype_trim_fraction,
+                    huber_multiplier=prototype_huber_multiplier,
+                )
+            elif prototype_shrinkage is not None:
+                prototypes = CAREWSMFusionShrinkagePrototypes(
+                    train_dataset,
+                    prototype_modalities,
+                    prototype_shrinkage,
+                    fixed_lambda=prototype_shrinkage_lambda,
+                    tau=prototype_shrinkage_tau,
+                )
+            elif num_prototypes is None:
+                prototypes = CAREWSMFusionPrototypes(
+                    train_dataset,
+                    prototype_modalities,
+                    scope=prototype_scope,
+                    feature_keys=prototype_feature_keys,
+                )
+            else:
+                prototypes = CAREWSMFusionMultiPrototypes(
+                    train_dataset,
+                    prototype_modalities,
+                    num_prototypes,
+                    reduction=prototype_reduction,
+                    temperature=prototype_temperature,
+                )
 
         self.participant_class_counts: (
             dict[tuple[str, str], dict[str, Counter[float]]] | None
