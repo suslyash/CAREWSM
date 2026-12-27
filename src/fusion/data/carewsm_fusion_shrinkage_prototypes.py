@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 import torch
 from torch.nn import functional as F
 
-from common.carewsm_split_metadata import TARGETS
+from common.carewsm_split_metadata import CORPORA, TARGETS
 from fusion.data.carewsm_fusion_prototypes import (
     CAREWSMFusionPrototypes,
     PrototypeGroups,
@@ -27,6 +27,7 @@ class CAREWSMFusionShrinkagePrototypes(CAREWSMFusionPrototypes):
         mode: str,
         fixed_lambda: float | None = None,
         tau: float | None = None,
+        corpora: tuple[str, ...] = CORPORA,
     ) -> None:
         if mode not in ("fixed", "adaptive"):
             raise ValueError("prototype_shrinkage must be 'fixed' or 'adaptive'")
@@ -67,7 +68,7 @@ class CAREWSMFusionShrinkagePrototypes(CAREWSMFusionPrototypes):
                         participant
                     ] = None
 
-        super().__init__(train_dataset, modalities, scope="corpus")
+        super().__init__(train_dataset, modalities, scope="corpus", corpora=corpora)
         del self.participant_order
 
     def coefficient(self, local_count: int) -> float:

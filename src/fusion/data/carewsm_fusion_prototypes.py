@@ -50,6 +50,7 @@ class CAREWSMFusionPrototypes:
         modalities: list[str],
         scope: str = "global",
         feature_keys: dict[str, dict[str, str]] | None = None,
+        corpora: tuple[str, ...] = CORPORA,
     ) -> None:
         if scope not in ("global", "corpus"):
             raise ValueError("Prototype scope must be 'global' or 'corpus'")
@@ -121,9 +122,8 @@ class CAREWSMFusionPrototypes:
             PrototypeGroup, dict[tuple[str, str], torch.Tensor]
         ] = {}
         groups: PrototypeGroups = {}
-        corpora = CORPORA if scope == "corpus" else (None,)
         for corpus, modality, task, label in product(
-            corpora, modalities, TARGETS, (0.0, 1.0)
+            corpora if scope == "corpus" else (None,), modalities, TARGETS, (0.0, 1.0)
         ):
             group = self.group(modality, task, label, corpus)
             description = f"{modality} {task} class {int(label)} TRAIN prototype"

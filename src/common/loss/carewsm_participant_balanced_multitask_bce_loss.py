@@ -31,6 +31,7 @@ class CAREWSMParticipantBalancedMultitaskBCELoss(BaseLoss):
         class_weighting: str = "record",
         weighted_tasks: Sequence[str] = TARGETS,
         residual_penalty: float = 0.0,
+        source_corpus: str | None = None,
     ) -> None:
         if class_weighting not in ("record", "participant"):
             raise ValueError("class_weighting must be 'record' or 'participant'")
@@ -42,12 +43,14 @@ class CAREWSMParticipantBalancedMultitaskBCELoss(BaseLoss):
             raise ValueError("residual_penalty must be finite and non-negative")
 
         shape = (len(CORPORA), len(TARGETS))
-        group_count = shape[0] * shape[1]
+        training_corpora = CORPORA if source_corpus is None else (source_corpus,)
+        group_count = len(training_corpora) * len(TARGETS)
         self.group_weights = torch.empty(shape, dtype=torch.float64)
         self.pos_weights = torch.ones(shape, dtype=torch.float64)
         self.residual_penalty = residual_penalty
         logger = logging.getLogger("chimera").getChild(__name__)
-        for corpus_index, corpus in enumerate(CORPORA):
+        for corpus in training_corpora:
+            corpus_index = CORPORA.index(corpus)
             for task_index, task in enumerate(TARGETS):
                 participants = participant_class_counts.get((corpus, task))
                 if not participants:
@@ -109,6 +112,11 @@ class CAREWSMParticipantBalancedMultitaskBCELoss(BaseLoss):
                     negative_mass,
                     positive_mass,
                 )
+
+        if source_corpus is not None:
+            source_index = CORPORA.index(source_corpus)
+            self.group_weights[:] = self.group_weights[source_index].clone()
+            self.pos_weights[:] = self.pos_weights[source_index].clone()
 
     def __call__(self, output: ModelOutput, batch: Batch) -> torch.Tensor:
         """Sum weighted observed terms and divide by the number of records."""
@@ -198,5 +206,8 @@ def carewsm_participant_balanced_multitask_bce_loss(
         )
 
     return CAREWSMParticipantBalancedMultitaskBCELoss(
-        len(data.populations["train"]), counts, **params
+        len(data.populations["train"]),
+        counts,
+        source_corpus=getattr(data, "source_corpus", None),
+        **params,
     )

@@ -16,7 +16,11 @@ class CAREWSMDirectionalCrossTaskPrototypeResidualFusionModel(BaseModel):
     """Learn independent corpus-task weights with optional cross-task inputs."""
 
     def __init__(
-        self, anchor_modality: str, prototype_modalities: list[str], fusion_mode: str
+        self,
+        anchor_modality: str,
+        prototype_modalities: list[str],
+        fusion_mode: str,
+        missing_modalities: list[str] | None = None,
     ) -> None:
         super().__init__()
         cross_targets = {
@@ -43,6 +47,14 @@ class CAREWSMDirectionalCrossTaskPrototypeResidualFusionModel(BaseModel):
 
         self.anchor_modality = anchor_modality
         self.prototype_modalities = tuple(prototype_modalities)
+        missing = set(missing_modalities or ())
+        if not missing <= {anchor_modality, *prototype_modalities}:
+            raise ValueError(f"Unknown missing modalities: {sorted(missing)}")
+
+        self.missing_anchor = anchor_modality in missing
+        self.missing_prototypes = tuple(
+            modality in missing for modality in self.prototype_modalities
+        )
         self.fusion_mode = fusion_mode
         self.cross_targets = cross_targets[fusion_mode]
         width = len(prototype_modalities)
@@ -102,6 +114,18 @@ class CAREWSMDirectionalCrossTaskPrototypeResidualFusionModel(BaseModel):
         scores = torch.stack(modality_scores, dim=-1)
         if not (torch.isfinite(base_logits).all() & torch.isfinite(scores).all()):
             raise ValueError("Expected finite anchor logits and prototype scores")
+
+        if self.missing_anchor or any(self.missing_prototypes):
+            if self.training:
+                raise ValueError("Missing modality masking requires evaluation mode")
+
+            if self.missing_anchor:
+                base_logits = torch.zeros_like(base_logits)
+
+            missing = torch.tensor(
+                self.missing_prototypes, dtype=torch.bool, device=scores.device
+            )
+            scores = scores.masked_fill(missing, 0)
 
         own_contributions = scores * self.w_own[corpus_ids]
         own_residual = own_contributions.sum(dim=-1)

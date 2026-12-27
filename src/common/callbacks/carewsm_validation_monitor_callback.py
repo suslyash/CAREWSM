@@ -23,6 +23,12 @@ CORPORA = ("care", "wsm")
 class CAREWSMValidationMonitorCallback(BaseCallback):
     """Aggregate and log corpus and task metrics."""
 
+    def __init__(
+        self, source_corpus: str | None = None, test_only: bool = False
+    ) -> None:
+        self.source_corpus = source_corpus.lower() if source_corpus is not None else None
+        self.test_only = test_only
+
     def on_epoch_end(
         self,
         trainer: Any,
@@ -36,14 +42,32 @@ class CAREWSMValidationMonitorCallback(BaseCallback):
 
         derived = {}
 
-        for split in ("val", "test"):
+        splits = ("test",) if self.test_only else ("val", "test")
+        for split in splits:
+            corpora = CORPORA
+            if self.source_corpus is not None:
+                if split == "val":
+                    corpora = (self.source_corpus,)
+                else:
+                    corpora = tuple(
+                        corpus for corpus in CORPORA if corpus != self.source_corpus
+                    )
+
+            if self.test_only:
+                for corpus in corpora:
+                    for metric in METRICS:
+                        values = [
+                            logs[f"{split}_{corpus}/{task}/{metric}"] for task in TASKS
+                        ]
+                        derived[f"{split}_{corpus}/{metric}"] = sum(values) / len(values)
+
             for metric in METRICS:
                 task_values = []
 
                 for task in TASKS:
                     values = [
                         logs[f"{split}_{corpus}/{task}/{metric}"]
-                        for corpus in CORPORA
+                        for corpus in corpora
                     ]
                     value = sum(values) / len(values)
                     derived[f"{split}_mean/{task}/{metric}"] = value
@@ -53,7 +77,7 @@ class CAREWSMValidationMonitorCallback(BaseCallback):
                     sum(task_values) / len(task_values)
                 )
 
-        if not math.isfinite(derived["val_mean/macro_recall"]):
+        if not self.test_only and not math.isfinite(derived["val_mean/macro_recall"]):
             raise ValueError("Validation mean macro recall is not finite")
 
         logs.update(derived)
@@ -83,4 +107,8 @@ def carewsm_validation_monitor_callback(
     **params: Any,
 ) -> CAREWSMValidationMonitorCallback:
     """Build the corpus and task metric aggregator."""
-    return CAREWSMValidationMonitorCallback()
+    data = context.get("data.module") if context is not None else None
+    return CAREWSMValidationMonitorCallback(
+        source_corpus=getattr(data, "source_corpus", None),
+        test_only=getattr(data, "test_only", False),
+    )

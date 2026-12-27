@@ -11,6 +11,7 @@ from chimera_ml.data.datamodule import DataModule
 
 from common.carewsm_collate import carewsm_collate
 from common.carewsm_split_metadata import (
+    CORPORA,
     TARGETS,
     canonical_samples,
     unavailable_artifacts,
@@ -50,6 +51,8 @@ class CAREWSMFusionDataModule(DataModule):
         prototype_estimator: str | None = None,
         prototype_trim_fraction: float | None = None,
         prototype_huber_multiplier: float | None = None,
+        source_corpus: str | None = None,
+        test_only: bool = False,
     ) -> None:
         if fold not in range(5):
             raise ValueError("fold must be in [0, 4]")
@@ -64,6 +67,18 @@ class CAREWSMFusionDataModule(DataModule):
 
         if prototype_scope not in ("global", "corpus"):
             raise ValueError("prototype_scope must be 'global' or 'corpus'")
+
+        if source_corpus is not None and (
+            source_corpus not in CORPORA
+            or not prototype_features
+            or prototype_shrinkage is None
+        ):
+            raise ValueError(
+                "source_corpus requires CARE or WSM with shrinkage prototypes"
+            )
+
+        if source_corpus is not None and test_only:
+            raise ValueError("test_only requires the original joint TRAIN populations")
 
         if prototype_feature_keys is not None and not prototype_features:
             raise ValueError("prototype_feature_keys requires prototype_features: true")
@@ -129,14 +144,30 @@ class CAREWSMFusionDataModule(DataModule):
             )
 
         self.fold = fold
-        populations = {
-            name: []
-            for name in ("train", "val_care", "val_wsm", "test_care", "test_wsm")
-        }
+        self.source_corpus = source_corpus
+        self.test_only = test_only
+        evaluation_splits = ("val_care", "val_wsm", "test_care", "test_wsm")
+        if source_corpus is not None:
+            (target_corpus,) = (corpus for corpus in CORPORA if corpus != source_corpus)
+            evaluation_splits = (
+                f"val_{source_corpus.lower()}",
+                f"test_{target_corpus.lower()}",
+            )
+        elif test_only:
+            evaluation_splits = ("test_care", "test_wsm")
+
+        populations = {name: [] for name in ("train", *evaluation_splits)}
         excluded = Counter()
         unavailable = Counter()
         for corpus, root in (("CARE", Path(care_root)), ("WSM", Path(wsm_root))):
             for population, record in canonical_samples(root, corpus, fold):
+                if population not in populations or (
+                    population == "train"
+                    and source_corpus is not None
+                    and corpus != source_corpus
+                ):
+                    continue
+
                 profile = record["profile_id"].removeprefix("PROFILE_")
                 video = record["video_id"].removeprefix("VIDEO_")
                 directory = (
@@ -177,6 +208,11 @@ class CAREWSMFusionDataModule(DataModule):
             )
 
         self.populations = populations
+        if source_corpus is not None or test_only:
+            for name, records in populations.items():
+                if not records:
+                    raise ValueError(f"No eligible {name} recordings in fold {fold}")
+
         self.modalities = modalities
         prototypes = None
         if prototype_features:
@@ -196,6 +232,7 @@ class CAREWSMFusionDataModule(DataModule):
                     prototype_shrinkage,
                     fixed_lambda=prototype_shrinkage_lambda,
                     tau=prototype_shrinkage_tau,
+                    corpora=CORPORA if source_corpus is None else (source_corpus,),
                 )
             elif num_prototypes is None:
                 prototypes = CAREWSMFusionPrototypes(
@@ -270,20 +307,14 @@ class CAREWSMFusionDataModule(DataModule):
                 prototypes,
                 leave_one_participant_out=name == "train",
                 participant_weights=weights,
+                source_corpus=source_corpus,
             )
 
+        evaluation_datasets = {name: datasets[name] for name in evaluation_splits}
         super().__init__(
-            train_dataset=datasets["train"],
-            val_dataset={
-                name: datasets[name]
-                for name in (
-                    "val_care",
-                    "val_wsm",
-                    "test_care",
-                    "test_wsm",
-                )
-            },
-            test_dataset=None,
+            train_dataset=None if test_only else datasets["train"],
+            val_dataset=None if test_only else evaluation_datasets,
+            test_dataset=evaluation_datasets if test_only else None,
             batch_size=batch_size,
             num_workers=num_workers,
             pin_memory=False,

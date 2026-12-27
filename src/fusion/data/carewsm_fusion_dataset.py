@@ -21,11 +21,13 @@ class CAREWSMFusionDataset(Dataset[dict[str, Any]]):
         prototypes: CAREWSMFusionPrototypes | None = None,
         leave_one_participant_out: bool = False,
         participant_weights: torch.Tensor | None = None,
+        source_corpus: str | None = None,
     ) -> None:
         self.records = records
         self.prototypes = prototypes
         self.leave_one_participant_out = leave_one_participant_out
         self.participant_weights = participant_weights
+        self.source_corpus = source_corpus
 
     def __len__(self) -> int:
         return len(self.records)
@@ -61,7 +63,11 @@ class CAREWSMFusionDataset(Dataset[dict[str, Any]]):
     def __getitem__(self, index: int) -> dict[str, Any]:
         record = self.records[index]
         corpus = record["corpus"]
-        inputs = {"corpus_id": torch.tensor(CORPORA.index(corpus), dtype=torch.long)}
+        # Select the trained residual branch while retaining the recording identity.
+        reference_corpus = self.source_corpus or corpus
+        inputs = {
+            "corpus_id": torch.tensor(CORPORA.index(reference_corpus), dtype=torch.long)
+        }
         if self.participant_weights is not None:
             inputs["participant_weights"] = self.participant_weights[index]
 
@@ -83,7 +89,9 @@ class CAREWSMFusionDataset(Dataset[dict[str, Any]]):
                     vector = vectors[task]
                     similarities = []
                     for label in (1.0, 0.0):
-                        group = self.prototypes.group(modality, task, label, corpus)
+                        group = self.prototypes.group(
+                            modality, task, label, reference_corpus
+                        )
                         prototype = self.prototypes.full[group]
                         if participant is not None:
                             prototype = self.prototypes.leave_one_out[group].get(
@@ -109,10 +117,17 @@ class CAREWSMFusionDataset(Dataset[dict[str, Any]]):
             dtype=torch.float32,
         )
 
+        meta: dict[str, Any] = {"observed_targets": observed}
+        if self.source_corpus is not None:
+            meta.update(
+                corpus=corpus,
+                corpus_id=CORPORA.index(corpus),
+                participant_id=record["participant_id"],
+                sample_id=record["sample_id"],
+            )
+
         return {
             "inputs": inputs,
             "targets": targets,
-            "meta": {
-                "observed_targets": observed,
-            },
+            "meta": meta,
         }

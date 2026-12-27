@@ -1,0 +1,76 @@
+data:
+  name: carewsm_fusion_datamodule
+  params:
+    care_root: /media/maxim/Databases/CARE
+    wsm_root: /media/maxim/Databases/WSM_NEW
+    fold: 3
+    batch_size: 32
+    num_workers: 8
+    shuffle_train: true
+    prototype_features: true
+    modalities:
+    - audio_id21
+    - text_llm_gemma31_audio_text_roberta_base
+    - video_4
+    prototype_scope: corpus
+    participant_balancing: true
+    prototype_shrinkage: fixed
+    prototype_shrinkage_lambda: 0.75
+    test_only: true
+model:
+  name: carewsm_directional_cross_task_prototype_residual_fusion_model
+  params:
+    anchor_modality: audio_id21
+    prototype_modalities:
+    - audio_id21
+    - text_llm_gemma31_audio_text_roberta_base
+    - video_4
+    fusion_mode: bidirectional
+    missing_modalities:
+    - text_llm_gemma31_audio_text_roberta_base
+loss:
+  name: carewsm_regularized_participant_balanced_multitask_bce_loss
+  params:
+    residual_penalty: 0.0
+    weighted_tasks:
+    - depression
+    - parkinson
+    class_weighting: record
+    lambda_cross: 0.001
+metrics:
+- name: carewsm_masked_multitask_classification_metric
+optimizer:
+  name: adamw_optimizer
+  params:
+    lr: 0.01
+    weight_decay: 0.0
+seed: 5
+train:
+  params:
+    collect_cache: true
+    device: cuda
+    epochs: 100
+    grad_clip_norm: 1.0
+    log_every_steps: 100
+    mixed_precision: true
+experiment_info:
+  params:
+    experiment_name: missing_modality_a2_v4_fold3
+    run_name: missing_modality_a2_v4_fold3
+    include_time: false
+callbacks:
+- name: snapshot_callback
+  params:
+    log_path: logs/fusion
+    include:
+    - src
+    save_code_zip: true
+    save_config: true
+    experiment_name: missing_modality_a2_v4_fold3
+    run_name: missing_modality_a2_v4_fold3
+    config_path: configs/fusion/missing_modality/missing_modality_a2_v4_fold3.yaml
+- name: carewsm_validation_monitor_callback
+  params: {}
+- name: carewsm_summary_callback
+  params:
+    filename: fusion/missing_modality_a2_v4_fold3/missing_modality_a2_v4_fold3/summary.csv
