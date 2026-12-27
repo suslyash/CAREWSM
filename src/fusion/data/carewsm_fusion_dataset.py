@@ -22,12 +22,14 @@ class CAREWSMFusionDataset(Dataset[dict[str, Any]]):
         leave_one_participant_out: bool = False,
         participant_weights: torch.Tensor | None = None,
         source_corpus: str | None = None,
+        all_corpus_prototypes: bool = False,
     ) -> None:
         self.records = records
         self.prototypes = prototypes
         self.leave_one_participant_out = leave_one_participant_out
         self.participant_weights = participant_weights
         self.source_corpus = source_corpus
+        self.all_corpus_prototypes = all_corpus_prototypes
 
     def __len__(self) -> int:
         return len(self.records)
@@ -75,6 +77,9 @@ class CAREWSMFusionDataset(Dataset[dict[str, Any]]):
         if self.leave_one_participant_out and self.prototypes is not None:
             participant = (corpus, record["participant_id"])
 
+        prototype_corpora = (
+            CORPORA if self.all_corpus_prototypes else (reference_corpus,)
+        )
         for modality, path in record["artifact_paths"].items():
             artifact, shared, logits = self.load_artifact(path)
             inputs[f"{modality}_features"] = shared
@@ -84,29 +89,34 @@ class CAREWSMFusionDataset(Dataset[dict[str, Any]]):
                 vectors = self.prototypes.record_vectors(
                     modality, artifact, shared, path
                 )
-                scores = []
-                for task in TARGETS:
-                    vector = vectors[task]
-                    similarities = []
-                    for label in (1.0, 0.0):
-                        group = self.prototypes.group(
-                            modality, task, label, reference_corpus
-                        )
-                        prototype = self.prototypes.full[group]
-                        if participant is not None:
-                            prototype = self.prototypes.leave_one_out[group].get(
-                                participant, prototype
+                for prototype_corpus in prototype_corpora:
+                    scores = []
+                    for task in TARGETS:
+                        vector = vectors[task]
+                        similarities = []
+                        for label in (1.0, 0.0):
+                            group = self.prototypes.group(
+                                modality, task, label, prototype_corpus
+                            )
+                            prototype = self.prototypes.full[group]
+                            if participant is not None:
+                                prototype = self.prototypes.leave_one_out[group].get(
+                                    participant, prototype
+                                )
+
+                            similarities.append(
+                                self.prototypes.similarity(
+                                    vector, prototype, f"{modality} {task} in {path}"
+                                )
                             )
 
-                        similarities.append(
-                            self.prototypes.similarity(
-                                vector, prototype, f"{modality} {task} in {path}"
-                            )
-                        )
+                        scores.append(similarities[0] - similarities[1])
 
-                    scores.append(similarities[0] - similarities[1])
+                    key = f"{modality}_prototype_scores"
+                    if self.all_corpus_prototypes:
+                        key = f"{key}_{prototype_corpus.lower()}"
 
-                inputs[f"{modality}_prototype_scores"] = torch.stack(scores)
+                    inputs[key] = torch.stack(scores)
 
         labels = [record["targets"][task] for task in TARGETS]
         observed = torch.tensor(
@@ -118,7 +128,7 @@ class CAREWSMFusionDataset(Dataset[dict[str, Any]]):
         )
 
         meta: dict[str, Any] = {"observed_targets": observed}
-        if self.source_corpus is not None:
+        if self.source_corpus is not None or self.all_corpus_prototypes:
             meta.update(
                 corpus=corpus,
                 corpus_id=CORPORA.index(corpus),

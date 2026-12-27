@@ -24,10 +24,14 @@ class CAREWSMValidationMonitorCallback(BaseCallback):
     """Aggregate and log corpus and task metrics."""
 
     def __init__(
-        self, source_corpus: str | None = None, test_only: bool = False
+        self,
+        source_corpus: str | None = None,
+        test_only: bool = False,
+        corpus_averages: bool = False,
     ) -> None:
         self.source_corpus = source_corpus.lower() if source_corpus is not None else None
         self.test_only = test_only
+        self.corpus_averages = corpus_averages
 
     def on_epoch_end(
         self,
@@ -53,7 +57,7 @@ class CAREWSMValidationMonitorCallback(BaseCallback):
                         corpus for corpus in CORPORA if corpus != self.source_corpus
                     )
 
-            if self.test_only:
+            if self.test_only or self.corpus_averages:
                 for corpus in corpora:
                     for metric in METRICS:
                         values = [
@@ -111,4 +115,5 @@ def carewsm_validation_monitor_callback(
     return CAREWSMValidationMonitorCallback(
         source_corpus=getattr(data, "source_corpus", None),
         test_only=getattr(data, "test_only", False),
+        corpus_averages=getattr(data, "evaluation_only", False),
     )

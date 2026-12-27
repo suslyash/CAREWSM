@@ -53,6 +53,8 @@ class CAREWSMFusionDataModule(DataModule):
         prototype_huber_multiplier: float | None = None,
         source_corpus: str | None = None,
         test_only: bool = False,
+        evaluation_only: bool = False,
+        all_corpus_prototypes: bool = False,
     ) -> None:
         if fold not in range(5):
             raise ValueError("fold must be in [0, 4]")
@@ -79,6 +81,15 @@ class CAREWSMFusionDataModule(DataModule):
 
         if source_corpus is not None and test_only:
             raise ValueError("test_only requires the original joint TRAIN populations")
+
+        if all_corpus_prototypes and (
+            not evaluation_only
+            or source_corpus is not None
+            or prototype_shrinkage is None
+        ):
+            raise ValueError(
+                "all_corpus_prototypes requires evaluation_only and joint TRAIN shrinkage"
+            )
 
         if prototype_feature_keys is not None and not prototype_features:
             raise ValueError("prototype_feature_keys requires prototype_features: true")
@@ -146,6 +157,7 @@ class CAREWSMFusionDataModule(DataModule):
         self.fold = fold
         self.source_corpus = source_corpus
         self.test_only = test_only
+        self.evaluation_only = evaluation_only
         evaluation_splits = ("val_care", "val_wsm", "test_care", "test_wsm")
         if source_corpus is not None:
             (target_corpus,) = (corpus for corpus in CORPORA if corpus != source_corpus)
@@ -208,7 +220,7 @@ class CAREWSMFusionDataModule(DataModule):
             )
 
         self.populations = populations
-        if source_corpus is not None or test_only:
+        if source_corpus is not None or test_only or evaluation_only:
             for name, records in populations.items():
                 if not records:
                     raise ValueError(f"No eligible {name} recordings in fold {fold}")
@@ -292,6 +304,9 @@ class CAREWSMFusionDataModule(DataModule):
 
         datasets = {}
         for name, records in populations.items():
+            if name == "train" and evaluation_only:
+                continue
+
             weights = None
             if train_weights is not None:
                 if name == "train":
@@ -308,13 +323,28 @@ class CAREWSMFusionDataModule(DataModule):
                 leave_one_participant_out=name == "train",
                 participant_weights=weights,
                 source_corpus=source_corpus,
+                all_corpus_prototypes=all_corpus_prototypes,
             )
 
         evaluation_datasets = {name: datasets[name] for name in evaluation_splits}
+        validation_datasets = None if test_only else evaluation_datasets
+        test_datasets = evaluation_datasets if test_only else None
+        if evaluation_only and not test_only:
+            validation_datasets = {
+                name: dataset
+                for name, dataset in evaluation_datasets.items()
+                if name.startswith("val_")
+            }
+            test_datasets = {
+                name: dataset
+                for name, dataset in evaluation_datasets.items()
+                if name.startswith("test_")
+            }
+
         super().__init__(
-            train_dataset=None if test_only else datasets["train"],
-            val_dataset=None if test_only else evaluation_datasets,
-            test_dataset=evaluation_datasets if test_only else None,
+            train_dataset=None if test_only or evaluation_only else datasets["train"],
+            val_dataset=validation_datasets,
+            test_dataset=test_datasets,
             batch_size=batch_size,
             num_workers=num_workers,
             pin_memory=False,

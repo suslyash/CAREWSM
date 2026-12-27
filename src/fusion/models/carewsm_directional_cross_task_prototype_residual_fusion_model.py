@@ -8,6 +8,7 @@ from chimera_ml.core.registry import MODELS
 from chimera_ml.core.types import ModelOutput
 from chimera_ml.models.base import BaseModel
 from torch import nn
+from torch.nn import functional as F
 
 from common.carewsm_split_metadata import CORPORA, TARGETS
 
@@ -21,6 +22,7 @@ class CAREWSMDirectionalCrossTaskPrototypeResidualFusionModel(BaseModel):
         prototype_modalities: list[str],
         fusion_mode: str,
         missing_modalities: list[str] | None = None,
+        ensemble_aggregation: str | None = None,
     ) -> None:
         super().__init__()
         cross_targets = {
@@ -51,6 +53,17 @@ class CAREWSMDirectionalCrossTaskPrototypeResidualFusionModel(BaseModel):
         if not missing <= {anchor_modality, *prototype_modalities}:
             raise ValueError(f"Unknown missing modalities: {sorted(missing)}")
 
+        if ensemble_aggregation not in (None, "mean_residual", "mean_probability"):
+            raise ValueError(f"Unknown ensemble aggregation: {ensemble_aggregation!r}")
+
+        if ensemble_aggregation is not None and (
+            fusion_mode != "bidirectional" or missing
+        ):
+            raise ValueError(
+                "Corpus ensemble requires bidirectional fusion with all modalities"
+            )
+
+        self.ensemble_aggregation = ensemble_aggregation
         self.missing_anchor = anchor_modality in missing
         self.missing_prototypes = tuple(
             modality in missing for modality in self.prototype_modalities
@@ -85,6 +98,43 @@ class CAREWSMDirectionalCrossTaskPrototypeResidualFusionModel(BaseModel):
             )
 
         base_logits = anchor.float()
+        if self.ensemble_aggregation is not None:
+            if self.training:
+                raise ValueError("Corpus ensemble requires evaluation mode")
+
+            branch_terms = []
+            for index, corpus in enumerate(CORPORA):
+                branch_ids = torch.full(
+                    (base_logits.shape[0],),
+                    index,
+                    dtype=torch.long,
+                    device=base_logits.device,
+                )
+                terms = self.fusion_terms(
+                    batch, base_logits, branch_ids, f"_{corpus.lower()}"
+                )
+                branch_terms.append(terms)
+
+            deltas = torch.stack([terms["delta"] for terms in branch_terms])
+            if self.ensemble_aggregation == "mean_residual":
+                delta = deltas.mean(dim=0)
+                logits = base_logits + delta
+            else:
+                branch_logits = base_logits + deltas
+                log_positive = torch.logsumexp(F.logsigmoid(branch_logits), dim=0)
+                log_negative = torch.logsumexp(F.logsigmoid(-branch_logits), dim=0)
+                logits = log_positive - log_negative
+                delta = logits - base_logits
+
+            return ModelOutput(
+                preds=logits,
+                aux={
+                    "base_logits": base_logits,
+                    "delta": delta,
+                    "cross_weight_l2": branch_terms[0]["cross_weight_l2"],
+                },
+            )
+
         corpus_ids = batch.inputs.get("corpus_id")
         if (
             corpus_ids is None
@@ -96,9 +146,20 @@ class CAREWSMDirectionalCrossTaskPrototypeResidualFusionModel(BaseModel):
         if ((corpus_ids < 0) | (corpus_ids >= len(CORPORA))).any():
             raise ValueError("corpus_id must be 0 (CARE) or 1 (WSM)")
 
+        terms = self.fusion_terms(batch, base_logits, corpus_ids)
+        return ModelOutput(preds=terms["base_logits"] + terms["delta"], aux=terms)
+
+    def fusion_terms(
+        self,
+        batch: Batch,
+        base_logits: torch.Tensor,
+        corpus_ids: torch.Tensor,
+        score_suffix: str = "",
+    ) -> dict[str, torch.Tensor]:
+        """Compute the residual using the supplied corpus indices and score keys."""
         modality_scores = []
         for modality in self.prototype_modalities:
-            key = f"{modality}_prototype_scores"
+            key = f"{modality}_prototype_scores{score_suffix}"
             scores = batch.inputs.get(key)
             if (
                 scores is None
@@ -166,7 +227,7 @@ class CAREWSMDirectionalCrossTaskPrototypeResidualFusionModel(BaseModel):
 
         delta = self.bias[corpus_ids] + residual
         aux.update(delta=delta, cross_residual=cross_residual)
-        return ModelOutput(preds=base_logits + delta, aux=aux)
+        return aux
 
 
 @MODELS.register("carewsm_directional_cross_task_prototype_residual_fusion_model")
